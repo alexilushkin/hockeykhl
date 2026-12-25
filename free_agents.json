@@ -1,0 +1,50 @@
+{
+  "forwards": [
+    {"name": "Илюшкин Александр", "shooting": 99, "passing": 99, "defense": 97, "discipline": 99, "club": "Создатель ⭐"},
+    {"name": "Тарасенко", "shooting": 83, "passing": 78, "defense": 75, "discipline": 84, "club": "Св. агент"},
+    {"name": "Кузнецов Е.", "shooting": 79, "passing": 88, "defense": 73, "discipline": 78, "club": "Св. агент"},
+    {"name": "Гусев", "shooting": 80, "passing": 87, "defense": 72, "discipline": 86, "club": "Св. агент"},
+    {"name": "Бродзински", "shooting": 78, "passing": 77, "defense": 76, "discipline": 84, "club": "АХЛ"},
+    {"name": "Кристалл", "shooting": 77, "passing": 83, "defense": 74, "discipline": 86, "club": "АХЛ"},
+    {"name": "Надо", "shooting": 80, "passing": 77, "defense": 74, "discipline": 84, "club": "АХЛ"},
+    {"name": "Хейз Г.", "shooting": 76, "passing": 78, "defense": 76, "discipline": 84, "club": "АХЛ"},
+    {"name": "Шайн", "shooting": 75, "passing": 76, "defense": 77, "discipline": 82, "club": "АХЛ"},
+    {"name": "Грегор", "shooting": 75, "passing": 75, "defense": 78, "discipline": 82, "club": "АХЛ"},
+    {"name": "Дофен", "shooting": 74, "passing": 76, "defense": 77, "discipline": 82, "club": "АХЛ"},
+    {"name": "Леттьери", "shooting": 76, "passing": 75, "defense": 76, "discipline": 82, "club": "АХЛ"},
+    {"name": "Пастухов", "shooting": 76, "passing": 76, "defense": 75, "discipline": 84, "club": "АХЛ"},
+    {"name": "Бурго", "shooting": 75, "passing": 76, "defense": 75, "discipline": 84, "club": "АХЛ"},
+    {"name": "Эйссимонт", "shooting": 74, "passing": 73, "defense": 78, "discipline": 72, "club": "Св. агент"},
+    {"name": "Карбонно", "shooting": 76, "passing": 76, "defense": 75, "discipline": 84, "club": "АХЛ"},
+    {"name": "Леонард Дж.", "shooting": 77, "passing": 75, "defense": 76, "discipline": 82, "club": "АХЛ"},
+    {"name": "Полин", "shooting": 75, "passing": 74, "defense": 76, "discipline": 82, "club": "АХЛ"},
+    {"name": "Халттунен", "shooting": 78, "passing": 74, "defense": 74, "discipline": 80, "club": "АХЛ"},
+    {"name": "Абруццезе", "shooting": 73, "passing": 77, "defense": 76, "discipline": 86, "club": "АХЛ"}
+  ],
+  "defense": [
+    {"name": "Латышева Эвелина", "shooting": 98, "passing": 99, "defense": 99, "discipline": 99, "club": "Создатель ⭐"},
+    {"name": "Деанджело", "shooting": 76, "passing": 83, "defense": 73, "discipline": 68, "club": "Св. агент"},
+    {"name": "Густафссон Э.", "shooting": 74, "passing": 80, "defense": 76, "discipline": 84, "club": "Св. агент"},
+    {"name": "Шульц", "shooting": 74, "passing": 79, "defense": 77, "discipline": 86, "club": "Св. агент"},
+    {"name": "Ван Римсдайк Т.", "shooting": 70, "passing": 74, "defense": 81, "discipline": 86, "club": "Св. агент"},
+    {"name": "Джагнот", "shooting": 74, "passing": 80, "defense": 76, "discipline": 84, "club": "АХЛ"},
+    {"name": "Миттельштадт Л.", "shooting": 73, "passing": 78, "defense": 77, "discipline": 84, "club": "АХЛ"},
+    {"name": "Уолш Р.", "shooting": 75, "passing": 78, "defense": 76, "discipline": 82, "club": "АХЛ"},
+    {"name": "Фенсор", "shooting": 72, "passing": 78, "defense": 77, "discipline": 84, "club": "АХЛ"},
+    {"name": "Оньебучи", "shooting": 69, "passing": 71, "defense": 80, "discipline": 70, "club": "АХЛ"},
+    {"name": "Руссо Р.", "shooting": 71, "passing": 75, "defense": 78, "discipline": 82, "club": "АХЛ"},
+    {"name": "Клингберг", "shooting": 73, "passing": 79, "defense": 75, "discipline": 84, "club": "Св. агент"}
+  ],
+  "goalies": [
+    {"name": "Леви Д.", "skill": 84, "club": "АХЛ"},
+    {"name": "Самсонов", "skill": 83, "club": "Св. агент"},
+    {"name": "Георгиев", "skill": 82, "club": "Св. агент"},
+    {"name": "Федотов", "skill": 81, "club": "АХЛ"},
+    {"name": "Кахконен", "skill": 81, "club": "АХЛ"},
+    {"name": "Дриджер", "skill": 81, "club": "АХЛ"},
+    {"name": "Мюррей", "skill": 81, "club": "Св. агент"},
+    {"name": "Праймо", "skill": 80, "club": "АХЛ"},
+    {"name": "Мартин С.", "skill": 80, "club": "АХЛ"},
+    {"name": "Хелльберг", "skill": 80, "club": "Св. агент"}
+  ]
+}

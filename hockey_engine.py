@@ -10,6 +10,7 @@ ICE_Y_MIN, ICE_Y_MAX = 7.0, 53.0
 GOAL_LEFT_X, GOAL_RIGHT_X = 8.0, 112.0
 GOAL_Y = 30.0
 TEAMS_FILE = Path(__file__).parent / "teams.json"
+FREE_AGENTS_FILE = Path(__file__).parent / "free_agents.json"
 
 
 def clamp(val: float, min_val: float, max_val: float) -> float:
@@ -968,6 +969,13 @@ def load_league_data(filepath: Path = TEAMS_FILE) -> dict:
         return json.load(f)
 
 
+def load_free_agents(filepath: Path = FREE_AGENTS_FILE) -> dict:
+    if not filepath.exists():
+        return {"forwards": [], "defense": [], "goalies": []}
+    with open(filepath, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def get_league_team_names() -> list[str]:
     return list(load_league_data().keys())
 
@@ -1040,3 +1048,173 @@ def create_match_teams(
     team_a, next_pid = create_team_from_league(name_a, 0, 1, starter_a_idx, form_a)
     team_b, _ = create_team_from_league(name_b, 1, next_pid, starter_b_idx, form_b)
     return team_a, team_b
+
+
+def get_full_player_pool() -> dict[str, list[dict]]:
+    """Собирает единый пул игроков из 32 клубов и свободных агентов / АХЛ."""
+    league = load_league_data()
+    fa = load_free_agents()
+    pool: dict[str, list[dict]] = {"F": [], "D": [], "G": []}
+    seen: set[tuple[str, str]] = set()
+
+    for team_name, spec in league.items():
+        for line in spec["forwards"]:
+            for p in line:
+                key = (p["name"], "F")
+                if key not in seen:
+                    seen.add(key)
+                    ovr = round((p["shooting"] + p["passing"] + p["defense"]) / 3)
+                    pool["F"].append({**p, "pos": "F", "club": team_name, "ovr": ovr})
+        for pair in spec["defense"]:
+            for p in pair:
+                key = (p["name"], "D")
+                if key not in seen:
+                    seen.add(key)
+                    ovr = round((p["shooting"] + p["passing"] + p["defense"]) / 3)
+                    pool["D"].append({**p, "pos": "D", "club": team_name, "ovr": ovr})
+        for g in spec["goalies"]:
+            key = (g["name"], "G")
+            if key not in seen:
+                seen.add(key)
+                pool["G"].append({**g, "pos": "G", "club": team_name, "ovr": g["skill"]})
+
+    for p in fa.get("forwards", []):
+        key = (p["name"], "F")
+        if key not in seen:
+            seen.add(key)
+            ovr = round((p["shooting"] + p["passing"] + p["defense"]) / 3)
+            pool["F"].append({**p, "pos": "F", "club": p.get("club", "АХЛ"), "ovr": ovr})
+    for p in fa.get("defense", []):
+        key = (p["name"], "D")
+        if key not in seen:
+            seen.add(key)
+            ovr = round((p["shooting"] + p["passing"] + p["defense"]) / 3)
+            pool["D"].append({**p, "pos": "D", "club": p.get("club", "АХЛ"), "ovr": ovr})
+    for g in fa.get("goalies", []):
+        key = (g["name"], "G")
+        if key not in seen:
+            seen.add(key)
+            pool["G"].append({**g, "pos": "G", "club": g.get("club", "АХЛ"), "ovr": g["skill"]})
+
+    return pool
+
+
+def generate_draft_board() -> dict:
+    """Генерирует непересекающиеся наборы по 5 игроков на каждую позицию и 10 вратарей."""
+    pool = get_full_player_pool()
+
+    creator_f = next((p for p in pool["F"] if p["name"] == "Илюшкин Александр"), None)
+    f_others = [p for p in pool["F"] if p is not creator_f]
+    random.shuffle(f_others)
+    f_slots = [f_others[i * 5 : (i + 1) * 5] for i in range(12)]
+    if creator_f:
+        slot_idx = random.randint(0, 5)
+        f_slots[slot_idx][-1] = creator_f
+        random.shuffle(f_slots[slot_idx])
+
+    creator_d = next((p for p in pool["D"] if p["name"] == "Латышева Эвелина"), None)
+    d_others = [p for p in pool["D"] if p is not creator_d]
+    random.shuffle(d_others)
+    d_slots = [d_others[i * 5 : (i + 1) * 5] for i in range(6)]
+    if creator_d:
+        slot_idx = random.randint(0, 3)
+        d_slots[slot_idx][-1] = creator_d
+        random.shuffle(d_slots[slot_idx])
+
+    g_pool = pool["G"].copy()
+    random.shuffle(g_pool)
+    g_options = g_pool[:10]
+
+    return {
+        "forwards": [f_slots[i * 3 : (i + 1) * 3] for i in range(4)],
+        "defense": [d_slots[i * 2 : (i + 1) * 2] for i in range(3)],
+        "goalies": g_options,
+    }
+
+
+def create_custom_vs_ai_teams(
+    franchise_name: str,
+    opp_name: str,
+    picked_forwards: list[list[dict]],
+    picked_defense: list[list[dict]],
+    picked_goalies: list[dict],
+    form_a: int = 0,
+    form_b: int = 0,
+    opp_starter_idx: int = 0,
+) -> tuple[Team, Team, list[str]]:
+    """Создаёт команду пользователя и команду соперника, заменяя пересекающихся игроков."""
+    league = load_league_data()
+    pool = get_full_player_pool()
+    spec_a = league[franchise_name]
+    pid = [1]
+
+    def next_id() -> int:
+        val = pid[0]
+        pid[0] += 1
+        return val
+
+    def build_skater(p: dict, pos: str, lane: int, form: int) -> Player:
+        return Player(
+            next_id(), p["name"], pos,
+            int(clamp(p["shooting"] + form, 50, 99)),
+            int(clamp(p["passing"] + form, 50, 99)),
+            int(clamp(p["defense"] + form, 50, 99)),
+            p["discipline"], lane=lane,
+        )
+
+    f_lines_a = [[build_skater(p, "F", lane_idx, form_a) for lane_idx, p in enumerate(line)] for line in picked_forwards]
+    d_pairs_a = [[build_skater(pair[0], "D", 0, form_a), build_skater(pair[1], "D", 2, form_a)] for pair in picked_defense]
+    goalies_a = [Player(next_id(), g["name"], "G", 0, 0, 0, 95, goalie_skill=g["skill"]) for g in picked_goalies]
+
+    team_a = Team(
+        tid=0,
+        name=franchise_name,
+        short_name=spec_a["short"],
+        color=spec_a["color"],
+        forward_lines=f_lines_a,
+        defense_pairs=d_pairs_a,
+        goalies=goalies_a,
+        logo=spec_a.get("logo", ""),
+    )
+
+    user_names = {p.name for p in team_a.all_skaters + team_a.goalies}
+    team_b, next_pid = create_team_from_league(opp_name, 1, pid[0], opp_starter_idx, form_b)
+    pid[0] = next_pid
+    used_names = user_names | {p.name for p in team_b.all_skaters + team_b.goalies}
+
+    creator_names = {"Илюшкин Александр", "Латышева Эвелина"}
+    replacements: list[str] = []
+
+    def find_replacement(pos: str, target_ovr: int) -> dict:
+        candidates = [
+            c for c in pool[pos]
+            if c["name"] not in used_names and c["name"] not in creator_names
+        ]
+        candidates.sort(key=lambda c: abs(c["ovr"] - target_ovr))
+        choice = random.choice(candidates[:5]) if len(candidates) >= 5 else candidates[0]
+        used_names.add(choice["name"])
+        return choice
+
+    for line in team_b.forward_lines:
+        for idx, p in enumerate(line):
+            if p.name in user_names:
+                old_ovr = round((p.shooting + p.passing + p.defense) / 3)
+                rep = find_replacement("F", old_ovr)
+                replacements.append(f"{p.name} → {rep['name']} ({rep['club']})")
+                line[idx] = build_skater(rep, "F", p.lane, form_b)
+
+    for pair in team_b.defense_pairs:
+        for idx, p in enumerate(pair):
+            if p.name in user_names:
+                old_ovr = round((p.shooting + p.passing + p.defense) / 3)
+                rep = find_replacement("D", old_ovr)
+                replacements.append(f"{p.name} → {rep['name']} ({rep['club']})")
+                pair[idx] = build_skater(rep, "D", p.lane, form_b)
+
+    for idx, g in enumerate(team_b.goalies):
+        if g.name in user_names:
+            rep = find_replacement("G", g.goalie_skill)
+            replacements.append(f"{g.name} → {rep['name']} ({rep['club']})")
+            team_b.goalies[idx] = Player(next_id(), rep["name"], "G", 0, 0, 0, 95, goalie_skill=rep["skill"])
+
+    return team_a, team_b, replacements
