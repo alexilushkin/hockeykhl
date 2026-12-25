@@ -1,5 +1,4 @@
 import random
-import time
 from dataclasses import dataclass, field
 
 
@@ -10,18 +9,16 @@ def clamp(val: float, min_val: float, max_val: float) -> float:
 @dataclass
 class Player:
     name: str
-    pos: str          # "F" (нападающий), "D" (защитник), "G" (вратарь)
-    shooting: int     # 1-100
-    passing: int      # 1-100
-    defense: int      # 1-100
-    discipline: int   # 1-100
+    pos: str          # "F", "D", "G"
+    shooting: int
+    passing: int
+    defense: int
+    discipline: int
     goalie_skill: int = 80
 
-    # Состояние в матче
     stamina: float = 100.0
     penalty_timer: int = 0
 
-    # Статистика
     goals: int = 0
     assists: int = 0
     shots: int = 0
@@ -43,11 +40,11 @@ class Player:
 @dataclass
 class Team:
     name: str
-    forward_lines: list[list[Player]]  # 4 тройки нападения
-    defense_pairs: list[list[Player]]  # 3 пары защиты
-    goalies: list[Player]              # [основной, запасной]
+    forward_lines: list[list[Player]]
+    defense_pairs: list[list[Player]]
+    goalies: list[Player]
     active_goalie_idx: int = 0
-    empty_net: bool = False            # Снят ли вратарь ради 6-го полевого
+    empty_net: bool = False
     score: int = 0
     shots: int = 0
     scorers: list[str] = field(default_factory=list)
@@ -70,7 +67,6 @@ class Team:
             p.stamina = 100.0 if full else min(100.0, p.stamina + 12.0)
 
     def pick_on_ice_unit(self, num_f: int, num_d: int, is_special_team: bool = False) -> list[Player]:
-        """Выбор тройки нападения (из 4) и пары защиты (из 3). При снятии вратаря добирает 4-го форварда."""
         f_weights = [1.22, 1.08, 0.94, 0.82] if not is_special_team else [1.35, 1.12, 0.80, 0.65]
         d_weights = [1.18, 1.00, 0.85] if not is_special_team else [1.30, 1.05, 0.75]
 
@@ -91,7 +87,6 @@ class Team:
             best_f_group = sorted(best_f_group, key=lambda p: p.stamina, reverse=True)[:num_f]
         elif len(best_f_group) < num_f:
             others = [p for l in self.forward_lines for p in l if p.penalty_timer == 0 and p not in best_f_group]
-            # Если нужен 6-й полевой (или замена удалённому), берём лучшего свежего форварда
             others.sort(key=lambda p: (p.shooting + p.passing) * 0.4 + p.stamina * 0.6, reverse=True)
             best_f_group.extend(others[:num_f - len(best_f_group)])
 
@@ -118,8 +113,11 @@ class Team:
         return best_f_group + best_d_group
 
 
-def check_goalie_substitution(def_team: Team, att_team: Team, minute: int):
-    """Замена основного вратаря на запасного при провале."""
+def _make_event(minute: int | str, ev_type: str, text: str) -> dict:
+    return {"minute": minute, "type": ev_type, "text": text}
+
+
+def check_goalie_substitution(def_team: Team, att_team: Team, minute: int, events: list[dict]):
     if def_team.active_goalie_idx != 0 or len(def_team.goalies) < 2 or def_team.empty_net:
         return
 
@@ -137,14 +135,14 @@ def check_goalie_substitution(def_team: Team, att_team: Team, minute: int):
     if should_pull:
         def_team.active_goalie_idx = 1
         backup = def_team.current_goalie
-        print(
-            f"  [{minute:02d}'] ЗАМЕНА ВРАТАРЯ ({def_team.name}): {g.name} покидает лёд "
-            f"({g.goals_against} проп., {sv_pct*100:.0f}% сейвов). В ворота встаёт {backup.name}!"
-        )
+        events.append(_make_event(
+            minute, "goalie_sub",
+            f"🔄 **ЗАМЕНА ВРАТАРЯ ({def_team.name}):** {g.name} покидает лёд "
+            f"({g.goals_against} проп., {sv_pct*100:.0f}% сейвов). В игре — {backup.name}!"
+        ))
 
 
-def manage_empty_net(team: Team, opp: Team, minute: int, is_overtime: bool):
-    """Снимает или возвращает вратаря в концовке 3-го периода (59-60 минуты)."""
+def manage_empty_net(team: Team, opp: Team, minute: int, is_overtime: bool, events: list[dict]):
     if is_overtime or minute < 59:
         return
 
@@ -153,17 +151,19 @@ def manage_empty_net(team: Team, opp: Team, minute: int, is_overtime: bool):
 
     if should_be_empty and not team.empty_net:
         team.empty_net = True
-        print(
-            f"  [{minute:02d}'] ПУСТЫЕ ВОРОТА ({team.name}): {team.current_goalie.name} бежит на скамейку, "
-            f"выходит 6-й полевой игрок!"
-        )
+        events.append(_make_event(
+            minute, "empty_net",
+            f"🥅 **ПУСТЫЕ ВОРОТА ({team.name}):** {team.current_goalie.name} уходит на скамейку, выходит 6-й полевой!"
+        ))
     elif not should_be_empty and team.empty_net:
         team.empty_net = False
-        print(f"  [{minute:02d}'] ВОЗВРАТ ВРАТАРЯ ({team.name}): {team.current_goalie.name} возвращается в ворота.")
+        events.append(_make_event(
+            minute, "empty_net",
+            f"🧤 **ВОЗВРАТ ВРАТАРЯ ({team.name}):** {team.current_goalie.name} возвращается в рамку."
+        ))
 
 
 def update_stamina_and_penalties(team: Team, on_ice: list[Player], is_overtime: bool):
-    """Обновляет усталость, TOI (вратарь получает минуту, только если не снят) и таймеры удалений."""
     if not team.empty_net:
         team.current_goalie.toi += 1
 
@@ -182,29 +182,29 @@ def update_stamina_and_penalties(team: Team, on_ice: list[Player], is_overtime: 
             p.penalty_timer -= 1
 
 
-def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool = False) -> bool:
-    # Проверяем необходимость снятия вратаря перед началом минуты (59-60 мин.)
-    manage_empty_net(team_a, team_b, minute, is_overtime)
-    manage_empty_net(team_b, team_a, minute, is_overtime)
+def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool = False) -> tuple[list[dict], bool]:
+    events: list[dict] = []
+
+    manage_empty_net(team_a, team_b, minute, is_overtime, events)
+    manage_empty_net(team_b, team_a, minute, is_overtime, events)
 
     pen_a = team_a.active_penalty_mins > 0
     pen_b = team_b.active_penalty_mins > 0
 
-    def get_counts(is_ot: bool, my_pen: bool, opp_pen: bool, empty_net: bool) -> tuple[int, int]:
+    def get_counts(is_ot: bool, my_pen: bool, empty_net: bool) -> tuple[int, int]:
         if is_ot:
             return (2, 1) if not my_pen else (1, 1)
         f, d = (2, 2) if my_pen else (3, 2)
         if empty_net:
-            f += 1  # Выпускаем лишнего нападающего вместо вратаря
+            f += 1
         return (f, d)
 
-    fa, da = get_counts(is_overtime, pen_a, pen_b, team_a.empty_net)
-    fb, db = get_counts(is_overtime, pen_b, pen_a, team_b.empty_net)
+    fa, da = get_counts(is_overtime, pen_a, team_a.empty_net)
+    fb, db = get_counts(is_overtime, pen_b, team_b.empty_net)
 
     unit_a = team_a.pick_on_ice_unit(fa, da, is_special_team=(pen_a or pen_b or team_a.empty_net))
     unit_b = team_b.pick_on_ice_unit(fb, db, is_special_team=(pen_a or pen_b or team_b.empty_net))
 
-    # 1. Удаления
     base_pen_prob = 0.03 if is_overtime else 0.06
     for team, unit in ((team_a, unit_a), (team_b, unit_b)):
         if team.active_penalty_mins == 0 and unit:
@@ -215,13 +215,15 @@ def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool =
                 offender = random.choices(unit, weights=weights, k=1)[0]
                 offender.penalty_timer = 2
                 offender.pim += 2
-                print(f"  [{minute:02d}'] УДАЛЕНИЕ ({team.name}): {offender.name} — 2 мин.")
+                events.append(_make_event(
+                    minute, "penalty",
+                    f"⏱️ **УДАЛЕНИЕ ({team.name}):** {offender.name} — 2 мин."
+                ))
                 unit.remove(offender)
 
     pen_a = team_a.active_penalty_mins > 0
     pen_b = team_b.active_penalty_mins > 0
 
-    # 2. Броски и голы
     for att, def_team, att_unit, def_unit, att_pen, def_pen in (
         (team_a, team_b, unit_a, unit_b, pen_a, pen_b),
         (team_b, team_a, unit_b, unit_a, pen_b, pen_a),
@@ -246,11 +248,10 @@ def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool =
         elif four_on_four:
             shot_prob += 0.10
 
-        # Модификаторы для игры с пустыми воротами
         if att.empty_net:
-            shot_prob += 0.25  # Штурм вшестером
+            shot_prob += 0.25
         if def_team.empty_net:
-            shot_prob *= 0.45  # Лидирующая команда реже атакует, но целится в пустые
+            shot_prob *= 0.45
 
         shot_prob = clamp(shot_prob, 0.05, 0.92)
 
@@ -260,17 +261,14 @@ def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool =
                 for p in att_unit
             ]
             shooter = random.choices(att_unit, weights=shooter_weights, k=1)[0]
-
             avg_passing = sum(p.passing * p.eff_factor for p in att_unit) / len(att_unit)
 
             if def_team.empty_net:
-                # Бросок по пустым воротам
                 goal_prob = clamp(0.68 - (def_skill - 75) * 0.005, 0.45, 0.85)
                 is_goal = random.random() < goal_prob
                 if is_goal:
                     shooter.shots += 1
                     att.shots += 1
-                # Если не забил по пустым (промах/блок защитника) — в створ и в сейвы вратаря не идёт
             else:
                 shooter.shots += 1
                 att.shots += 1
@@ -323,40 +321,47 @@ def simulate_minute(team_a: Team, team_b: Team, minute: int, is_overtime: bool =
 
                 assist_str = f" ({', '.join(a.name for a in assisters)})" if assisters else " (без передач)"
                 att.scorers.append(f"{shooter.name}{assist_str} {minute}'{tag_str}")
-                print(f"  [{minute:02d}'] ГОЛ! {att.name} — {shooter.name}{assist_str}{tag_str}! Счёт: {team_a.score}:{team_b.score}")
+                events.append(_make_event(
+                    minute, "goal",
+                    f"🚨 **ГОЛ! {att.name}:** {shooter.name}{assist_str}{tag_str} — **{team_a.score}:{team_b.score}**"
+                ))
 
                 if on_pp:
                     for p in def_team.all_skaters:
                         p.penalty_timer = 0
-                    print(f"         Штраф команды {def_team.name} завершён досрочно.")
+                    events.append(_make_event(
+                        minute, "info",
+                        f"⚡ Штраф команды {def_team.name} завершён досрочно."
+                    ))
 
                 if is_overtime:
                     update_stamina_and_penalties(team_a, unit_a, is_overtime)
                     update_stamina_and_penalties(team_b, unit_b, is_overtime)
-                    return True
+                    return events, True
 
-                check_goalie_substitution(def_team, att, minute)
-                # Если счёт сравнялся или разрыв вырос до 3+, возвращаем вратаря сразу
-                manage_empty_net(att, def_team, minute, is_overtime)
-                manage_empty_net(def_team, att, minute, is_overtime)
+                check_goalie_substitution(def_team, att, minute, events)
+                manage_empty_net(att, def_team, minute, is_overtime, events)
+                manage_empty_net(def_team, att, minute, is_overtime, events)
             else:
                 if not def_team.empty_net:
                     def_team.current_goalie.saves += 1
 
     update_stamina_and_penalties(team_a, unit_a, is_overtime)
     update_stamina_and_penalties(team_b, unit_b, is_overtime)
-    return False
+    return events, False
 
 
-def simulate_shootout(team_a: Team, team_b: Team):
-    print("\n--- СЕРИЯ БУЛЛИТОВ ---")
+def simulate_shootout_generator(team_a: Team, team_b: Team):
     shooters_a = sorted(team_a.all_skaters, key=lambda p: p.shooting, reverse=True)
     shooters_b = sorted(team_b.all_skaters, key=lambda p: p.shooting, reverse=True)
 
     goals_a, goals_b = 0, 0
     idx_a, idx_b = 0, 0
 
+    yield [_make_event("Б", "info", "🏒 **Серия послематчевых буллитов!**")]
+
     for r in range(1, 4):
+        round_events = []
         for team, opp, shooters, is_a in (
             (team_a, team_b, shooters_a, True),
             (team_b, team_a, shooters_b, False),
@@ -375,8 +380,12 @@ def simulate_shootout(team_a: Team, team_b: Team):
                     goals_a += 1
                 else:
                     goals_b += 1
-            res = "ГОЛ!" if scored else "сейв!"
-            print(f"  Раунд {r} ({team.name}): {shooter.name} — {res} [{goals_a}:{goals_b}]")
+            icon = "✅ ГОЛ!" if scored else "❌ Сейв!"
+            round_events.append(_make_event(
+                f"Б{r}", "shootout",
+                f"Раунд {r} ({team.name}): {shooter.name} — {icon} **[{goals_a}:{goals_b}]**"
+            ))
+        yield round_events
 
         rem = 3 - r
         if goals_a > goals_b + rem or goals_b > goals_a + rem:
@@ -384,6 +393,7 @@ def simulate_shootout(team_a: Team, team_b: Team):
 
     extra = 4
     while goals_a == goals_b:
+        round_events = []
         for team, opp, shooters, is_a in (
             (team_a, team_b, shooters_a, True),
             (team_b, team_a, shooters_b, False),
@@ -402,127 +412,146 @@ def simulate_shootout(team_a: Team, team_b: Team):
                     goals_a += 1
                 else:
                     goals_b += 1
-            res = "ГОЛ!" if scored else "мимо/сейв!"
-            print(f"  Раунд {extra} ({team.name}): {shooter.name} — {res} [{goals_a}:{goals_b}]")
+            icon = "✅ ГОЛ!" if scored else "❌ Мимо/сейв!"
+            round_events.append(_make_event(
+                f"Б{extra}", "shootout",
+                f"Раунд {extra} ({team.name}): {shooter.name} — {icon} **[{goals_a}:{goals_b}]**"
+            ))
+        yield round_events
         extra += 1
 
     winner = team_a if goals_a > goals_b else team_b
     winner.score += 1
-    print(f"Победа по буллитам: {winner.name} ({goals_a}:{goals_b})")
+    yield [_make_event("Б", "goal", f"🏆 **Победа по буллитам:** {winner.name} ({goals_a}:{goals_b})!")]
 
 
-def print_box_score(team: Team):
-    print(f"\n--- Статистика игроков: {team.name} ---")
-    print(f"{'Игрок':<18} {'Поз':<4} {'Г':>3} {'П':>3} {'О':>3} {'+/-':>4} {'Бр':>3} {'Штр':>4} {'TOI':>4}")
-    print("-" * 54)
-    skaters = sorted(team.all_skaters, key=lambda p: (p.points, p.goals, p.shots), reverse=True)
-    for p in skaters:
-        pm_str = f"+{p.plus_minus}" if p.plus_minus > 0 else str(p.plus_minus)
-        print(f"{p.name:<18} {p.pos:<4} {p.goals:>3} {p.assists:>3} {p.points:>3} {pm_str:>4} {p.shots:>3} {p.pim:>4} {p.toi:>3}'")
-
-    print("-" * 54)
-    for idx, g in enumerate(team.goalies):
-        role = "Осн" if idx == 0 else "Зап"
-        if g.toi == 0:
-            print(f"Вратарь ({role}): {g.name:<14} — не выходил на лёд")
-        else:
-            total_shots = g.saves + g.goals_against
-            sv_pct = (g.saves / total_shots * 100) if total_shots > 0 else 100.0
-            print(
-                f"Вратарь ({role}): {g.name:<14} TOI: {g.toi:>2}', "
-                f"Сейвы: {g.saves}/{total_shots} ({sv_pct:.1f}%), Проп: {g.goals_against}"
-            )
-
-
-def play_match(team_a: Team, team_b: Team, delay: float = 0.0):
-    print(f"=== МАТЧ НАЧИНАЕТСЯ: {team_a.name} vs {team_b.name} ===\n")
-
+def play_match_generator(team_a: Team, team_b: Team):
+    """Генератор матча: отдаёт состояние после каждой игровой минуты."""
     for period in range(1, 4):
-        print(f"--- {period}-й ПЕРИОД ---")
         start_min = (period - 1) * 20 + 1
         end_min = period * 20
         for minute in range(start_min, end_min + 1):
-            simulate_minute(team_a, team_b, minute)
-            if delay > 0:
-                time.sleep(delay)
-        print(f"Итог {period}-го периода: {team_a.name} {team_a.score} : {team_b.score} {team_b.name}\n")
+            events, _ = simulate_minute(team_a, team_b, minute)
+            yield {
+                "stage": f"{period}-й период",
+                "minute": minute,
+                "events": events,
+                "result_note": "Основное время",
+                "finished": False,
+            }
+
         team_a.rest_all(full=True)
         team_b.rest_all(full=True)
+        yield {
+            "stage": f"Перерыв после {period}-го периода",
+            "minute": end_min,
+            "events": [_make_event(end_min, "period_end", f"🔔 **Конец {period}-го периода:** {team_a.name} {team_a.score}:{team_b.score} {team_b.name}")],
+            "result_note": "Основное время",
+            "finished": False,
+        }
 
-    # Перед овертаймом на всякий случай возвращаем вратарей
     team_a.empty_net = False
     team_b.empty_net = False
     result_note = "Основное время"
 
     if team_a.score == team_b.score:
-        print("--- ОВЕРТАЙМ (5 минут, 3 на 3) ---")
         for p in team_a.all_skaters + team_b.all_skaters:
             p.penalty_timer = 0
+        yield {
+            "stage": "Овертайм (3 на 3)",
+            "minute": 60,
+            "events": [_make_event(60, "info", "🔥 **Ничья! Начинается овертайм 5 минут (формат 3 на 3)**")],
+            "result_note": "ОТ",
+            "finished": False,
+        }
+
         ot_goal = False
         for minute in range(61, 66):
-            if simulate_minute(team_a, team_b, minute, is_overtime=True):
-                ot_goal = True
+            events, ot_goal = simulate_minute(team_a, team_b, minute, is_overtime=True)
+            yield {
+                "stage": "Овертайм (3 на 3)",
+                "minute": minute,
+                "events": events,
+                "result_note": "ОТ",
+                "finished": False,
+            }
+            if ot_goal:
                 result_note = "ОТ"
                 break
-            if delay > 0:
-                time.sleep(delay)
+
         if not ot_goal:
-            simulate_shootout(team_a, team_b)
             result_note = "Б"
+            for round_events in simulate_shootout_generator(team_a, team_b):
+                yield {
+                    "stage": "Серия буллитов",
+                    "minute": 65,
+                    "events": round_events,
+                    "result_note": "Б",
+                    "finished": False,
+                }
 
-    print("\n================ ИТОГИ МАТЧА ================")
-    print(f"{team_a.name} {team_a.score} : {team_b.score} {team_b.name} ({result_note})")
-    print(f"Броски в створ: {team_a.shots} — {team_b.shots}")
-    if team_a.scorers:
-        print(f"Шайбы {team_a.name}: {', '.join(team_a.scorers)}")
-    if team_b.scorers:
-        print(f"Шайбы {team_b.name}: {', '.join(team_b.scorers)}")
-
-    print_box_score(team_a)
-    print_box_score(team_b)
+    yield {
+        "stage": "Матч завершён",
+        "minute": 60 if result_note == "Основное время" else 65,
+        "events": [_make_event("ИТОГ", "period_end", f"🏁 **Финальная сирена!** {team_a.name} {team_a.score}:{team_b.score} {team_b.name} ({result_note})")],
+        "result_note": result_note,
+        "finished": True,
+    }
 
 
-if __name__ == "__main__":
-    def F(name, sh, pa, df, dis): return Player(name, "F", sh, pa, df, dis)
-    def D(name, sh, pa, df, dis): return Player(name, "D", sh, pa, df, dis)
-    def G(name, skill): return Player(name, "G", 0, 0, 0, 95, goalie_skill=skill)
+def create_default_teams(
+    starter_a_idx: int = 0,
+    starter_b_idx: int = 0,
+    form_a: int = 0,
+    form_b: int = 0,
+) -> tuple[Team, Team]:
+    def F(name, sh, pa, df, dis, mod=0):
+        return Player(name, "F", int(clamp(sh + mod, 50, 99)), int(clamp(pa + mod, 50, 99)), int(clamp(df + mod, 50, 99)), dis)
+
+    def D(name, sh, pa, df, dis, mod=0):
+        return Player(name, "D", int(clamp(sh + mod, 50, 99)), int(clamp(pa + mod, 50, 99)), int(clamp(df + mod, 50, 99)), dis)
+
+    def G(name, skill):
+        return Player(name, "G", 0, 0, 0, 95, goalie_skill=skill)
+
+    goalies_a = [G("Василевский", 87), G("Бобровский", 84)]
+    if starter_a_idx == 1:
+        goalies_a = [goalies_a[1], goalies_a[0]]
+
+    goalies_b = [G("Шестёркин", 87), G("Оттинджер", 83)]
+    if starter_b_idx == 1:
+        goalies_b = [goalies_b[1], goalies_b[0]]
 
     red_stars = Team(
         name="Красные Звёзды",
         forward_lines=[
-            [F("Овечкин", 94, 80, 74, 80), F("Малкин", 85, 89, 77, 70), F("Кучеров", 88, 95, 75, 82)],
-            [F("Капризов", 87, 86, 76, 85), F("Дацюк", 81, 92, 90, 95), F("Панарин", 86, 90, 74, 86)],
-            [F("Тарасенко", 83, 78, 75, 84), F("Барбашев", 76, 77, 82, 78), F("Ничушкин", 79, 76, 83, 82)],
-            [F("Марченко", 78, 74, 77, 84), F("Воронков", 74, 72, 81, 70), F("Подколзин", 72, 73, 80, 80)],
+            [F("Овечкин", 94, 80, 74, 80, form_a), F("Малкин", 85, 89, 77, 70, form_a), F("Кучеров", 88, 95, 75, 82, form_a)],
+            [F("Капризов", 87, 86, 76, 85, form_a), F("Дацюк", 81, 92, 90, 95, form_a), F("Панарин", 86, 90, 74, 86, form_a)],
+            [F("Тарасенко", 83, 78, 75, 84, form_a), F("Барбашев", 76, 77, 82, 78, form_a), F("Ничушкин", 79, 76, 83, 82, form_a)],
+            [F("Марченко", 78, 74, 77, 84, form_a), F("Воронков", 74, 72, 81, 70, form_a), F("Подколзин", 72, 73, 80, 80, form_a)],
         ],
         defense_pairs=[
-            [D("Сергачёв", 78, 82, 84, 75), D("Орлов", 76, 80, 85, 82)],
-            [D("Гавриков", 70, 74, 86, 85), D("Проворов", 74, 77, 82, 84)],
-            [D("Романов", 71, 73, 81, 72), D("Зайцев", 69, 72, 79, 80)],
+            [D("Сергачёв", 78, 82, 84, 75, form_a), D("Орлов", 76, 80, 85, 82, form_a)],
+            [D("Гавриков", 70, 74, 86, 85, form_a), D("Проворов", 74, 77, 82, 84, form_a)],
+            [D("Романов", 71, 73, 81, 72, form_a), D("Зайцев", 69, 72, 79, 80, form_a)],
         ],
-        goalies=[
-            G("Василевский", 87),
-            G("Бобровский", 84),
-        ]
+        goalies=goalies_a,
     )
 
     northern_bears = Team(
         name="Северные Медведи",
         forward_lines=[
-            [F("Макдэвид", 91, 96, 80, 85), F("Кросби", 87, 92, 86, 84), F("Мэттьюс", 95, 82, 82, 88)],
-            [F("Маккиннон", 90, 88, 79, 78), F("Пойнт", 85, 84, 80, 86), F("Марнер", 81, 91, 83, 88)],
-            [F("Хайман", 80, 76, 81, 82), F("О'Райлли", 77, 80, 88, 92), F("Уилсон", 76, 74, 80, 62)],
-            [F("Беннетт", 76, 73, 80, 66), F("Сирелли", 73, 76, 85, 86), F("Перри", 75, 74, 77, 68)],
+            [F("Макдэвид", 91, 96, 80, 85, form_b), F("Кросби", 87, 92, 86, 84, form_b), F("Мэттьюс", 95, 82, 82, 88, form_b)],
+            [F("Маккиннон", 90, 88, 79, 78, form_b), F("Пойнт", 85, 84, 80, 86, form_b), F("Марнер", 81, 91, 83, 88, form_b)],
+            [F("Хайман", 80, 76, 81, 82, form_b), F("О'Райлли", 77, 80, 88, 92, form_b), F("Уилсон", 76, 74, 80, 62, form_b)],
+            [F("Беннетт", 76, 73, 80, 66, form_b), F("Сирелли", 73, 76, 85, 86, form_b), F("Перри", 75, 74, 77, 68, form_b)],
         ],
         defense_pairs=[
-            [D("Макар", 86, 90, 85, 88), D("Хедман", 80, 85, 89, 84)],
-            [D("Фокс", 78, 87, 84, 86), D("Славин", 70, 76, 91, 94)],
-            [D("Макэвой", 76, 80, 85, 76), D("Труба", 74, 74, 81, 68)],
+            [D("Макар", 86, 90, 85, 88, form_b), D("Хедман", 80, 85, 89, 84, form_b)],
+            [D("Фокс", 78, 87, 84, 86, form_b), D("Славин", 70, 76, 91, 94, form_b)],
+            [D("Макэвой", 76, 80, 85, 76, form_b), D("Труба", 74, 74, 81, 68, form_b)],
         ],
-        goalies=[
-            G("Шестёркин", 87),
-            G("Оттинджер", 83),
-        ]
+        goalies=goalies_b,
     )
 
-    play_match(red_stars, northern_bears, delay=0.03)
+    return red_stars, northern_bears
