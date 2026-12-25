@@ -64,6 +64,7 @@ class Team:
     forward_lines: list[list[Player]]
     defense_pairs: list[list[Player]]
     goalies: list[Player]
+    logo: str = ""
     active_goalie_idx: int = 0
     empty_net: bool = False
     score: int = 0
@@ -976,6 +977,10 @@ def get_team_goalie_labels(team_name: str) -> list[str]:
     return [f"{g['name']} ({g['skill']})" for g in league[team_name]["goalies"]]
 
 
+def get_team_logo(team_name: str) -> str:
+    return load_league_data()[team_name].get("logo", "")
+
+
 def create_team_from_league(
     team_name: str,
     tid: int,
@@ -1019,6 +1024,7 @@ def create_team_from_league(
         forward_lines=forward_lines,
         defense_pairs=defense_pairs,
         goalies=goalies,
+        logo=spec.get("logo", ""),
     )
     return team, pid[0]
 

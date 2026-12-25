@@ -1,354 +1,5666 @@
 {
-  "Красные Звёзды": {
-    "short": "КЗ",
+  "Акулы": {
+    "short": "АКУ",
+    "color": "#0d9488",
+    "forwards": [
+      [
+        {
+          "name": "Стенберг И.",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Селебрини",
+          "shooting": 88,
+          "passing": 89,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Смит У.",
+          "shooting": 82,
+          "passing": 85,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Марчмент",
+          "shooting": 79,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 70,
+          "lane": 0
+        },
+        {
+          "name": "Миса",
+          "shooting": 82,
+          "passing": 83,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Тоффоли",
+          "shooting": 83,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Шервуд",
+          "shooting": 78,
+          "passing": 75,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Веннберг",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 83,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Граф",
+          "shooting": 76,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Остапчук",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Лунд",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Гудроу",
+          "shooting": 72,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 74,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Орлов",
+          "shooting": 75,
+          "passing": 79,
+          "defense": 83,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Труба",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 68,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Нёрс",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 81,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Кесселринг",
+          "shooting": 73,
+          "passing": 77,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Дикинсон С.",
+          "shooting": 76,
+          "passing": 80,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Каньони",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Аскаров",
+        "skill": 86
+      },
+      {
+        "name": "Неделькович",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg"
+  },
+  "Блюзмены": {
+    "short": "БЛЗ",
+    "color": "#002f87",
+    "forwards": [
+      [
+        {
+          "name": "Нейборс",
+          "shooting": 81,
+          "passing": 77,
+          "defense": 79,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Томас",
+          "shooting": 79,
+          "passing": 90,
+          "defense": 83,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Снаггеруд",
+          "shooting": 84,
+          "passing": 79,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Холлоуэй",
+          "shooting": 82,
+          "passing": 80,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Мактавиш",
+          "shooting": 82,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Бучневич",
+          "shooting": 82,
+          "passing": 83,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Макмайкл",
+          "shooting": 80,
+          "passing": 79,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Сутер",
+          "shooting": 76,
+          "passing": 77,
+          "defense": 83,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Берггрен",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Торопченко",
+          "shooting": 74,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Стенберг",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Уокер",
+          "shooting": 72,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 76,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Броберг",
+          "shooting": 75,
+          "passing": 80,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Парайко",
+          "shooting": 78,
+          "passing": 77,
+          "defense": 87,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фаулер",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Мейу",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 76,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бэррон",
+          "shooting": 72,
+          "passing": 75,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Карло",
+          "shooting": 69,
+          "passing": 72,
+          "defense": 85,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Биннингтон",
+        "skill": 84
+      },
+      {
+        "name": "Хофер",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg"
+  },
+  "Дикари": {
+    "short": "ДИК",
+    "color": "#166534",
+    "forwards": [
+      [
+        {
+          "name": "Капризов",
+          "shooting": 91,
+          "passing": 89,
+          "defense": 77,
+          "discipline": 85,
+          "lane": 0
+        },
+        {
+          "name": "Эрикссон Эк",
+          "shooting": 81,
+          "passing": 79,
+          "defense": 89,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Болди",
+          "shooting": 87,
+          "passing": 85,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Юров",
+          "shooting": 79,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Росси",
+          "shooting": 79,
+          "passing": 82,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Коулман",
+          "shooting": 78,
+          "passing": 76,
+          "defense": 84,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Юханссон М.",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Хартман",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 80,
+          "discipline": 68,
+          "lane": 1
+        },
+        {
+          "name": "Эгрен",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фолиньо",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 70,
+          "lane": 0
+        },
+        {
+          "name": "Тренин",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 74,
+          "lane": 1
+        },
+        {
+          "name": "Годро Ф.",
+          "shooting": 73,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "К. Хьюз",
+          "shooting": 81,
+          "passing": 94,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Фейбер",
+          "shooting": 75,
+          "passing": 81,
+          "defense": 87,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бродин",
+          "shooting": 69,
+          "passing": 76,
+          "defense": 90,
+          "discipline": 92,
+          "lane": 0
+        },
+        {
+          "name": "Сперджен",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Мяяття",
+          "shooting": 68,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Богосян",
+          "shooting": 68,
+          "passing": 71,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Густавссон",
+        "skill": 86
+      },
+      {
+        "name": "Валльстедт",
+        "skill": 84
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg"
+  },
+  "Дьяволы": {
+    "short": "ДЬЯ",
     "color": "#dc2626",
     "forwards": [
       [
-        {"name": "Овечкин", "shooting": 94, "passing": 80, "defense": 74, "discipline": 80, "lane": 0},
-        {"name": "Малкин", "shooting": 85, "passing": 89, "defense": 77, "discipline": 70, "lane": 1},
-        {"name": "Кучеров", "shooting": 88, "passing": 95, "defense": 75, "discipline": 82, "lane": 2}
+        {
+          "name": "Грицюк",
+          "shooting": 81,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Дж. Хьюз",
+          "shooting": 86,
+          "passing": 93,
+          "defense": 77,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Брэтт",
+          "shooting": 82,
+          "passing": 89,
+          "defense": 78,
+          "discipline": 88,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Капризов", "shooting": 87, "passing": 86, "defense": 76, "discipline": 85, "lane": 0},
-        {"name": "Дацюк", "shooting": 81, "passing": 92, "defense": 90, "discipline": 95, "lane": 1},
-        {"name": "Панарин", "shooting": 86, "passing": 90, "defense": 74, "discipline": 86, "lane": 2}
+        {
+          "name": "Майер",
+          "shooting": 85,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Хишир",
+          "shooting": 82,
+          "passing": 85,
+          "defense": 89,
+          "discipline": 90,
+          "lane": 1
+        },
+        {
+          "name": "Манта",
+          "shooting": 81,
+          "passing": 76,
+          "defense": 75,
+          "discipline": 78,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Тарасенко", "shooting": 83, "passing": 78, "defense": 75, "discipline": 84, "lane": 0},
-        {"name": "Барбашев", "shooting": 76, "passing": 77, "defense": 82, "discipline": 78, "lane": 1},
-        {"name": "Ничушкин", "shooting": 79, "passing": 76, "defense": 83, "discipline": 82, "lane": 2}
+        {
+          "name": "Евангелиста",
+          "shooting": 77,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Родригес",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Боквист Й.",
+          "shooting": 75,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Марченко", "shooting": 78, "passing": 74, "defense": 77, "discipline": 84, "lane": 0},
-        {"name": "Воронков", "shooting": 74, "passing": 72, "defense": 81, "discipline": 70, "lane": 1},
-        {"name": "Подколзин", "shooting": 72, "passing": 73, "defense": 80, "discipline": 80, "lane": 2}
+        {
+          "name": "Коттер",
+          "shooting": 76,
+          "passing": 73,
+          "defense": 78,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Гласс",
+          "shooting": 74,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Браун",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 83,
+          "discipline": 88,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Сергачёв", "shooting": 78, "passing": 82, "defense": 84, "discipline": 75, "lane": 0},
-        {"name": "Орлов", "shooting": 76, "passing": 80, "defense": 85, "discipline": 82, "lane": 2}
+        {
+          "name": "Л. Хьюз",
+          "shooting": 77,
+          "passing": 86,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Песке",
+          "shooting": 70,
+          "passing": 75,
+          "defense": 87,
+          "discipline": 88,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Гавриков", "shooting": 70, "passing": 74, "defense": 86, "discipline": 85, "lane": 0},
-        {"name": "Проворов", "shooting": 74, "passing": 77, "defense": 82, "discipline": 84, "lane": 2}
+        {
+          "name": "Зигенталер",
+          "shooting": 68,
+          "passing": 74,
+          "defense": 86,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Хэмилтон",
+          "shooting": 82,
+          "passing": 83,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Романов", "shooting": 71, "passing": 73, "defense": 81, "discipline": 72, "lane": 0},
-        {"name": "Зайцев", "shooting": 69, "passing": 72, "defense": 79, "discipline": 80, "lane": 2}
+        {
+          "name": "Диллон",
+          "shooting": 68,
+          "passing": 71,
+          "defense": 82,
+          "discipline": 68,
+          "lane": 0
+        },
+        {
+          "name": "Ковачевич",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 82,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Василевский", "skill": 87},
-      {"name": "Бобровский", "skill": 84}
-    ]
+      {
+        "name": "Хеллебайк",
+        "skill": 89
+      },
+      {
+        "name": "Аллен",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg"
   },
-  "Северные Медведи": {
-    "short": "СМ",
-    "color": "#2563eb",
+  "Звёзды": {
+    "short": "ЗВЗ",
+    "color": "#15803d",
     "forwards": [
       [
-        {"name": "Макдэвид", "shooting": 91, "passing": 96, "defense": 80, "discipline": 85, "lane": 1},
-        {"name": "Кросби", "shooting": 87, "passing": 92, "defense": 86, "discipline": 84, "lane": 0},
-        {"name": "Мэттьюс", "shooting": 95, "passing": 82, "defense": 82, "discipline": 88, "lane": 2}
+        {
+          "name": "Робертсон",
+          "shooting": 87,
+          "passing": 85,
+          "defense": 79,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Хинтц",
+          "shooting": 84,
+          "passing": 83,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Рантанен",
+          "shooting": 89,
+          "passing": 88,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Маккиннон", "shooting": 90, "passing": 88, "defense": 79, "discipline": 78, "lane": 1},
-        {"name": "Пойнт", "shooting": 85, "passing": 84, "defense": 80, "discipline": 86, "lane": 0},
-        {"name": "Марнер", "shooting": 81, "passing": 91, "defense": 83, "discipline": 88, "lane": 2}
+        {
+          "name": "Бенн",
+          "shooting": 78,
+          "passing": 77,
+          "defense": 79,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Джонстон",
+          "shooting": 87,
+          "passing": 84,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Дюшен",
+          "shooting": 81,
+          "passing": 84,
+          "defense": 76,
+          "discipline": 88,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Хайман", "shooting": 80, "passing": 76, "defense": 81, "discipline": 82, "lane": 0},
-        {"name": "О'Райлли", "shooting": 77, "passing": 80, "defense": 88, "discipline": 92, "lane": 1},
-        {"name": "Уилсон", "shooting": 76, "passing": 74, "defense": 80, "discipline": 62, "lane": 2}
+        {
+          "name": "Перрон Д.",
+          "shooting": 77,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Стил",
+          "shooting": 74,
+          "passing": 77,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Кивиранта",
+          "shooting": 74,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Беннетт", "shooting": 76, "passing": 73, "defense": 80, "discipline": 66, "lane": 1},
-        {"name": "Сирелли", "shooting": 73, "passing": 76, "defense": 85, "discipline": 86, "lane": 0},
-        {"name": "Перри", "shooting": 75, "passing": 74, "defense": 77, "discipline": 68, "lane": 2}
+        {
+          "name": "Бэк",
+          "shooting": 72,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Блэкуэлл",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Грицковян",
+          "shooting": 74,
+          "passing": 74,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Макар", "shooting": 86, "passing": 90, "defense": 85, "discipline": 88, "lane": 0},
-        {"name": "Хедман", "shooting": 80, "passing": 85, "defense": 89, "discipline": 84, "lane": 2}
+        {
+          "name": "Харли",
+          "shooting": 78,
+          "passing": 84,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Хейсканен",
+          "shooting": 78,
+          "passing": 86,
+          "defense": 90,
+          "discipline": 90,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Фокс", "shooting": 78, "passing": 87, "defense": 84, "discipline": 86, "lane": 0},
-        {"name": "Славин", "shooting": 70, "passing": 76, "defense": 91, "discipline": 94, "lane": 2}
+        {
+          "name": "Линделль",
+          "shooting": 70,
+          "passing": 75,
+          "defense": 87,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Лундквист",
+          "shooting": 73,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Макэвой", "shooting": 76, "passing": 80, "defense": 85, "discipline": 76, "lane": 0},
-        {"name": "Труба", "shooting": 74, "passing": 74, "defense": 81, "discipline": 68, "lane": 2}
+        {
+          "name": "Биксель",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 70,
+          "lane": 0
+        },
+        {
+          "name": "Майерс Т.",
+          "shooting": 70,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 72,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Шестёркин", "skill": 87},
-      {"name": "Оттинджер", "skill": 83}
-    ]
+      {
+        "name": "Оттинджер",
+        "skill": 87
+      },
+      {
+        "name": "ДеСмит",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg"
   },
-  "Изумрудные Ястребы": {
-    "short": "ИЯ",
-    "color": "#059669",
+  "Золотые Рыцари": {
+    "short": "ЗРЫ",
+    "color": "#a16207",
     "forwards": [
       [
-        {"name": "Драйзайтль", "shooting": 93, "passing": 89, "defense": 77, "discipline": 78, "lane": 0},
-        {"name": "Ахо", "shooting": 84, "passing": 88, "defense": 84, "discipline": 86, "lane": 1},
-        {"name": "Пастрняк", "shooting": 92, "passing": 85, "defense": 75, "discipline": 82, "lane": 2}
+        {
+          "name": "Барбашев",
+          "shooting": 80,
+          "passing": 80,
+          "defense": 83,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Айкел",
+          "shooting": 87,
+          "passing": 89,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Марнер",
+          "shooting": 82,
+          "passing": 93,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Дж. Хьюз", "shooting": 85, "passing": 92, "defense": 76, "discipline": 88, "lane": 1},
-        {"name": "Хинтц", "shooting": 84, "passing": 83, "defense": 82, "discipline": 86, "lane": 0},
-        {"name": "Рантанен", "shooting": 89, "passing": 87, "defense": 78, "discipline": 82, "lane": 2}
+        {
+          "name": "Олофссон",
+          "shooting": 83,
+          "passing": 76,
+          "defense": 74,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Гертл",
+          "shooting": 83,
+          "passing": 81,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Стоун",
+          "shooting": 82,
+          "passing": 86,
+          "defense": 88,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Робертсон", "shooting": 86, "passing": 84, "defense": 78, "discipline": 88, "lane": 0},
-        {"name": "Заха", "shooting": 78, "passing": 80, "defense": 82, "discipline": 85, "lane": 1},
-        {"name": "Нейкас", "shooting": 82, "passing": 83, "defense": 76, "discipline": 84, "lane": 2}
+        {
+          "name": "Саад",
+          "shooting": 78,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "В. Карлссон",
+          "shooting": 79,
+          "passing": 80,
+          "defense": 87,
+          "discipline": 90,
+          "lane": 1
+        },
+        {
+          "name": "Смит",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Лехконен", "shooting": 76, "passing": 76, "defense": 84, "discipline": 86, "lane": 0},
-        {"name": "Котканиеми", "shooting": 74, "passing": 77, "defense": 80, "discipline": 78, "lane": 1},
-        {"name": "Терявяйнен", "shooting": 76, "passing": 82, "defense": 81, "discipline": 88, "lane": 2}
+        {
+          "name": "Хауден",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Хольц",
+          "shooting": 78,
+          "passing": 75,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Колесар",
+          "shooting": 74,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 70,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "К. Хьюз", "shooting": 81, "passing": 94, "defense": 82, "discipline": 88, "lane": 0},
-        {"name": "Хейсканен", "shooting": 78, "passing": 85, "defense": 89, "discipline": 90, "lane": 2}
+        {
+          "name": "Хэнифин",
+          "shooting": 77,
+          "passing": 82,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Теодор",
+          "shooting": 81,
+          "passing": 87,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Веренски", "shooting": 80, "passing": 84, "defense": 83, "discipline": 84, "lane": 0},
-        {"name": "Моррисси", "shooting": 77, "passing": 84, "defense": 84, "discipline": 85, "lane": 2}
+        {
+          "name": "Макнэбб",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 86,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Андерссон",
+          "shooting": 77,
+          "passing": 81,
+          "defense": 83,
+          "discipline": 80,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Тоевс", "shooting": 75, "passing": 80, "defense": 86, "discipline": 88, "lane": 0},
-        {"name": "Песке", "shooting": 70, "passing": 74, "defense": 87, "discipline": 88, "lane": 2}
+        {
+          "name": "Лозон",
+          "shooting": 69,
+          "passing": 71,
+          "defense": 81,
+          "discipline": 68,
+          "lane": 0
+        },
+        {
+          "name": "Корчак",
+          "shooting": 71,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Хеллебайк", "skill": 89},
-      {"name": "Сарос", "skill": 84}
-    ]
+      {
+        "name": "Хилл",
+        "skill": 84
+      },
+      {
+        "name": "Харт",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
   },
-  "Золотые Львы": {
-    "short": "ЗЛ",
-    "color": "#d97706",
+  "Истребители": {
+    "short": "ИСТ",
+    "color": "#0369a1",
     "forwards": [
       [
-        {"name": "М. Ткачук", "shooting": 88, "passing": 86, "defense": 79, "discipline": 68, "lane": 0},
-        {"name": "Барков", "shooting": 84, "passing": 90, "defense": 93, "discipline": 94, "lane": 1},
-        {"name": "Райнхарт", "shooting": 90, "passing": 82, "defense": 83, "discipline": 88, "lane": 2}
+        {
+          "name": "Коннор",
+          "shooting": 90,
+          "passing": 83,
+          "defense": 75,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Шайфли",
+          "shooting": 85,
+          "passing": 86,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Виларди",
+          "shooting": 84,
+          "passing": 80,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Верхеге", "shooting": 85, "passing": 80, "defense": 77, "discipline": 84, "lane": 0},
-        {"name": "Айкел", "shooting": 86, "passing": 88, "defense": 81, "discipline": 84, "lane": 1},
-        {"name": "Стоун", "shooting": 82, "passing": 86, "defense": 89, "discipline": 86, "lane": 2}
+        {
+          "name": "Перфетти",
+          "shooting": 79,
+          "passing": 83,
+          "defense": 77,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Наместников",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 82,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Нидеррайтер",
+          "shooting": 79,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Б. Ткачук", "shooting": 84, "passing": 78, "defense": 76, "discipline": 62, "lane": 0},
-        {"name": "Ларкин", "shooting": 83, "passing": 84, "defense": 81, "discipline": 82, "lane": 1},
-        {"name": "Брэтт", "shooting": 81, "passing": 87, "defense": 77, "discipline": 88, "lane": 2}
+        {
+          "name": "Айафалло",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Лаури",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 87,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Розен",
+          "shooting": 76,
+          "passing": 77,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Дебринкэт", "shooting": 83, "passing": 77, "defense": 73, "discipline": 84, "lane": 0},
-        {"name": "Копитар", "shooting": 78, "passing": 84, "defense": 89, "discipline": 92, "lane": 1},
-        {"name": "Кемпе", "shooting": 82, "passing": 76, "defense": 80, "discipline": 82, "lane": 2}
+        {
+          "name": "Бэррон",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Ламберт",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Кёпке",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Далин", "shooting": 82, "passing": 88, "defense": 84, "discipline": 78, "lane": 0},
-        {"name": "Форслинг", "shooting": 76, "passing": 80, "defense": 90, "discipline": 88, "lane": 2}
+        {
+          "name": "Моррисси",
+          "shooting": 79,
+          "passing": 86,
+          "defense": 84,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Демело",
+          "shooting": 70,
+          "passing": 77,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Карлсон", "shooting": 80, "passing": 85, "defense": 81, "discipline": 84, "lane": 0},
-        {"name": "Экблад", "shooting": 76, "passing": 78, "defense": 84, "discipline": 76, "lane": 2}
+        {
+          "name": "Самберг",
+          "shooting": 71,
+          "passing": 75,
+          "defense": 85,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Пионк",
+          "shooting": 76,
+          "passing": 80,
+          "defense": 80,
+          "discipline": 76,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Монтур", "shooting": 78, "passing": 80, "defense": 80, "discipline": 75, "lane": 0},
-        {"name": "Задоров", "shooting": 72, "passing": 71, "defense": 83, "discipline": 64, "lane": 2}
+        {
+          "name": "Ферраро",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Стэнли",
+          "shooting": 69,
+          "passing": 70,
+          "defense": 80,
+          "discipline": 70,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Сорокин", "skill": 87},
-      {"name": "Ульмарк", "skill": 84}
-    ]
+      {
+        "name": "Скиннер",
+        "skill": 83
+      },
+      {
+        "name": "Стивенсон",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg"
   },
-  "Стальные Тигры": {
-    "short": "СТ",
+  "Канадцы": {
+    "short": "КАН",
+    "color": "#af1e2d",
+    "forwards": [
+      [
+        {
+          "name": "Кофилд",
+          "shooting": 89,
+          "passing": 79,
+          "defense": 75,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Сузуки",
+          "shooting": 83,
+          "passing": 87,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Славковски",
+          "shooting": 81,
+          "passing": 80,
+          "defense": 79,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Крайдер",
+          "shooting": 83,
+          "passing": 76,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Ларкин",
+          "shooting": 84,
+          "passing": 85,
+          "defense": 82,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Демидов",
+          "shooting": 84,
+          "passing": 88,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Ньюхук",
+          "shooting": 77,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Дак",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Капанен О.",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Андерсон",
+          "shooting": 76,
+          "passing": 72,
+          "defense": 79,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Эванс",
+          "shooting": 73,
+          "passing": 75,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Галлахер",
+          "shooting": 76,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Хатсон Л.",
+          "shooting": 76,
+          "passing": 89,
+          "defense": 79,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Добсон",
+          "shooting": 79,
+          "passing": 84,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гюле",
+          "shooting": 73,
+          "passing": 77,
+          "defense": 85,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Мэтисон",
+          "shooting": 76,
+          "passing": 81,
+          "defense": 79,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Джекай",
+          "shooting": 71,
+          "passing": 71,
+          "defense": 80,
+          "discipline": 60,
+          "lane": 0
+        },
+        {
+          "name": "Каррье",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 83,
+          "discipline": 86,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Фаулер Дж.",
+        "skill": 84
+      },
+      {
+        "name": "Монтембо",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg"
+  },
+  "Касатки": {
+    "short": "КАС",
+    "color": "#15803d",
+    "forwards": [
+      [
+        {
+          "name": "Дебраск",
+          "shooting": 81,
+          "passing": 76,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Петтерссон Э.",
+          "shooting": 85,
+          "passing": 88,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Бозер",
+          "shooting": 85,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Леккеримяки",
+          "shooting": 80,
+          "passing": 76,
+          "defense": 74,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Хытил",
+          "shooting": 78,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "О'Коннор Д.",
+          "shooting": 76,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бэйнс",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Рятю",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Карлссон Л.А.",
+          "shooting": 74,
+          "passing": 74,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Котс",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 78,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Сассон",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Аман",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Буйум",
+          "shooting": 76,
+          "passing": 84,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Гронек",
+          "shooting": 77,
+          "passing": 82,
+          "defense": 82,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "М. Петтерссон",
+          "shooting": 70,
+          "passing": 76,
+          "defense": 85,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Вилландер",
+          "shooting": 73,
+          "passing": 78,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Олексяк",
+          "shooting": 69,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Майерс Т.",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 72,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Ланкинен",
+        "skill": 83
+      },
+      {
+        "name": "Мериляйнен",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg"
+  },
+  "Кленовые Листья": {
+    "short": "КЛН",
+    "color": "#0038a8",
+    "forwards": [
+      [
+        {
+          "name": "Рословик",
+          "shooting": 78,
+          "passing": 79,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Мэттьюс",
+          "shooting": 94,
+          "passing": 83,
+          "defense": 84,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Марченко",
+          "shooting": 83,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Пол",
+          "shooting": 77,
+          "passing": 77,
+          "defense": 82,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Таварес",
+          "shooting": 82,
+          "passing": 81,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Коуэн",
+          "shooting": 77,
+          "passing": 79,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Маккенна",
+          "shooting": 80,
+          "passing": 85,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Сиссонс",
+          "shooting": 73,
+          "passing": 75,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Нюландер",
+          "shooting": 87,
+          "passing": 85,
+          "defense": 75,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Дюхэйм",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Блюгерс",
+          "shooting": 72,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Джошуа",
+          "shooting": 75,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 72,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Маккейб",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 85,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Рэддиш Д.",
+          "shooting": 73,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Райлли М.",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 79,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Стечер",
+          "shooting": 69,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Экман-Ларссон",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Дэнфорд",
+          "shooting": 68,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Бобровский",
+        "skill": 86
+      },
+      {
+        "name": "Столарз",
+        "skill": 84
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg"
+  },
+  "Короли": {
+    "short": "КОР",
+    "color": "#475569",
+    "forwards": [
+      [
+        {
+          "name": "Панарин",
+          "shooting": 86,
+          "passing": 90,
+          "defense": 74,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Копитар",
+          "shooting": 78,
+          "passing": 84,
+          "defense": 89,
+          "discipline": 92,
+          "lane": 1
+        },
+        {
+          "name": "Кемпе",
+          "shooting": 85,
+          "passing": 79,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фиала",
+          "shooting": 84,
+          "passing": 83,
+          "defense": 75,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Байфилд",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 82,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Лаферрьер",
+          "shooting": 79,
+          "passing": 77,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Мур Т.",
+          "shooting": 78,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Дано",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 88,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Цуккарелло",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 76,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фёгеле",
+          "shooting": 76,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Хаула",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Перри",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 77,
+          "discipline": 68,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Андерсон М.",
+          "shooting": 70,
+          "passing": 75,
+          "defense": 86,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Даути",
+          "shooting": 76,
+          "passing": 81,
+          "defense": 85,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Эдмундсон",
+          "shooting": 68,
+          "passing": 72,
+          "defense": 83,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Кларк Б.",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Дюмулен",
+          "shooting": 68,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Сиси",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Кемпер",
+        "skill": 84
+      },
+      {
+        "name": "Форсберг А.",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg"
+  },
+  "Кракен": {
+    "short": "КРА",
+    "color": "#0d9488",
+    "forwards": [
+      [
+        {
+          "name": "Какко",
+          "shooting": 78,
+          "passing": 79,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Бенирс",
+          "shooting": 79,
+          "passing": 82,
+          "defense": 84,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Эберле",
+          "shooting": 80,
+          "passing": 80,
+          "defense": 78,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Маккэнн",
+          "shooting": 84,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Стивенсон",
+          "shooting": 76,
+          "passing": 83,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Самоскевич",
+          "shooting": 79,
+          "passing": 79,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кэттон",
+          "shooting": 77,
+          "passing": 81,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Годро Ф.",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Вуд М.",
+          "shooting": 78,
+          "passing": 76,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Макманн",
+          "shooting": 76,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Уинтертон",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Фиркус",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Данн",
+          "shooting": 78,
+          "passing": 84,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Монтур",
+          "shooting": 78,
+          "passing": 81,
+          "defense": 80,
+          "discipline": 75,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Эванс Р.",
+          "shooting": 73,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Ларссон",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 86,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Линдгрен Р.",
+          "shooting": 68,
+          "passing": 72,
+          "defense": 84,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Махура",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Даккор",
+        "skill": 85
+      },
+      {
+        "name": "Грубауэр",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg"
+  },
+  "Красные Крылья": {
+    "short": "КРЛ",
+    "color": "#e11d48",
+    "forwards": [
+      [
+        {
+          "name": "Дебринкэт",
+          "shooting": 85,
+          "passing": 79,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Финни",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Арвидссон",
+          "shooting": 81,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Брандсегг-Нюгорд",
+          "shooting": 80,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Копп",
+          "shooting": 75,
+          "passing": 78,
+          "defense": 83,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Рэймонд",
+          "shooting": 85,
+          "passing": 86,
+          "defense": 79,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Мазур",
+          "shooting": 76,
+          "passing": 75,
+          "defense": 79,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Комфер",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Каспер",
+          "shooting": 78,
+          "passing": 78,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Расмуссен",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Драйс",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Колесар К.",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 79,
+          "discipline": 70,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Чиарот",
+          "shooting": 70,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Зайдер",
+          "shooting": 77,
+          "passing": 82,
+          "defense": 88,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Эдвинссон",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 84,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Фолк",
+          "shooting": 77,
+          "passing": 79,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Валлиндер",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Юханссон А.",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Гибсон",
+        "skill": 84
+      },
+      {
+        "name": "Тарасов",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg"
+  },
+  "Лавина": {
+    "short": "ЛАВ",
+    "color": "#6f263d",
+    "forwards": [
+      [
+        {
+          "name": "Лехконен",
+          "shooting": 79,
+          "passing": 78,
+          "defense": 85,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Маккиннон",
+          "shooting": 92,
+          "passing": 93,
+          "defense": 80,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Нечас",
+          "shooting": 85,
+          "passing": 87,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Ландеског",
+          "shooting": 80,
+          "passing": 79,
+          "defense": 82,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Нельсон",
+          "shooting": 84,
+          "passing": 79,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Кадри",
+          "shooting": 82,
+          "passing": 82,
+          "defense": 79,
+          "discipline": 72,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Шварц",
+          "shooting": 78,
+          "passing": 78,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Свечков",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Рой Н.",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 83,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Келли",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Друри Д.",
+          "shooting": 73,
+          "passing": 75,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "О'Коннор Л.",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Тэйвз",
+          "shooting": 76,
+          "passing": 82,
+          "defense": 88,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Макар",
+          "shooting": 88,
+          "passing": 93,
+          "defense": 86,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кулак",
+          "shooting": 70,
+          "passing": 75,
+          "defense": 83,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Бёрнс",
+          "shooting": 77,
+          "passing": 80,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Малински",
+          "shooting": 72,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Мэнсон",
+          "shooting": 70,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 68,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Блэквуд",
+        "skill": 85
+      },
+      {
+        "name": "Уэджвуд",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg"
+  },
+  "Лётчики": {
+    "short": "ЛЁТ",
     "color": "#ea580c",
     "forwards": [
       [
-        {"name": "Коннор", "shooting": 90, "passing": 82, "defense": 74, "discipline": 88, "lane": 0},
-        {"name": "Бедард", "shooting": 89, "passing": 88, "defense": 72, "discipline": 84, "lane": 1},
-        {"name": "П. Кейн", "shooting": 82, "passing": 91, "defense": 71, "discipline": 88, "lane": 2}
+        {
+          "name": "Зеграс",
+          "shooting": 80,
+          "passing": 86,
+          "defense": 73,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Кутюрье",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Мичков",
+          "shooting": 87,
+          "passing": 87,
+          "defense": 73,
+          "discipline": 80,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Гюнцель", "shooting": 86, "passing": 82, "defense": 78, "discipline": 84, "lane": 0},
-        {"name": "Шайфли", "shooting": 84, "passing": 85, "defense": 78, "discipline": 80, "lane": 1},
-        {"name": "Томпсон", "shooting": 91, "passing": 79, "defense": 76, "discipline": 80, "lane": 2}
+        {
+          "name": "Фёрстер",
+          "shooting": 82,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Кейтс",
+          "shooting": 75,
+          "passing": 76,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Конекни",
+          "shooting": 84,
+          "passing": 83,
+          "defense": 78,
+          "discipline": 74,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Келлер", "shooting": 82, "passing": 86, "defense": 75, "discipline": 86, "lane": 0},
-        {"name": "Селебрини", "shooting": 82, "passing": 83, "defense": 79, "discipline": 84, "lane": 1},
-        {"name": "Стамкос", "shooting": 88, "passing": 80, "defense": 75, "discipline": 82, "lane": 2}
+        {
+          "name": "Барки",
+          "shooting": 78,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Дворак",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Типпетт",
+          "shooting": 84,
+          "passing": 76,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Элерс", "shooting": 81, "passing": 80, "defense": 75, "discipline": 86, "lane": 0},
-        {"name": "Козенс", "shooting": 78, "passing": 78, "defense": 78, "discipline": 80, "lane": 1},
-        {"name": "Раст", "shooting": 79, "passing": 77, "defense": 81, "discipline": 84, "lane": 2}
+        {
+          "name": "Гребёнкин",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Аболс",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Бринк",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Карлссон", "shooting": 81, "passing": 91, "defense": 77, "discipline": 84, "lane": 0},
-        {"name": "Пиетранджело", "shooting": 76, "passing": 81, "defense": 86, "discipline": 84, "lane": 2}
+        {
+          "name": "Йорк",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Сэнхайм",
+          "shooting": 75,
+          "passing": 80,
+          "defense": 85,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Фабер", "shooting": 74, "passing": 80, "defense": 86, "discipline": 88, "lane": 0},
-        {"name": "Ханифин", "shooting": 76, "passing": 80, "defense": 83, "discipline": 86, "lane": 2}
+        {
+          "name": "Андрэ",
+          "shooting": 73,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Драйсдейл",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Андерссон", "shooting": 76, "passing": 79, "defense": 82, "discipline": 78, "lane": 0},
-        {"name": "Уигар", "shooting": 75, "passing": 78, "defense": 84, "discipline": 76, "lane": 2}
+        {
+          "name": "Силер",
+          "shooting": 67,
+          "passing": 71,
+          "defense": 82,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Ристолайнен",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 76,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Демко", "skill": 86},
-      {"name": "Сваймен", "skill": 84}
-    ]
+      {
+        "name": "Уолл",
+        "skill": 84
+      },
+      {
+        "name": "Владарж",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg"
   },
-  "Полярные Волки": {
-    "short": "ПВ",
-    "color": "#0891b2",
+  "Мамонты": {
+    "short": "МАМ",
+    "color": "#0284c7",
     "forwards": [
       [
-        {"name": "Фиала", "shooting": 84, "passing": 83, "defense": 75, "discipline": 78, "lane": 0},
-        {"name": "Петтерссон", "shooting": 85, "passing": 88, "defense": 82, "discipline": 86, "lane": 1},
-        {"name": "Нюландер", "shooting": 87, "passing": 85, "defense": 76, "discipline": 88, "lane": 2}
+        {
+          "name": "Шмальц",
+          "shooting": 82,
+          "passing": 84,
+          "defense": 76,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Трочек",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 84,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Келлер",
+          "shooting": 84,
+          "passing": 88,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Дж. Миллер", "shooting": 84, "passing": 86, "defense": 81, "discipline": 72, "lane": 0},
-        {"name": "Таварес", "shooting": 83, "passing": 82, "defense": 81, "discipline": 86, "lane": 1},
-        {"name": "Бозер", "shooting": 86, "passing": 79, "defense": 76, "discipline": 86, "lane": 2}
+        {
+          "name": "Ли",
+          "shooting": 80,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Кули",
+          "shooting": 85,
+          "passing": 84,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Гюнтер",
+          "shooting": 87,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Майер", "shooting": 84, "passing": 78, "defense": 77, "discipline": 74, "lane": 0},
-        {"name": "Хишир", "shooting": 80, "passing": 84, "defense": 88, "discipline": 90, "lane": 1},
-        {"name": "Барзал", "shooting": 79, "passing": 88, "defense": 77, "discipline": 84, "lane": 2}
+        {
+          "name": "Макбэйн",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Хэйтон",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Крауз",
+          "shooting": 78,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Гарланд", "shooting": 77, "passing": 80, "defense": 78, "discipline": 82, "lane": 0},
-        {"name": "Хертл", "shooting": 80, "passing": 79, "defense": 81, "discipline": 84, "lane": 1},
-        {"name": "Хорват", "shooting": 82, "passing": 78, "defense": 83, "discipline": 86, "lane": 2}
+        {
+          "name": "Бориков",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 77,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Стенлунд",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 83,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Ямамото",
+          "shooting": 74,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Йоси", "shooting": 83, "passing": 89, "defense": 84, "discipline": 86, "lane": 0},
-        {"name": "Теодор", "shooting": 79, "passing": 85, "defense": 82, "discipline": 88, "lane": 2}
+        {
+          "name": "Сергачёв",
+          "shooting": 79,
+          "passing": 84,
+          "defense": 84,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Марино",
+          "shooting": 70,
+          "passing": 76,
+          "defense": 85,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Сидер", "shooting": 76, "passing": 80, "defense": 87, "discipline": 78, "lane": 0},
-        {"name": "Добсон", "shooting": 78, "passing": 84, "defense": 82, "discipline": 86, "lane": 2}
+        {
+          "name": "Симашев",
+          "shooting": 74,
+          "passing": 77,
+          "defense": 84,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Уигар",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 84,
+          "discipline": 76,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Экхольм", "shooting": 74, "passing": 78, "defense": 86, "discipline": 82, "lane": 0},
-        {"name": "Бродин", "shooting": 69, "passing": 75, "defense": 89, "discipline": 92, "lane": 2}
+        {
+          "name": "Шмидт",
+          "shooting": 72,
+          "passing": 76,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Пик",
+          "shooting": 69,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Маркстрём", "skill": 85},
-      {"name": "Биннингтон", "skill": 83}
-    ]
+      {
+        "name": "Веймелка",
+        "skill": 85
+      },
+      {
+        "name": "Косса",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg"
   },
-  "Пурпурные Драконы": {
-    "short": "ПД",
-    "color": "#7c3aed",
+  "Медведи": {
+    "short": "МЕД",
+    "color": "#b45309",
     "forwards": [
       [
-        {"name": "Свечников", "shooting": 86, "passing": 83, "defense": 77, "discipline": 72, "lane": 0},
-        {"name": "Кузнецов", "shooting": 79, "passing": 89, "defense": 73, "discipline": 78, "lane": 1},
-        {"name": "Мичков", "shooting": 86, "passing": 87, "defense": 72, "discipline": 80, "lane": 2}
+        {
+          "name": "Заха",
+          "shooting": 80,
+          "passing": 82,
+          "defense": 83,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Э. Линдхольм",
+          "shooting": 80,
+          "passing": 82,
+          "defense": 86,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Пастрняк",
+          "shooting": 92,
+          "passing": 86,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Гусев", "shooting": 80, "passing": 88, "defense": 72, "discipline": 86, "lane": 0},
-        {"name": "Шипачёв", "shooting": 76, "passing": 90, "defense": 76, "discipline": 88, "lane": 1},
-        {"name": "Демидов", "shooting": 82, "passing": 86, "defense": 74, "discipline": 84, "lane": 2}
+        {
+          "name": "Петерка",
+          "shooting": 84,
+          "passing": 82,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Миттельштадт",
+          "shooting": 78,
+          "passing": 83,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Гики",
+          "shooting": 82,
+          "passing": 77,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Бучневич", "shooting": 82, "passing": 83, "defense": 81, "discipline": 82, "lane": 0},
-        {"name": "Морозов", "shooting": 78, "passing": 82, "defense": 79, "discipline": 84, "lane": 1},
-        {"name": "Дорофеев", "shooting": 83, "passing": 76, "defense": 75, "discipline": 84, "lane": 2}
+        {
+          "name": "Хагенс",
+          "shooting": 78,
+          "passing": 82,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Минтен",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Хуснутдинов",
+          "shooting": 74,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Григоренко", "shooting": 79, "passing": 78, "defense": 78, "discipline": 84, "lane": 0},
-        {"name": "Наместников", "shooting": 75, "passing": 78, "defense": 82, "discipline": 82, "lane": 1},
-        {"name": "Радулов", "shooting": 80, "passing": 81, "defense": 77, "discipline": 66, "lane": 2}
+        {
+          "name": "Жанно",
+          "shooting": 74,
+          "passing": 71,
+          "defense": 80,
+          "discipline": 66,
+          "lane": 0
+        },
+        {
+          "name": "Курали",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Кастелич",
+          "shooting": 72,
+          "passing": 70,
+          "defense": 79,
+          "discipline": 68,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Никишин", "shooting": 82, "passing": 83, "defense": 86, "discipline": 78, "lane": 0},
-        {"name": "Зуб", "shooting": 71, "passing": 75, "defense": 86, "discipline": 86, "lane": 2}
+        {
+          "name": "Х. Линдхольм",
+          "shooting": 75,
+          "passing": 81,
+          "defense": 86,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Макэвой",
+          "shooting": 78,
+          "passing": 83,
+          "defense": 87,
+          "discipline": 78,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Минтюков", "shooting": 76, "passing": 81, "defense": 80, "discipline": 82, "lane": 0},
-        {"name": "Замула", "shooting": 72, "passing": 77, "defense": 81, "discipline": 84, "lane": 2}
+        {
+          "name": "Лорей",
+          "shooting": 75,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Борген",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 78,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Куликов", "shooting": 69, "passing": 73, "defense": 82, "discipline": 76, "lane": 0},
-        {"name": "Любушкин", "shooting": 67, "passing": 70, "defense": 82, "discipline": 74, "lane": 2}
+        {
+          "name": "Задоров",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 83,
+          "discipline": 64,
+          "lane": 0
+        },
+        {
+          "name": "Йокихарью",
+          "shooting": 71,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Кочетков", "skill": 85},
-      {"name": "Аскаров", "skill": 83}
-    ]
+      {
+        "name": "Сваймен",
+        "skill": 86
+      },
+      {
+        "name": "ДиПьетро",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
   },
-  "Чёрные Рыцари": {
-    "short": "ЧР",
-    "color": "#334155",
+  "Молнии": {
+    "short": "МОЛ",
+    "color": "#1d4ed8",
     "forwards": [
       [
-        {"name": "Кофилд", "shooting": 88, "passing": 78, "defense": 74, "discipline": 88, "lane": 0},
-        {"name": "Сузуки", "shooting": 82, "passing": 86, "defense": 84, "discipline": 88, "lane": 1},
-        {"name": "Штюцле", "shooting": 83, "passing": 88, "defense": 77, "discipline": 82, "lane": 2}
+        {
+          "name": "Гюнцель",
+          "shooting": 87,
+          "passing": 84,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Пойнт",
+          "shooting": 86,
+          "passing": 86,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Кучеров",
+          "shooting": 89,
+          "passing": 96,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Крайдер", "shooting": 85, "passing": 76, "defense": 80, "discipline": 84, "lane": 0},
-        {"name": "Зибанежад", "shooting": 84, "passing": 84, "defense": 82, "discipline": 88, "lane": 1},
-        {"name": "Кайру", "shooting": 84, "passing": 81, "defense": 74, "discipline": 86, "lane": 2}
+        {
+          "name": "Хэгел",
+          "shooting": 84,
+          "passing": 82,
+          "defense": 85,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Сирелли",
+          "shooting": 78,
+          "passing": 79,
+          "defense": 88,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Гонсалвеш",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Хэгел", "shooting": 82, "passing": 80, "defense": 84, "discipline": 84, "lane": 0},
-        {"name": "Томас", "shooting": 78, "passing": 89, "defense": 82, "discipline": 88, "lane": 1},
-        {"name": "Славковски", "shooting": 80, "passing": 79, "defense": 79, "discipline": 78, "lane": 2}
+        {
+          "name": "Михеев",
+          "shooting": 76,
+          "passing": 75,
+          "defense": 83,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Гурд",
+          "shooting": 75,
+          "passing": 76,
+          "defense": 84,
+          "discipline": 74,
+          "lane": 1
+        },
+        {
+          "name": "Хольмберг",
+          "shooting": 73,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Лафреньер", "shooting": 81, "passing": 80, "defense": 77, "discipline": 82, "lane": 0},
-        {"name": "Трочек", "shooting": 79, "passing": 81, "defense": 85, "discipline": 76, "lane": 1},
-        {"name": "Какко", "shooting": 76, "passing": 77, "defense": 82, "discipline": 86, "lane": 2}
+        {
+          "name": "Гиргенсонс",
+          "shooting": 71,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Гики К.",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "О'Райлли С.",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 2
+        }
       ]
     ],
     "defense": [
       [
-        {"name": "Бушар", "shooting": 85, "passing": 87, "defense": 79, "discipline": 86, "lane": 0},
-        {"name": "Сэнхейм", "shooting": 75, "passing": 80, "defense": 85, "discipline": 84, "lane": 2}
+        {
+          "name": "Мозер",
+          "shooting": 72,
+          "passing": 78,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Карлсон",
+          "shooting": 79,
+          "passing": 84,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
       ],
       [
-        {"name": "М. Райлли", "shooting": 77, "passing": 84, "defense": 81, "discipline": 86, "lane": 0},
-        {"name": "Чернак", "shooting": 70, "passing": 73, "defense": 87, "discipline": 74, "lane": 2}
+        {
+          "name": "Макдона",
+          "shooting": 70,
+          "passing": 75,
+          "defense": 88,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Чернак",
+          "shooting": 70,
+          "passing": 73,
+          "defense": 86,
+          "discipline": 74,
+          "lane": 2
+        }
       ],
       [
-        {"name": "Дотти", "shooting": 76, "passing": 81, "defense": 85, "discipline": 80, "lane": 0},
-        {"name": "Макдона", "shooting": 70, "passing": 75, "defense": 88, "discipline": 88, "lane": 2}
+        {
+          "name": "Хедман",
+          "shooting": 79,
+          "passing": 84,
+          "defense": 86,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Лиллеберг",
+          "shooting": 68,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 2
+        }
       ]
     ],
     "goalies": [
-      {"name": "Гибсон", "skill": 85},
-      {"name": "Скиннер", "skill": 82}
-    ]
+      {
+        "name": "Василевский",
+        "skill": 88
+      },
+      {
+        "name": "Хильдеби",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg"
+  },
+  "Нефтяники": {
+    "short": "НЕФ",
+    "color": "#f97316",
+    "forwards": [
+      [
+        {
+          "name": "Подколзин",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Макдэвид",
+          "shooting": 92,
+          "passing": 97,
+          "defense": 81,
+          "discipline": 85,
+          "lane": 1
+        },
+        {
+          "name": "Савой",
+          "shooting": 79,
+          "passing": 81,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Ньюджент-Хопкинс",
+          "shooting": 80,
+          "passing": 85,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Драйзайтль",
+          "shooting": 94,
+          "passing": 90,
+          "defense": 78,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Капанен К.",
+          "shooting": 76,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бразо",
+          "shooting": 76,
+          "passing": 74,
+          "defense": 78,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Дикинсон",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 83,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Джозеф",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фредерик",
+          "shooting": 73,
+          "passing": 72,
+          "defense": 79,
+          "discipline": 70,
+          "lane": 0
+        },
+        {
+          "name": "Дак К.",
+          "shooting": 72,
+          "passing": 72,
+          "defense": 78,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Джонс М.",
+          "shooting": 72,
+          "passing": 71,
+          "defense": 78,
+          "discipline": 74,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Экхольм",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 87,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Бушар",
+          "shooting": 86,
+          "passing": 88,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Уолман",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Мерфи",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 83,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Мухамадуллин",
+          "shooting": 72,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Эмберсон",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Андерсен",
+        "skill": 84
+      },
+      {
+        "name": "Джарри",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg"
+  },
+  "Огни": {
+    "short": "ОГН",
+    "color": "#dc2626",
+    "forwards": [
+      [
+        {
+          "name": "Юбердо",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 74,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Фрост",
+          "shooting": 77,
+          "passing": 81,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Коронато",
+          "shooting": 83,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фараби",
+          "shooting": 78,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Зари",
+          "shooting": 79,
+          "passing": 80,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Шарангович",
+          "shooting": 81,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гридин",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Бэклунд",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Строум Р.",
+          "shooting": 75,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гонзек",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Поспишил",
+          "shooting": 74,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 64,
+          "lane": 1
+        },
+        {
+          "name": "Клапка",
+          "shooting": 73,
+          "passing": 71,
+          "defense": 78,
+          "discipline": 72,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Баль",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 84,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Парек",
+          "shooting": 78,
+          "passing": 85,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Миддлтон",
+          "shooting": 70,
+          "passing": 73,
+          "defense": 83,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Уайтклауд",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Немец",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Кузнецов Я.",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Вулф",
+        "skill": 86
+      },
+      {
+        "name": "Кули Д.",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg"
+  },
+  "Островитяне": {
+    "short": "ОСТ",
+    "color": "#00539b",
+    "forwards": [
+      [
+        {
+          "name": "Палмери",
+          "shooting": 83,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Барзал",
+          "shooting": 80,
+          "passing": 90,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Хорват",
+          "shooting": 84,
+          "passing": 81,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Маччелли",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 75,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Пажо",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Дюклер",
+          "shooting": 82,
+          "passing": 76,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Хольмстрём",
+          "shooting": 78,
+          "passing": 77,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Ричи",
+          "shooting": 77,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Цыплаков",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Хейнеман",
+          "shooting": 75,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Сизикас",
+          "shooting": 72,
+          "passing": 74,
+          "defense": 86,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Шабанов",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 73,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Шефер",
+          "shooting": 84,
+          "passing": 87,
+          "defense": 83,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Пулок",
+          "shooting": 79,
+          "passing": 78,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Пелек",
+          "shooting": 70,
+          "passing": 76,
+          "defense": 89,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Романов",
+          "shooting": 72,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 72,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Боквист",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Мэйфилд",
+          "shooting": 69,
+          "passing": 71,
+          "defense": 82,
+          "discipline": 72,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Сорокин",
+        "skill": 88
+      },
+      {
+        "name": "Варламов",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg"
+  },
+  "Пантеры": {
+    "short": "ПАН",
+    "color": "#b91c1c",
+    "forwards": [
+      [
+        {
+          "name": "М. Ткачук",
+          "shooting": 88,
+          "passing": 87,
+          "defense": 79,
+          "discipline": 68,
+          "lane": 0
+        },
+        {
+          "name": "Барков",
+          "shooting": 84,
+          "passing": 91,
+          "defense": 93,
+          "discipline": 94,
+          "lane": 1
+        },
+        {
+          "name": "Райнхарт",
+          "shooting": 90,
+          "passing": 83,
+          "defense": 84,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Б. Ткачук",
+          "shooting": 85,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 62,
+          "lane": 0
+        },
+        {
+          "name": "Беннетт",
+          "shooting": 80,
+          "passing": 77,
+          "defense": 81,
+          "discipline": 66,
+          "lane": 1
+        },
+        {
+          "name": "Маршан",
+          "shooting": 82,
+          "passing": 84,
+          "defense": 82,
+          "discipline": 70,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Верхеге",
+          "shooting": 84,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Лунделл",
+          "shooting": 79,
+          "passing": 81,
+          "defense": 86,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Луостаринен",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 84,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гаджович",
+          "shooting": 72,
+          "passing": 71,
+          "defense": 79,
+          "discipline": 64,
+          "lane": 0
+        },
+        {
+          "name": "Носек",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Кунин",
+          "shooting": 74,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Форслинг",
+          "shooting": 76,
+          "passing": 81,
+          "defense": 91,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Экблад",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 84,
+          "discipline": 76,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Миккола",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 85,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Джонс С.",
+          "shooting": 77,
+          "passing": 82,
+          "defense": 83,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Куликов",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 82,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Балинскис",
+          "shooting": 71,
+          "passing": 75,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Маркстрём",
+        "skill": 85
+      },
+      {
+        "name": "Ванечек",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg"
+  },
+  "Пингвины": {
+    "short": "ПИН",
+    "color": "#ca8a04",
+    "forwards": [
+      [
+        {
+          "name": "Ракелл",
+          "shooting": 82,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Кросби",
+          "shooting": 87,
+          "passing": 92,
+          "defense": 85,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Раст",
+          "shooting": 82,
+          "passing": 79,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кузьменко",
+          "shooting": 81,
+          "passing": 78,
+          "defense": 73,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Малкин",
+          "shooting": 84,
+          "passing": 87,
+          "defense": 76,
+          "discipline": 70,
+          "lane": 1
+        },
+        {
+          "name": "Новак",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 77,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Макгроарти",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Киндел",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Койвунен",
+          "shooting": 76,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Дьюар",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Лизотт",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Чинахов",
+          "shooting": 79,
+          "passing": 74,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Жирар",
+          "shooting": 72,
+          "passing": 81,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Карлссон Э.",
+          "shooting": 81,
+          "passing": 90,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Уотерспун",
+          "shooting": 69,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Летанг",
+          "shooting": 77,
+          "passing": 82,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Грейвз",
+          "shooting": 70,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Клифтон",
+          "shooting": 70,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Шилов",
+        "skill": 83
+      },
+      {
+        "name": "Бломквист",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg"
+  },
+  "Сабли": {
+    "short": "САБ",
+    "color": "#1e3a8a",
+    "forwards": [
+      [
+        {
+          "name": "Бенсон",
+          "shooting": 79,
+          "passing": 83,
+          "defense": 80,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Норрис",
+          "shooting": 83,
+          "passing": 79,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Томпсон Т.",
+          "shooting": 91,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кулих",
+          "shooting": 83,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Маклауд Р.",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Куинн",
+          "shooting": 84,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Эстлунд",
+          "shooting": 76,
+          "passing": 80,
+          "defense": 77,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Кребс",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Доан",
+          "shooting": 78,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Маленстин",
+          "shooting": 72,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Козак",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Хелениус",
+          "shooting": 75,
+          "passing": 77,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Далин",
+          "shooting": 83,
+          "passing": 89,
+          "defense": 84,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Шнайдер Б.",
+          "shooting": 71,
+          "passing": 74,
+          "defense": 83,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Пауэр",
+          "shooting": 76,
+          "passing": 84,
+          "defense": 80,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Самуэльссон",
+          "shooting": 68,
+          "passing": 73,
+          "defense": 83,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гжельчик",
+          "shooting": 71,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Кревье",
+          "shooting": 69,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Луукконен",
+        "skill": 84
+      },
+      {
+        "name": "Лайон",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg"
+  },
+  "Сенаторы": {
+    "short": "СЕН",
+    "color": "#be123c",
+    "forwards": [
+      [
+        {
+          "name": "Эклунд",
+          "shooting": 80,
+          "passing": 83,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Штюцле",
+          "shooting": 85,
+          "passing": 89,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Батерсон",
+          "shooting": 83,
+          "passing": 83,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Зеттерлунд",
+          "shooting": 80,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Козенс",
+          "shooting": 80,
+          "passing": 80,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Жиру",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бураковски",
+          "shooting": 79,
+          "passing": 78,
+          "defense": 75,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Пинто",
+          "shooting": 80,
+          "passing": 78,
+          "defense": 84,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Грейг",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фёгеле У.",
+          "shooting": 75,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Годетт",
+          "shooting": 76,
+          "passing": 74,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Амадио",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Сандерсон",
+          "shooting": 77,
+          "passing": 86,
+          "defense": 86,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Зуб",
+          "shooting": 71,
+          "passing": 75,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Шабо",
+          "shooting": 76,
+          "passing": 83,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Спенс",
+          "shooting": 73,
+          "passing": 79,
+          "defense": 79,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Клевен",
+          "shooting": 69,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Матинпало",
+          "shooting": 68,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Ульмарк",
+        "skill": 86
+      },
+      {
+        "name": "Раймер",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg"
+  },
+  "Синие Мундиры": {
+    "short": "МУН",
+    "color": "#002654",
+    "forwards": [
+      [
+        {
+          "name": "Найз",
+          "shooting": 83,
+          "passing": 80,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Фантилли",
+          "shooting": 84,
+          "passing": 82,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Ничушкин",
+          "shooting": 82,
+          "passing": 78,
+          "defense": 84,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Джонсон",
+          "shooting": 79,
+          "passing": 83,
+          "defense": 75,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Монахан",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Гарланд",
+          "shooting": 78,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Воронков",
+          "shooting": 78,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 70,
+          "lane": 0
+        },
+        {
+          "name": "Койл",
+          "shooting": 77,
+          "passing": 79,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Силлинджер",
+          "shooting": 77,
+          "passing": 77,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Дель Бель",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Лундестрём",
+          "shooting": 72,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Оливье",
+          "shooting": 73,
+          "passing": 70,
+          "defense": 79,
+          "discipline": 62,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Веренски",
+          "shooting": 83,
+          "passing": 87,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Проворов",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Матейчук",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Северсон",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фаббро",
+          "shooting": 71,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Гудбрансон",
+          "shooting": 67,
+          "passing": 69,
+          "defense": 81,
+          "discipline": 68,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Гривз",
+        "skill": 83
+      },
+      {
+        "name": "Тэлбот",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg"
+  },
+  "Столичные": {
+    "short": "СТЛ",
+    "color": "#c8102e",
+    "forwards": [
+      [
+        {
+          "name": "Овечкин",
+          "shooting": 93,
+          "passing": 80,
+          "defense": 73,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Строум Д.",
+          "shooting": 81,
+          "passing": 87,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Кайру",
+          "shooting": 85,
+          "passing": 82,
+          "defense": 75,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Протас",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 84,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Дюбуа",
+          "shooting": 79,
+          "passing": 81,
+          "defense": 82,
+          "discipline": 74,
+          "lane": 1
+        },
+        {
+          "name": "Уилсон",
+          "shooting": 81,
+          "passing": 77,
+          "defense": 82,
+          "discipline": 64,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Так",
+          "shooting": 82,
+          "passing": 81,
+          "defense": 81,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Дженнер",
+          "shooting": 79,
+          "passing": 77,
+          "defense": 84,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Леонард",
+          "shooting": 81,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Бовилье",
+          "shooting": 75,
+          "passing": 75,
+          "defense": 78,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Сурдиф",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 1
+        },
+        {
+          "name": "Мирошниченко",
+          "shooting": 77,
+          "passing": 75,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Чикран",
+          "shooting": 81,
+          "passing": 82,
+          "defense": 83,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Рой М.",
+          "shooting": 72,
+          "passing": 76,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Фехервари",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 84,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Сандин",
+          "shooting": 73,
+          "passing": 80,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Хатсон К.",
+          "shooting": 74,
+          "passing": 80,
+          "defense": 77,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Лильегрен",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Томпсон Л.",
+        "skill": 86
+      },
+      {
+        "name": "Линдгрен Ч.",
+        "skill": 83
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_light.svg"
+  },
+  "Стражи": {
+    "short": "СТР",
+    "color": "#1e40af",
+    "forwards": [
+      [
+        {
+          "name": "Дорофеев",
+          "shooting": 84,
+          "passing": 78,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Дж. Миллер",
+          "shooting": 84,
+          "passing": 86,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 1
+        },
+        {
+          "name": "Лафреньер",
+          "shooting": 82,
+          "passing": 82,
+          "defense": 77,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кайлли",
+          "shooting": 79,
+          "passing": 77,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Зибанежад",
+          "shooting": 83,
+          "passing": 83,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Перро Г.",
+          "shooting": 78,
+          "passing": 82,
+          "defense": 75,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Отманн",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 77,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Пярссинен",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Берард",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Картье",
+          "shooting": 74,
+          "passing": 72,
+          "defense": 80,
+          "discipline": 74,
+          "lane": 0
+        },
+        {
+          "name": "Кэррик С.",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 1
+        },
+        {
+          "name": "Ремпе",
+          "shooting": 71,
+          "passing": 70,
+          "defense": 77,
+          "discipline": 58,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Гавриков",
+          "shooting": 71,
+          "passing": 75,
+          "defense": 87,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Фокс",
+          "shooting": 78,
+          "passing": 88,
+          "defense": 84,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Суси",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Морроу",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Вааканайнен",
+          "shooting": 68,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Робертсон М.",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Шестёркин",
+        "skill": 88
+      },
+      {
+        "name": "Квик",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg"
+  },
+  "Ураганы": {
+    "short": "УРА",
+    "color": "#991b1b",
+    "forwards": [
+      [
+        {
+          "name": "Свечников",
+          "shooting": 86,
+          "passing": 83,
+          "defense": 78,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Ахо",
+          "shooting": 85,
+          "passing": 89,
+          "defense": 85,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Джарвис",
+          "shooting": 86,
+          "passing": 84,
+          "defense": 85,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Элерс",
+          "shooting": 83,
+          "passing": 82,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Станковен",
+          "shooting": 80,
+          "passing": 82,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Блэйк",
+          "shooting": 80,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Холл",
+          "shooting": 78,
+          "passing": 80,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Котканиеми",
+          "shooting": 75,
+          "passing": 78,
+          "defense": 81,
+          "discipline": 78,
+          "lane": 1
+        },
+        {
+          "name": "Мартинук",
+          "shooting": 75,
+          "passing": 76,
+          "defense": 84,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Робинсон",
+          "shooting": 74,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Стаал Дж.",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 89,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Каррье У.",
+          "shooting": 74,
+          "passing": 72,
+          "defense": 81,
+          "discipline": 76,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Славин",
+          "shooting": 71,
+          "passing": 78,
+          "defense": 93,
+          "discipline": 94,
+          "lane": 0
+        },
+        {
+          "name": "Никишин",
+          "shooting": 82,
+          "passing": 84,
+          "defense": 86,
+          "discipline": 78,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Миллер К.",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 84,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Уокер Ш.",
+          "shooting": 74,
+          "passing": 78,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гостисбеер",
+          "shooting": 78,
+          "passing": 85,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Чэтфилд",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 85,
+          "discipline": 82,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Кочетков",
+        "skill": 87
+      },
+      {
+        "name": "Бусси",
+        "skill": 84
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg"
+  },
+  "Утки": {
+    "short": "УТК",
+    "color": "#ea580c",
+    "forwards": [
+      [
+        {
+          "name": "Готье",
+          "shooting": 88,
+          "passing": 81,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Карлссон Л.",
+          "shooting": 84,
+          "passing": 86,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 1
+        },
+        {
+          "name": "Сеннеке",
+          "shooting": 84,
+          "passing": 82,
+          "defense": 75,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Ватрано",
+          "shooting": 82,
+          "passing": 74,
+          "defense": 76,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Гранлунд",
+          "shooting": 77,
+          "passing": 84,
+          "defense": 80,
+          "discipline": 88,
+          "lane": 1
+        },
+        {
+          "name": "Терри",
+          "shooting": 82,
+          "passing": 83,
+          "defense": 76,
+          "discipline": 86,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Киллорн",
+          "shooting": 76,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 0
+        },
+        {
+          "name": "Пёлинг",
+          "shooting": 74,
+          "passing": 75,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Коланджело",
+          "shooting": 76,
+          "passing": 74,
+          "defense": 77,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Нестеренко",
+          "shooting": 74,
+          "passing": 73,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Уош",
+          "shooting": 72,
+          "passing": 73,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Грир",
+          "shooting": 72,
+          "passing": 71,
+          "defense": 78,
+          "discipline": 66,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Лакомб",
+          "shooting": 77,
+          "passing": 83,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Люно",
+          "shooting": 74,
+          "passing": 79,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Минтюков",
+          "shooting": 76,
+          "passing": 81,
+          "defense": 80,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Хеллесон",
+          "shooting": 71,
+          "passing": 74,
+          "defense": 81,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Зеллвегер",
+          "shooting": 75,
+          "passing": 80,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Дженсен",
+          "shooting": 69,
+          "passing": 74,
+          "defense": 82,
+          "discipline": 86,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Достал",
+        "skill": 85
+      },
+      {
+        "name": "Хуссо",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg"
+  },
+  "Хищники": {
+    "short": "ХИЩ",
+    "color": "#a16207",
+    "forwards": [
+      [
+        {
+          "name": "Форсберг",
+          "shooting": 89,
+          "passing": 84,
+          "defense": 78,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "О'Райлли Р.",
+          "shooting": 78,
+          "passing": 81,
+          "defense": 88,
+          "discipline": 92,
+          "lane": 1
+        },
+        {
+          "name": "Стамкос",
+          "shooting": 87,
+          "passing": 79,
+          "defense": 75,
+          "discipline": 82,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Колтон",
+          "shooting": 80,
+          "passing": 76,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Бурк М.",
+          "shooting": 78,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Маршессо",
+          "shooting": 83,
+          "passing": 80,
+          "defense": 77,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Хёгландер",
+          "shooting": 77,
+          "passing": 76,
+          "defense": 78,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Райт",
+          "shooting": 78,
+          "passing": 79,
+          "defense": 79,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Пинчук",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Керфут",
+          "shooting": 73,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Друри",
+          "shooting": 74,
+          "passing": 76,
+          "defense": 82,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Шефер Р.",
+          "shooting": 74,
+          "passing": 73,
+          "defense": 78,
+          "discipline": 80,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Йоси",
+          "shooting": 82,
+          "passing": 89,
+          "defense": 83,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Пербикс",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 81,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Шей",
+          "shooting": 76,
+          "passing": 79,
+          "defense": 83,
+          "discipline": 82,
+          "lane": 0
+        },
+        {
+          "name": "Хейг",
+          "shooting": 71,
+          "passing": 73,
+          "defense": 83,
+          "discipline": 74,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Вилсбю",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 80,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Страбл",
+          "shooting": 69,
+          "passing": 73,
+          "defense": 80,
+          "discipline": 76,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Сарос",
+        "skill": 86
+      },
+      {
+        "name": "Аннунен",
+        "skill": 82
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg"
+  },
+  "Чёрные Ястребы": {
+    "short": "ЯСТ",
+    "color": "#cf0a2c",
+    "forwards": [
+      [
+        {
+          "name": "Бертуцци",
+          "shooting": 81,
+          "passing": 77,
+          "defense": 74,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Бедард",
+          "shooting": 90,
+          "passing": 89,
+          "defense": 73,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Канцеров",
+          "shooting": 81,
+          "passing": 80,
+          "defense": 74,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Мур",
+          "shooting": 77,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 0
+        },
+        {
+          "name": "Назар",
+          "shooting": 78,
+          "passing": 80,
+          "defense": 77,
+          "discipline": 84,
+          "lane": 1
+        },
+        {
+          "name": "Фронделл",
+          "shooting": 80,
+          "passing": 78,
+          "defense": 76,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Терявяйнен",
+          "shooting": 76,
+          "passing": 83,
+          "defense": 81,
+          "discipline": 88,
+          "lane": 0
+        },
+        {
+          "name": "Донато",
+          "shooting": 79,
+          "passing": 76,
+          "defense": 76,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Кейн",
+          "shooting": 80,
+          "passing": 87,
+          "defense": 69,
+          "discipline": 88,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Гринуэй",
+          "shooting": 73,
+          "passing": 73,
+          "defense": 81,
+          "discipline": 72,
+          "lane": 0
+        },
+        {
+          "name": "Грин",
+          "shooting": 73,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 82,
+          "lane": 1
+        },
+        {
+          "name": "Манджапане",
+          "shooting": 77,
+          "passing": 75,
+          "defense": 80,
+          "discipline": 80,
+          "lane": 2
+        }
+      ]
+    ],
+    "defense": [
+      [
+        {
+          "name": "Власич",
+          "shooting": 71,
+          "passing": 76,
+          "defense": 86,
+          "discipline": 86,
+          "lane": 0
+        },
+        {
+          "name": "Ринзел",
+          "shooting": 76,
+          "passing": 81,
+          "defense": 78,
+          "discipline": 84,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Байрэм",
+          "shooting": 75,
+          "passing": 80,
+          "defense": 80,
+          "discipline": 78,
+          "lane": 0
+        },
+        {
+          "name": "Левшунов",
+          "shooting": 75,
+          "passing": 78,
+          "defense": 79,
+          "discipline": 80,
+          "lane": 2
+        }
+      ],
+      [
+        {
+          "name": "Кайзер",
+          "shooting": 70,
+          "passing": 74,
+          "defense": 79,
+          "discipline": 76,
+          "lane": 0
+        },
+        {
+          "name": "Коул",
+          "shooting": 68,
+          "passing": 72,
+          "defense": 82,
+          "discipline": 74,
+          "lane": 2
+        }
+      ]
+    ],
+    "goalies": [
+      {
+        "name": "Найт",
+        "skill": 84
+      },
+      {
+        "name": "Коммессо",
+        "skill": 81
+      }
+    ],
+    "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg"
   }
 }

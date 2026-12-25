@@ -6,6 +6,7 @@ from hockey_engine import (
     create_team_from_league,
     get_league_team_names,
     get_team_goalie_labels,
+    get_team_logo,
     simulate_match_2d,
 )
 
@@ -16,8 +17,21 @@ def format_toi(seconds: int) -> str:
     return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
+def render_team_header(team: Team):
+    st.markdown(
+        f"""
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <img src="{team.logo}" width="36" height="36"
+               style="background:#ffffff; border-radius:8px; padding:2px; object-fit:contain;" />
+          <h3 style="margin:0;">{team.name} ({team.short_name})</h3>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_team_box_score(team: Team):
-    st.subheader(f"{team.name} ({team.short_name})")
+    render_team_header(team)
     skaters = sorted(team.all_skaters, key=lambda p: (p.points, p.goals, p.shots), reverse=True)
     rows = []
     for p in skaters:
@@ -53,6 +67,7 @@ def render_team_box_score(team: Team):
 def render_rink_player(replay: dict):
     ta: Team = replay["team_a"]
     tb: Team = replay["team_b"]
+
     payload = {
         "stages": replay["stages"],
         "roster": replay["roster"],
@@ -64,6 +79,8 @@ def render_rink_player(replay: dict):
         "shortB": tb.short_name,
         "colorA": ta.color,
         "colorB": tb.color,
+        "logoA": ta.logo,
+        "logoB": tb.logo,
     }
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
@@ -90,12 +107,36 @@ def render_rink_player(replay: dict):
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         margin-bottom: 10px;
       }}
-      .team-left {{ text-align: right; }}
-      .team-right {{ text-align: left; }}
+      .team-side {{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }}
+      .team-side.left {{ justify-content: flex-end; text-align: right; }}
+      .team-side.right {{ justify-content: flex-start; text-align: left; }}
+      .team-logo {{
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 10px;
+        padding: 4px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }}
       .team-name {{ font-size: 18px; font-weight: 700; }}
+      .away-badge {{
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #ffffff;
+        vertical-align: middle;
+        margin-left: 6px;
+      }}
       .team-meta {{ font-size: 12px; color: #94a3b8; margin-top: 2px; }}
       .score-box {{
         background: #020617;
@@ -176,18 +217,24 @@ def render_rink_player(replay: dict):
     <body>
     <div class="arena">
       <div class="scoreboard">
-        <div class="team-left">
-          <div class="team-name" id="nameA"></div>
-          <div class="team-meta" id="metaA"></div>
+        <div class="team-side left">
+          <div>
+            <div class="team-name" id="nameA"></div>
+            <div class="team-meta" id="metaA"></div>
+          </div>
+          <img id="logoA" class="team-logo" alt="A" />
         </div>
         <div class="score-box">
           <div class="score-num" id="scoreNum">0 : 0</div>
           <div class="clock-txt" id="clockTxt">1-й период • 00:00</div>
           <div id="ppBannerWrap"></div>
         </div>
-        <div class="team-right">
-          <div class="team-name" id="nameB"></div>
-          <div class="team-meta" id="metaB"></div>
+        <div class="team-side right">
+          <img id="logoB" class="team-logo" alt="B" />
+          <div>
+            <div class="team-name" id="nameB"></div>
+            <div class="team-meta" id="metaB"></div>
+          </div>
         </div>
       </div>
 
@@ -225,9 +272,12 @@ def render_rink_player(replay: dict):
       const elNameA = document.getElementById("nameA");
       const elNameB = document.getElementById("nameB");
       elNameA.textContent = DATA.teamA;
-      elNameB.textContent = DATA.teamB;
       elNameA.style.color = DATA.colorA;
-      elNameB.style.color = DATA.colorB;
+      elNameB.innerHTML = `${{DATA.teamB}}<span class="away-badge" style="color:${{DATA.colorB}}; border: 2px solid ${{DATA.colorB}};">ВЫЕЗД</span>`;
+      elNameB.style.color = "#f8fafc";
+
+      document.getElementById("logoA").src = DATA.logoA;
+      document.getElementById("logoB").src = DATA.logoB;
 
       const canvas = document.getElementById("rink");
       const ctx = canvas.getContext("2d");
@@ -491,7 +541,6 @@ def render_rink_player(replay: dict):
           }}
 
           const isHome = meta.team === 0;
-          const fill = isHome ? DATA.colorA : DATA.colorB;
           const radius = meta.pos === "G" ? 11 : 9.5;
           const isOwner = pid === ownerPid;
 
@@ -500,9 +549,9 @@ def render_rink_player(replay: dict):
 
           if (isOwner) {{
             ctx.beginPath();
-            ctx.arc(sx(x), sy(y), radius + 4.5, 0, Math.PI * 2);
-            ctx.strokeStyle = "#facc15";
-            ctx.lineWidth = 2.5;
+            ctx.arc(sx(x), sy(y), radius + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 3;
             ctx.stroke();
           }}
 
@@ -518,18 +567,33 @@ def render_rink_player(replay: dict):
 
           ctx.beginPath();
           ctx.arc(sx(x), sy(y), radius, 0, Math.PI * 2);
-          ctx.fillStyle = fill;
-          ctx.fill();
-          ctx.lineWidth = meta.pos === "G" ? 2.5 : 1.5;
-          ctx.strokeStyle = meta.pos === "G" ? "#fde047" : "#ffffff";
-          ctx.stroke();
+          if (isHome) {{
+            ctx.fillStyle = DATA.colorA;
+            ctx.fill();
+            ctx.lineWidth = meta.pos === "G" ? 2.5 : 1.5;
+            ctx.strokeStyle = meta.pos === "G" ? "#f59e0b" : "#ffffff";
+            ctx.stroke();
+          }} else {{
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.lineWidth = 3.2;
+            ctx.strokeStyle = DATA.colorB;
+            ctx.stroke();
+            if (meta.pos === "G") {{
+              ctx.beginPath();
+              ctx.arc(sx(x), sy(y), radius + 2.5, 0, Math.PI * 2);
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = "#f59e0b";
+              ctx.stroke();
+            }}
+          }}
 
           ctx.fillStyle = status === 1 ? "#f8fafc" : "#0f172a";
           ctx.font = "bold 10px sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(meta.name, sx(x), sy(y) - 12);
+          ctx.fillText(meta.name, sx(x), sy(y) - 13);
 
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = isHome ? "#ffffff" : DATA.colorB;
           ctx.font = "bold 9px sans-serif";
           ctx.fillText(meta.pos, sx(x), sy(y) + 3);
           ctx.restore();
@@ -579,55 +643,76 @@ def render_rink_player(replay: dict):
     st.iframe(html_code, height=760)
 
 
-# --- Боковая панель выбора команд из лиги ---
 all_teams = get_league_team_names()
 
-st.sidebar.header("🏒 Выбор матча (Лига 8 команд)")
+st.sidebar.header("🏒 Выбор матча (32 команды)")
 
-st.sidebar.subheader("Хозяева (слева)")
+st.sidebar.subheader("Хозяева (слева, цветная форма)")
 team_a_name = st.sidebar.selectbox("Команда 1", all_teams, index=0)
+st.sidebar.markdown(
+    f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
+    f'<img src="{get_team_logo(team_a_name)}" width="44" height="44" '
+    f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
+    f'<strong>{team_a_name}</strong></div>',
+    unsafe_allow_html=True,
+)
 goalies_a = get_team_goalie_labels(team_a_name)
 starter_a = st.sidebar.selectbox("Стартовый вратарь", goalies_a, key="gk_a")
 form_a = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_a")
 
 st.sidebar.divider()
-st.sidebar.subheader("Гости (справа)")
+st.sidebar.subheader("Гости (справа, белая форма)")
 away_options = [t for t in all_teams if t != team_a_name]
 team_b_name = st.sidebar.selectbox("Команда 2", away_options, index=0)
+st.sidebar.markdown(
+    f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
+    f'<img src="{get_team_logo(team_b_name)}" width="44" height="44" '
+    f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
+    f'<strong>{team_b_name}</strong></div>',
+    unsafe_allow_html=True,
+)
 goalies_b = get_team_goalie_labels(team_b_name)
 starter_b = st.sidebar.selectbox("Стартовый вратарь", goalies_b, key="gk_b")
 form_b = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_b")
 
-# --- Основной экран ---
 st.title("🏒 2D Симулятор хоккейной лиги")
 
-with st.expander("📋 Сравнение выбранных команд и рейтинги лиги", expanded=("replay" not in st.session_state)):
+with st.expander("📋 Сравнение выбранных команд и рейтинги лиги (32 клуба)", expanded=("replay" not in st.session_state)):
     preview_a, _ = create_team_from_league(team_a_name, 0, 1, goalies_a.index(starter_a), form_a)
     preview_b, _ = create_team_from_league(team_b_name, 1, 100, goalies_b.index(starter_b), form_b)
     ra, rb = preview_a.get_ratings(), preview_b.get_ratings()
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown(f"### {preview_a.name} `[{preview_a.short_name}]`")
+        render_team_header(preview_a)
         st.write(f"⚔️ Атака: **{ra['att']}** | 🛡️ Защита: **{ra['def']}** | 🧤 Вратари: **{ra['gk']}**")
     with c2:
-        st.markdown(f"### {preview_b.name} `[{preview_b.short_name}]`")
+        render_team_header(preview_b)
         st.write(f"⚔️ Атака: **{rb['att']}** | 🛡️ Защита: **{rb['def']}** | 🧤 Вратари: **{rb['gk']}**")
 
-    st.caption("Все клубы лиги:")
+    st.caption("Все 32 клуба лиги:")
     league_rows = []
     for t_name in all_teams:
         t_obj, _ = create_team_from_league(t_name, 0, 1)
         r = t_obj.get_ratings()
         league_rows.append({
+            "Лого": t_obj.logo,
             "Клуб": t_name,
             "Тег": t_obj.short_name,
             "⚔️ Атака": r["att"],
             "🛡️ Защита": r["def"],
             "🧤 Топ-вратарь": r["gk"],
-            "Лидеры": ", ".join(p.name for p in t_obj.forward_lines[0]),
+            "1-е звено": ", ".join(p.name for p in t_obj.forward_lines[0]),
         })
-    st.dataframe(league_rows, hide_index=True, width="stretch")
+    st.dataframe(
+        league_rows,
+        hide_index=True,
+        width="stretch",
+        height=340,
+        column_config={
+            "Лого": st.column_config.ImageColumn("Лого", width="small"),
+        },
+    )
 
 if st.button(f"▶ Сыграть матч: {team_a_name} vs {team_b_name}", type="primary", width="stretch"):
     with st.spinner("Симулируем матч..."):
@@ -656,14 +741,14 @@ if "replay" in st.session_state:
     with tab_goals:
         c1, c2 = st.columns(2)
         with c1:
-            st.subheader(f"Шайбы: {team_a.name}")
+            render_team_header(team_a)
             if team_a.scorers:
                 for s in team_a.scorers:
                     st.write(f"• {s}")
             else:
                 st.caption("Шайб не заброшено")
         with c2:
-            st.subheader(f"Шайбы: {team_b.name}")
+            render_team_header(team_b)
             if team_b.scorers:
                 for s in team_b.scorers:
                     st.write(f"• {s}")
