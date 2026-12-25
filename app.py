@@ -1,50 +1,12 @@
-import time
+import json
 import streamlit as st
-from hockey_engine import Team, create_default_teams, play_match_generator
+from hockey_engine import Team, create_default_teams, simulate_match_2d
 
-st.set_page_config(page_title="Хоккейный симулятор", page_icon="🏒", layout="wide")
-
-
-def get_team_badges(team: Team, opp: Team) -> str:
-    badges = []
-    if team.active_penalty_mins == 0 and opp.active_penalty_mins > 0:
-        badges.append("🔥 Большинство")
-    elif team.active_penalty_mins > 0 and opp.active_penalty_mins == 0:
-        badges.append("🛡️ Меньшинство")
-    elif team.active_penalty_mins > 0 and opp.active_penalty_mins > 0:
-        badges.append("⚔️ 4 на 4")
-
-    if team.empty_net:
-        badges.append("🥅 Пустые ворота (6 полевых)")
-    else:
-        badges.append(f"🧤 {team.current_goalie.name}")
-    return " • ".join(badges)
+st.set_page_config(page_title="2D Хоккейный симулятор", page_icon="🏒", layout="wide")
 
 
-def render_scoreboard(team_a: Team, team_b: Team, stage: str, minute: int, result_note: str):
-    c1, c2, c3 = st.columns([2, 1.5, 2])
-    with c1:
-        st.markdown(f"<h3 style='text-align: right; margin-bottom:0;'>{team_a.name}</h3>", unsafe_allow_html=True)
-        st.markdown(
-            f"<p style='text-align: right; color: gray; margin-top:4px;'>Броски: {team_a.shots} | {get_team_badges(team_a, team_b)}</p>",
-            unsafe_allow_html=True,
-        )
-    with c2:
-        st.markdown(
-            f"<h1 style='text-align: center; margin: 0;'>{team_a.score} : {team_b.score}</h1>",
-            unsafe_allow_html=True,
-        )
-        status_text = f"{stage} ({minute}')" if stage != "Матч завершён" else f"Итог ({result_note})"
-        st.markdown(
-            f"<p style='text-align: center; font-weight: bold; color: #ff4b4b; margin: 0;'>{status_text}</p>",
-            unsafe_allow_html=True,
-        )
-    with c3:
-        st.markdown(f"<h3 style='text-align: left; margin-bottom:0;'>{team_b.name}</h3>", unsafe_allow_html=True)
-        st.markdown(
-            f"<p style='text-align: left; color: gray; margin-top:4px;'>Броски: {team_b.shots} | {get_team_badges(team_b, team_a)}</p>",
-            unsafe_allow_html=True,
-        )
+def format_toi(seconds: int) -> str:
+    return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
 def render_team_box_score(team: Team):
@@ -62,18 +24,18 @@ def render_team_box_score(team: Team):
             "+/-": pm,
             "Бр": p.shots,
             "Штр": p.pim,
-            "TOI": f"{p.toi}'",
+            "TOI": format_toi(p.toi_sec),
         })
     st.dataframe(rows, hide_index=True, width="stretch")
 
     goalie_rows = []
     for idx, g in enumerate(team.goalies):
         total = g.saves + g.goals_against
-        sv_pct = f"{(g.saves / total * 100):.1f}%" if total > 0 else ("100.0%" if g.toi > 0 else "—")
+        sv_pct = f"{(g.saves / total * 100):.1f}%" if total > 0 else ("100.0%" if g.toi_sec > 0 else "—")
         goalie_rows.append({
             "Вратарь": g.name,
             "Статус": "Старт" if idx == 0 else "Запас",
-            "TOI": f"{g.toi}'" if g.toi > 0 else "Не играл",
+            "TOI": format_toi(g.toi_sec) if g.toi_sec > 0 else "Не играл",
             "Сейвы": g.saves,
             "Проп": g.goals_against,
             "% ОБ": sv_pct,
@@ -81,92 +43,567 @@ def render_team_box_score(team: Team):
     st.dataframe(goalie_rows, hide_index=True, width="stretch")
 
 
-# --- Боковая панель настроек ---
-st.sidebar.header("⚙️ Настройки матча")
-
-delay = st.sidebar.slider(
-    "Скорость трансляции (сек / минута)",
-    min_value=0.0,
-    max_value=0.35,
-    value=0.05,
-    step=0.01,
-    help="Поставьте 0.0 для мгновенного расчёта матча",
-)
-
-st.sidebar.divider()
-st.sidebar.subheader("Красные Звёзды")
-starter_a = st.sidebar.selectbox("Стартовый вратарь (КЗ)", ["Василевский (87)", "Бобровский (84)"])
-form_a = st.sidebar.slider("Форма игроков (КЗ)", -5, 5, 0)
-
-st.sidebar.subheader("Северные Медведи")
-starter_b = st.sidebar.selectbox("Стартовый вратарь (СМ)", ["Шестёркин (87)", "Оттинджер (83)"])
-form_b = st.sidebar.slider("Форма игроков (СМ)", -5, 5, 0)
-
-# --- Основной экран ---
-st.title("🏒 Симулятор хоккейного матча")
-
-start_btn = st.button("▶ Начать новый матч", type="primary", width="stretch")
-
-if start_btn:
-    idx_a = 0 if "Василевский" in starter_a else 1
-    idx_b = 0 if "Шестёркин" in starter_b else 1
-    team_a, team_b = create_default_teams(idx_a, idx_b, form_a, form_b)
-
-    scoreboard_ph = st.empty()
-    progress_ph = st.progress(0)
-    st.subheader("📡 Прямая текстовая трансляция")
-    log_ph = st.empty()
-
-    all_events: list[dict] = []
-    final_state = {}
-
-    for state in play_match_generator(team_a, team_b):
-        all_events.extend(state["events"])
-        final_state = state
-
-        with scoreboard_ph.container():
-            render_scoreboard(team_a, team_b, state["stage"], state["minute"], state["result_note"])
-
-        progress_val = min(1.0, state["minute"] / 60.0)
-        progress_ph.progress(progress_val)
-
-        with log_ph.container():
-            with st.container(height=360):
-                for ev in reversed(all_events):
-                    m = ev["minute"]
-                    prefix = f"`[{m:02d}']`" if isinstance(m, int) else f"`[{m}]`"
-                    st.markdown(f"{prefix} {ev['text']}")
-
-        if delay > 0 and not state["finished"]:
-            time.sleep(delay)
-
-    # Сохраняем результат в session_state, чтобы при переключении вкладок ничего не сбросилось
-    st.session_state["match_result"] = {
-        "team_a": team_a,
-        "team_b": team_b,
-        "events": all_events,
-        "stage": final_state["stage"],
-        "minute": final_state["minute"],
-        "result_note": final_state["result_note"],
+def render_rink_player(replay: dict):
+    payload = {
+        "stages": replay["stages"],
+        "roster": replay["roster"],
+        "frames": replay["frames"],
+        "events": replay["events"],
+        "teamA": replay["team_a"].name,
+        "teamB": replay["team_b"].name,
     }
-    st.rerun()
+    data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
-# Отображение сохранённого результата после завершения матча
-elif "match_result" in st.session_state:
-    res = st.session_state["match_result"]
-    team_a: Team = res["team_a"]
-    team_b: Team = res["team_b"]
+    html_code = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset="utf-8" />
+    <style>
+      body {{
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #f8fafc;
+        background: transparent;
+      }}
+      .arena {{
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      }}
+      .scoreboard {{
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }}
+      .team-left {{ text-align: right; }}
+      .team-right {{ text-align: left; }}
+      .team-name {{ font-size: 18px; font-weight: 700; }}
+      .team-red {{ color: #f87171; }}
+      .team-blue {{ color: #60a5fa; }}
+      .team-meta {{ font-size: 12px; color: #94a3b8; margin-top: 2px; }}
+      .score-box {{
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 6px 20px;
+        text-align: center;
+        min-width: 170px;
+      }}
+      .score-num {{ font-size: 28px; font-weight: 800; letter-spacing: 2px; }}
+      .clock-txt {{ font-size: 12px; font-weight: 700; color: #fbbf24; margin-top: 2px; }}
+      .pp-banner {{
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 800;
+        background: #b91c1c;
+        color: #fff;
+        animation: pulse 1.1s infinite;
+      }}
+      .pp-banner.blue {{ background: #1d4ed8; }}
+      @keyframes pulse {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.65; }}
+      }}
+      .canvas-wrap {{
+        display: flex;
+        justify-content: center;
+      }}
+      canvas {{
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+      }}
+      .controls {{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }}
+      button {{
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }}
+      button:hover {{ background: #334155; }}
+      button.active {{ background: #ef4444; border-color: #ef4444; }}
+      input[type=range] {{
+        flex: 1;
+        min-width: 180px;
+        accent-color: #ef4444;
+      }}
+      .ticker {{
+        margin-top: 10px;
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 8px 12px;
+        height: 110px;
+        overflow-y: auto;
+        font-size: 13px;
+        line-height: 1.45;
+      }}
+      .ev-row {{ margin-bottom: 3px; }}
+      .ev-goal {{ color: #fca5a5; font-weight: 700; }}
+      .ev-pen {{ color: #fcd34d; }}
+      .ev-time {{ color: #64748b; margin-right: 6px; font-family: monospace; }}
+    </style>
+    </head>
+    <body>
+    <div class="arena">
+      <div class="scoreboard">
+        <div class="team-left">
+          <div class="team-name team-red" id="nameA"></div>
+          <div class="team-meta" id="metaA"></div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="scoreNum">0 : 0</div>
+          <div class="clock-txt" id="clockTxt">1-й период • 00:00</div>
+          <div id="ppBannerWrap"></div>
+        </div>
+        <div class="team-right">
+          <div class="team-name team-blue" id="nameB"></div>
+          <div class="team-meta" id="metaB"></div>
+        </div>
+      </div>
 
-    render_scoreboard(team_a, team_b, res["stage"], res["minute"], res["result_note"])
+      <div class="canvas-wrap">
+        <canvas id="rink" width="900" height="450"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="playBtn">⏸ Пауза</button>
+        <button id="restartBtn">⏮ Сначала</button>
+        <button class="spd" data-spd="5">5x</button>
+        <button class="spd active" data-spd="20">20x</button>
+        <button class="spd" data-spd="45">45x</button>
+        <button class="spd" data-spd="90">90x</button>
+        <input type="range" id="scrubber" min="0" max="1" value="0" step="1" />
+      </div>
+
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <script>
+      const DATA = {data_json};
+      const frames = DATA.frames;
+      const roster = DATA.roster;
+      const stages = DATA.stages;
+      const events = DATA.events;
+
+      document.getElementById("nameA").textContent = DATA.teamA;
+      document.getElementById("nameB").textContent = DATA.teamB;
+
+      const canvas = document.getElementById("rink");
+      const ctx = canvas.getContext("2d");
+      const SCALE = 7.5;
+
+      const scrubber = document.getElementById("scrubber");
+      scrubber.max = Math.max(0, frames.length - 1);
+
+      let playhead = 0;
+      let playing = true;
+      let speedFps = 20;
+      let lastTime = null;
+      let lastTickerIdx = -1;
+      let lastProcessedFrame = -1;
+      let activeFx = []; // {{x, y, kind, life}}
+
+      document.getElementById("playBtn").onclick = () => {{
+        playing = !playing;
+        document.getElementById("playBtn").textContent = playing ? "⏸ Пауза" : "▶ Играть";
+      }};
+
+      document.getElementById("restartBtn").onclick = () => {{
+        playhead = 0;
+        activeFx = [];
+        lastProcessedFrame = -1;
+        playing = true;
+        document.getElementById("playBtn").textContent = "⏸ Пауза";
+      }};
+
+      document.querySelectorAll(".spd").forEach(btn => {{
+        btn.onclick = () => {{
+          document.querySelectorAll(".spd").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          speedFps = Number(btn.dataset.spd);
+        }};
+      }});
+
+      scrubber.oninput = () => {{
+        playhead = Number(scrubber.value);
+        activeFx = [];
+        lastProcessedFrame = Math.floor(playhead);
+      }};
+
+      function sx(x) {{ return x * SCALE; }}
+      function sy(y) {{ return y * SCALE; }}
+      function fmtSec(sec) {{
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${{m}}:${{s}}`;
+      }}
+
+      function drawRink(penA, penB) {{
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#0b1324";
+        ctx.fillRect(0, 0, 900, 450);
+
+        // Штрафные боксы
+        ctx.fillStyle = penA > 0 ? "rgba(239, 68, 68, 0.25)" : "#1e293b";
+        ctx.fillRect(sx(48), sy(0.8), sx(10), sy(4.5));
+        ctx.fillStyle = penB > 0 ? "rgba(59, 130, 246, 0.25)" : "#1e293b";
+        ctx.fillRect(sx(62), sy(0.8), sx(10), sy(4.5));
+
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = penA > 0 ? "#fca5a5" : "#94a3b8";
+        ctx.fillText(penA > 0 ? `ШТРАФ ${{fmtSec(penA)}}` : "ШТРАФ КЗ", sx(53), sy(2.1));
+        ctx.fillStyle = penB > 0 ? "#93c5fd" : "#94a3b8";
+        ctx.fillText(penB > 0 ? `ШТРАФ ${{fmtSec(penB)}}` : "ШТРАФ СМ", sx(67), sy(2.1));
+
+        // Скамейки
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(sx(30), sy(54.8), sx(24), sy(4.4));
+        ctx.fillRect(sx(66), sy(54.8), sx(24), sy(4.4));
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("СКАМЕЙКА КЗ", sx(42), sy(58.5));
+        ctx.fillText("СКАМЕЙКА СМ", sx(78), sy(58.5));
+
+        // Лёд
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(sx(1), sy(6), sx(118), sy(48), 55);
+        ctx.fillStyle = "#eef6fc";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#334155";
+        ctx.stroke();
+        ctx.clip();
+
+        // Подсветка зоны большинства на льду!
+        if (penA === 0 && penB > 0) {{
+          ctx.fillStyle = "rgba(239, 68, 68, 0.08)";
+          ctx.fillRect(sx(78), sy(6), sx(41), sy(48));
+          ctx.fillStyle = "rgba(220, 38, 38, 0.55)";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText("БОЛЬШИНСТВО КЗ (5×4)", sx(95), sy(9.2));
+        }} else if (penB === 0 && penA > 0) {{
+          ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
+          ctx.fillRect(sx(1), sy(6), sx(41), sy(48));
+          ctx.fillStyle = "rgba(37, 99, 235, 0.55)";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText("БОЛЬШИНСТВО СМ (5×4)", sx(25), sy(9.2));
+        }}
+
+        // Линии
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.7)";
+        ctx.lineWidth = 2;
+        [8, 112].forEach(gx => {{
+          ctx.beginPath();
+          ctx.moveTo(sx(gx), sy(6));
+          ctx.lineTo(sx(gx), sy(54));
+          ctx.stroke();
+        }});
+
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.75)";
+        ctx.lineWidth = 4;
+        [42, 78].forEach(bx => {{
+          ctx.beginPath();
+          ctx.moveTo(sx(bx), sy(6));
+          ctx.lineTo(sx(bx), sy(54));
+          ctx.stroke();
+        }});
+
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.85)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(sx(60), sy(6));
+        ctx.lineTo(sx(60), sy(54));
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.65)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx(60), sy(30), sx(8), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#2563eb";
+        ctx.beginPath();
+        ctx.arc(sx(60), sy(30), 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.5)";
+        ctx.lineWidth = 1.5;
+        [[24, 16], [24, 44], [96, 16], [96, 44]].forEach(([cx, cy]) => {{
+          ctx.beginPath();
+          ctx.arc(sx(cx), sy(cy), sx(7), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(sx(cx), sy(cy), 3, 0, Math.PI * 2);
+          ctx.fill();
+        }});
+
+        ctx.fillStyle = "rgba(59, 130, 246, 0.3)";
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(sx(8), sy(30), sx(4), -Math.PI/2, Math.PI/2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(sx(112), sy(30), sx(4), Math.PI/2, -Math.PI/2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(220, 38, 38, 0.2)";
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 2;
+        ctx.fillRect(sx(5.5), sy(26.5), sx(2.5), sy(7));
+        ctx.strokeRect(sx(5.5), sy(26.5), sx(2.5), sy(7));
+        ctx.fillRect(sx(112), sy(26.5), sx(2.5), sy(7));
+        ctx.strokeRect(sx(112), sy(26.5), sx(2.5), sy(7));
+
+        ctx.restore();
+      }}
+
+      function formatClock(tSec, stageIdx) {{
+        if (stageIdx === 4) return "Буллиты";
+        if (stageIdx === 5) return "Матч завершён";
+        return `${{stages[stageIdx]}} • ${{fmtSec(tSec)}}`;
+      }}
+
+      function updateTicker(tSec) {{
+        const htmlRows = [];
+        for (let i = events.length - 1; i >= 0; i--) {{
+          const ev = events[i];
+          if (ev.t <= tSec) {{
+            const cls = ev.type === "goal" ? "ev-goal" : (ev.type === "penalty" ? "ev-pen" : "");
+            const mStr = typeof ev.minute === "number" ? `[${{String(ev.minute).padStart(2, "0")}}']` : `[${{ev.minute}}]`;
+            const cleanText = ev.text.replace(/\\*\\*/g, "");
+            htmlRows.push(`<div class="ev-row ${{cls}}"><span class="ev-time">${{mStr}}</span>${{cleanText}}</div>`);
+          }}
+        }}
+        const ticker = document.getElementById("ticker");
+        ticker.innerHTML = htmlRows.join("") || "<span style='color:#64748b'>Матч начинается...</span>";
+      }}
+
+      function render(now) {{
+        if (!frames || frames.length === 0) return;
+
+        if (lastTime === null) lastTime = now;
+        const dt = Math.max(0, Math.min(0.1, (now - lastTime) / 1000));
+        lastTime = now;
+
+        if (playing) {{
+          playhead += dt * speedFps;
+          if (playhead >= frames.length - 1) {{
+            playhead = frames.length - 1;
+            playing = false;
+            document.getElementById("playBtn").textContent = "▶ Играть";
+          }}
+          scrubber.value = Math.floor(playhead);
+        }}
+
+        const idx0 = Math.max(0, Math.min(frames.length - 1, Math.floor(playhead)));
+        const idx1 = Math.min(frames.length - 1, idx0 + 1);
+        const alpha = Math.max(0, playhead - idx0);
+
+        const f0 = frames[idx0];
+        const f1 = frames[idx1];
+        const ownerPid = f0[15];
+
+        // Запускаем вспышки событий (отбор / блок / гол)
+        if (idx0 !== lastProcessedFrame) {{
+          lastProcessedFrame = idx0;
+          const fxArr = f0[16] || [];
+          for (const fx of fxArr) {{
+            activeFx.push({{ x: fx[0], y: fx[1], kind: fx[2], life: 1.0 }});
+          }}
+        }}
+
+        drawRink(f0[6], f0[7]);
+
+        // Рисуем вспышки отборов/блоков/голов
+        activeFx = activeFx.filter(fx => fx.life > 0);
+        for (const fx of activeFx) {{
+          const r = (1.0 - fx.life) * (fx.kind === 3 ? 38 : 20) + 6;
+          ctx.beginPath();
+          ctx.arc(sx(fx.x), sy(fx.y), r, 0, Math.PI * 2);
+          ctx.lineWidth = fx.kind === 3 ? 4 : 2.5;
+          if (fx.kind === 1) ctx.strokeStyle = `rgba(234, 179, 8, ${{fx.life}})`;       // Отбор (жёлтый)
+          else if (fx.kind === 2) ctx.strokeStyle = `rgba(56, 189, 248, ${{fx.life}})`; // Блок (голубой)
+          else ctx.strokeStyle = `rgba(239, 68, 68, ${{fx.life}})`;                    // Гол (красный)
+          ctx.stroke();
+          fx.life -= dt * 2.4;
+        }}
+
+        // Шайба (интерполяция)
+        let px = f0[10], py = f0[11];
+        if (Math.hypot(f1[10] - px, f1[11] - py) < 35) {{
+          px += (f1[10] - px) * alpha;
+          py += (f1[11] - py) * alpha;
+        }}
+
+        const nextMap = new Map();
+        for (const p of f1[14]) nextMap.set(p[0], p);
+
+        for (const p0 of f0[14]) {{
+          const pid = p0[0];
+          const status = p0[3]; // 0=на льду, 1=штраф, 2=едет на скамейку
+          const meta = roster[pid];
+          if (!meta) continue;
+
+          let x = p0[1], y = p0[2];
+          const p1 = nextMap.get(pid);
+          if (p1 && Math.hypot(p1[1] - x, p1[2] - y) < 22) {{
+            x += (p1[1] - x) * alpha;
+            y += (p1[2] - y) * alpha;
+          }}
+
+          const isRed = meta.team === 0;
+          const fill = isRed ? "#ef4444" : "#2563eb";
+          const radius = meta.pos === "G" ? 11 : 9.5;
+          const isOwner = pid === ownerPid;
+
+          ctx.save();
+          if (status === 2) ctx.globalAlpha = 0.55; // Уезжающие на смену чуть прозрачнее
+
+          // Золотое кольцо вокруг игрока с шайбой
+          if (isOwner) {{
+            ctx.beginPath();
+            ctx.arc(sx(x), sy(y), radius + 4.5, 0, Math.PI * 2);
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }}
+
+          // Клюшка полевого игрока в сторону шайбы
+          if (meta.pos !== "G" && status === 0) {{
+            const ang = isOwner ? (isRed ? 0 : Math.PI) : Math.atan2(py - y, px - x);
+            ctx.beginPath();
+            ctx.moveTo(sx(x), sy(y));
+            ctx.lineTo(sx(x) + Math.cos(ang) * 14, sy(y) + Math.sin(ang) * 14);
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }}
+
+          ctx.beginPath();
+          ctx.arc(sx(x), sy(y), radius, 0, Math.PI * 2);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = meta.pos === "G" ? 2.5 : 1.5;
+          ctx.strokeStyle = meta.pos === "G" ? "#fde047" : "#ffffff";
+          ctx.stroke();
+
+          ctx.fillStyle = status === 1 ? "#f8fafc" : "#0f172a";
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(meta.name, sx(x), sy(y) - 12);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 9px sans-serif";
+          ctx.fillText(meta.pos, sx(x), sy(y) + 3);
+          ctx.restore();
+        }}
+
+        // Рисуем шайбу поверх клюшек
+        ctx.beginPath();
+        ctx.arc(sx(px), sy(py), 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#020617";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#facc15";
+        ctx.stroke();
+
+        // Обновление табло и плашки большинства
+        document.getElementById("scoreNum").textContent = `${{f0[2]}} : ${{f0[3]}}`;
+        document.getElementById("clockTxt").textContent = formatClock(f0[0], f0[1]);
+
+        const ppWrap = document.getElementById("ppBannerWrap");
+        if (f0[6] === 0 && f0[7] > 0) {{
+          ppWrap.innerHTML = `<span class="pp-banner">🔥 БОЛЬШИНСТВО КЗ • 5×4 (${{fmtSec(f0[7])}})</span>`;
+        }} else if (f0[7] === 0 && f0[6] > 0) {{
+          ppWrap.innerHTML = `<span class="pp-banner blue">🔥 БОЛЬШИНСТВО СМ • 5×4 (${{fmtSec(f0[6])}})</span>`;
+        }} else {{
+          ppWrap.innerHTML = "";
+        }}
+
+        const metaA = [`Броски: ${{f0[4]}}`, `🧤 ${{f0[12]}}`];
+        if (f0[8] === 1) metaA.push("🥅 6 полевых");
+        document.getElementById("metaA").textContent = metaA.join(" • ");
+
+        const metaB = [`Броски: ${{f0[5]}}`, `🧤 ${{f0[13]}}`];
+        if (f0[9] === 1) metaB.push("🥅 6 полевых");
+        document.getElementById("metaB").textContent = metaB.join(" • ");
+
+        if (idx0 !== lastTickerIdx) {{
+          lastTickerIdx = idx0;
+          updateTicker(f0[0]);
+        }}
+
+        requestAnimationFrame(render);
+      }}
+
+      requestAnimationFrame(render);
+    </script>
+    </body>
+    </html>
+    """
+    st.iframe(html_code, height=760)
+
+
+st.sidebar.header("⚙️ Настройки матча")
+st.sidebar.subheader("Красные Звёзды (КЗ)")
+starter_a = st.sidebar.selectbox("Стартовый вратарь (КЗ)", ["Василевский (87)", "Бобровский (84)"])
+form_a = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_a")
+
+st.sidebar.subheader("Северные Медведи (СМ)")
+starter_b = st.sidebar.selectbox("Стартовый вратарь (СМ)", ["Шестёркин (87)", "Оттинджер (83)"])
+form_b = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_b")
+
+st.title("🏒 2D Симулятор хоккейного матча")
+
+if st.button("▶ Сыграть новый матч", type="primary", width="stretch"):
+    with st.spinner("Симулируем 3600+ секунд хоккея..."):
+        idx_a = 0 if "Василевский" in starter_a else 1
+        idx_b = 0 if "Шестёркин" in starter_b else 1
+        team_a, team_b = create_default_teams(idx_a, idx_b, form_a, form_b)
+        st.session_state["replay"] = simulate_match_2d(team_a, team_b)
+
+if "replay" in st.session_state:
+    replay = st.session_state["replay"]
+    team_a: Team = replay["team_a"]
+    team_b: Team = replay["team_b"]
+
+    render_rink_player(replay)
+
     st.divider()
-
-    tab_stats, tab_goals, tab_log = st.tabs(["📊 Статистика игроков", "🚨 Авторы шайб", "📝 Полная хронология"])
+    tab_stats, tab_goals, tab_log = st.tabs(["📊 Статистика игроков", "🚨 Авторы шайб", "📝 Полный протокол"])
 
     with tab_stats:
-        col1, col2 = st.columns(2)
-        with col1:
+        c1, c2 = st.columns(2)
+        with c1:
             render_team_box_score(team_a)
-        with col2:
+        with c2:
             render_team_box_score(team_b)
 
     with tab_goals:
@@ -187,22 +624,10 @@ elif "match_result" in st.session_state:
                 st.caption("Шайб не заброшено")
 
     with tab_log:
-        filter_mode = st.radio(
-            "Фильтр событий:",
-            ["Все события", "Только голы", "Голы, удаления и замены вратарей"],
-            horizontal=True,
-        )
-        allowed_types = {
-            "Все события": None,
-            "Только голы": {"goal"},
-            "Голы, удаления и замены вратарей": {"goal", "penalty", "goalie_sub", "empty_net"},
-        }[filter_mode]
-
-        with st.container(height=420):
-            for ev in res["events"]:
-                if allowed_types is None or ev["type"] in allowed_types:
-                    m = ev["minute"]
-                    prefix = f"`[{m:02d}']`" if isinstance(m, int) else f"`[{m}]`"
-                    st.markdown(f"{prefix} {ev['text']}")
+        with st.container(height=360):
+            for ev in replay["events"]:
+                m = ev["minute"]
+                prefix = f"`[{m:02d}']`" if isinstance(m, int) else f"`[{m}]`"
+                st.markdown(f"{prefix} {ev['text']}")
 else:
-    st.info("Настрой параметры в меню слева и нажми **«▶ Начать новый матч»**!")
+    st.info("Нажми **«▶ Сыграть новый матч»**, чтобы увидеть 2D-трансляцию движения игроков на льду!")
