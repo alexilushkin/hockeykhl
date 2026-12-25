@@ -30,8 +30,9 @@ def format_goalie_option(g: dict) -> str:
 
 
 def reroll_draft_callback():
-    """Callback для кнопки пересдачи: выполняется ДО перерисовки интерфейса."""
-    st.session_state["draft_board"] = generate_draft_board()
+    """Callback для кнопки пересдачи: обновляет пул до перерисовки страницы."""
+    league = st.session_state.get("league_selector", "НХЛ + КХЛ")
+    st.session_state["draft_board"] = generate_draft_board(league)
     st.session_state["draft_version"] = st.session_state.get("draft_version", 0) + 1
     st.session_state["keep_draft_open"] = True
     st.session_state["just_rerolled"] = True
@@ -472,21 +473,36 @@ def render_rink_player(replay: dict):
 
 
 # --- Боковая панель ---
-all_teams = get_league_team_names()
+st.sidebar.header("🌍 Лига и режим")
+league_choice = st.sidebar.selectbox(
+    "Выбери лигу:",
+    ["НХЛ + КХЛ", "КХЛ", "НХЛ"],
+    index=0,
+    key="league_selector",
+)
+all_teams = get_league_team_names(league_choice)
 
-st.sidebar.header("🏒 Режим игры")
 mode = st.sidebar.radio(
-    "Выбери режим:",
+    "Режим игры:",
     ["🛠️ Собрать команду (Драфт)", "⚡ Быстрый матч (готовые клубы)"],
 )
 st.sidebar.divider()
 
 if mode == "🛠️ Собрать команду (Драфт)":
+    # Если пользователь переключил лигу, автоматически пересобираем пул драфта под эту лигу
+    if st.session_state.get("active_league") != league_choice:
+        st.session_state["active_league"] = league_choice
+        st.session_state["draft_board"] = generate_draft_board(league_choice)
+        st.session_state["draft_version"] = st.session_state.get("draft_version", 0) + 1
+        for k in list(st.session_state.keys()):
+            if k.startswith(("df_", "dd_", "dg_")):
+                del st.session_state[k]
+
     st.sidebar.subheader("1. Твоя франшиза (цветная)")
     franchise_name = st.sidebar.selectbox("Франшиза", all_teams, index=0, key="draft_franchise")
     st.sidebar.markdown(
         f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
-        f'<img src="{get_team_logo(franchise_name)}" width="44" height="44" '
+        f'<img src="{get_team_logo(franchise_name, league_choice)}" width="44" height="44" '
         f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
         f'<strong>{franchise_name}</strong></div>',
         unsafe_allow_html=True,
@@ -499,19 +515,19 @@ if mode == "🛠️ Собрать команду (Драфт)":
     opp_name = st.sidebar.selectbox("Соперник", opp_options, index=0, key="draft_opp")
     st.sidebar.markdown(
         f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
-        f'<img src="{get_team_logo(opp_name)}" width="44" height="44" '
+        f'<img src="{get_team_logo(opp_name, league_choice)}" width="44" height="44" '
         f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
         f'<strong>{opp_name}</strong></div>',
         unsafe_allow_html=True,
     )
-    opp_goalies = get_team_goalie_labels(opp_name)
+    opp_goalies = get_team_goalie_labels(opp_name, league_choice)
     opp_starter = st.sidebar.selectbox("Вратарь соперника", opp_goalies, key="draft_opp_gk")
     form_b = st.sidebar.slider("Форма соперника", -5, 5, 0, key="draft_form_b")
 
     st.title(f"🛠️ Драфт состава: {franchise_name}")
 
     if "draft_board" not in st.session_state:
-        st.session_state["draft_board"] = generate_draft_board()
+        st.session_state["draft_board"] = generate_draft_board(league_choice)
         st.session_state["draft_version"] = 0
 
     if st.session_state.pop("just_rerolled", False):
@@ -520,7 +536,7 @@ if mode == "🛠️ Собрать команду (Драфт)":
     draft_expanded = ("replay" not in st.session_state) or st.session_state.get("keep_draft_open", False)
     v = st.session_state.get("draft_version", 0)
 
-    with st.expander(f"📋 Собери 4 звена, 3 пары защиты и 2 вратарей (Драфт #{v + 1})", expanded=draft_expanded):
+    with st.expander(f"📋 Собери 4 звена, 3 пары защиты и 2 вратарей ({league_choice} • Драфт #{v + 1})", expanded=draft_expanded):
         st.button(
             "🎲 Пересдать игроков (новый драфт)",
             key="reroll_draft",
@@ -587,7 +603,7 @@ if mode == "🛠️ Собрать команду (Драфт)":
                 team_a, team_b, replacements = create_custom_vs_ai_teams(
                     franchise_name, opp_name,
                     picked_forwards, picked_defense, picked_goalies,
-                    form_a, form_b, opp_gk_idx,
+                    form_a, form_b, opp_gk_idx, league_choice,
                 )
                 st.session_state["replay"] = simulate_match_2d(team_a, team_b)
                 st.session_state["replacements"] = replacements
@@ -600,12 +616,12 @@ else:
     team_a_name = st.sidebar.selectbox("Команда 1", all_teams, index=0)
     st.sidebar.markdown(
         f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
-        f'<img src="{get_team_logo(team_a_name)}" width="44" height="44" '
+        f'<img src="{get_team_logo(team_a_name, league_choice)}" width="44" height="44" '
         f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
         f'<strong>{team_a_name}</strong></div>',
         unsafe_allow_html=True,
     )
-    goalies_a = get_team_goalie_labels(team_a_name)
+    goalies_a = get_team_goalie_labels(team_a_name, league_choice)
     starter_a = st.sidebar.selectbox("Стартовый вратарь", goalies_a, key="gk_a")
     form_a = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_a")
 
@@ -615,20 +631,20 @@ else:
     team_b_name = st.sidebar.selectbox("Команда 2", away_options, index=0)
     st.sidebar.markdown(
         f'<div style="display:flex; align-items:center; gap:10px; margin: 4px 0 10px 0;">'
-        f'<img src="{get_team_logo(team_b_name)}" width="44" height="44" '
+        f'<img src="{get_team_logo(team_b_name, league_choice)}" width="44" height="44" '
         f'style="background:#ffffff; border-radius:8px; padding:3px; object-fit:contain;" />'
         f'<strong>{team_b_name}</strong></div>',
         unsafe_allow_html=True,
     )
-    goalies_b = get_team_goalie_labels(team_b_name)
+    goalies_b = get_team_goalie_labels(team_b_name, league_choice)
     starter_b = st.sidebar.selectbox("Стартовый вратарь", goalies_b, key="gk_b")
     form_b = st.sidebar.slider("Форма игроков", -5, 5, 0, key="form_b")
 
     st.title("🏒 2D Симулятор хоккейной лиги")
 
-    with st.expander("📋 Сравнение выбранных команд и рейтинги лиги (32 клуба)", expanded=("replay" not in st.session_state)):
-        preview_a, _ = create_team_from_league(team_a_name, 0, 1, goalies_a.index(starter_a), form_a)
-        preview_b, _ = create_team_from_league(team_b_name, 1, 100, goalies_b.index(starter_b), form_b)
+    with st.expander(f"📋 Сравнение выбранных команд и рейтинги ({league_choice}: {len(all_teams)} клубов)", expanded=("replay" not in st.session_state)):
+        preview_a, _ = create_team_from_league(team_a_name, 0, 1, goalies_a.index(starter_a), form_a, league_choice)
+        preview_b, _ = create_team_from_league(team_b_name, 1, 100, goalies_b.index(starter_b), form_b, league_choice)
         ra, rb = preview_a.get_ratings(), preview_b.get_ratings()
 
         c1, c2 = st.columns(2)
@@ -639,10 +655,10 @@ else:
             render_team_header(preview_b)
             st.write(f"⚔️ Атака: **{rb['att']}** | 🛡️ Защита: **{rb['def']}** | 🧤 Вратари: **{rb['gk']}**")
 
-        st.caption("Все 32 клуба лиги:")
+        st.caption(f"Клубы ({len(all_teams)}):")
         league_rows = []
         for t_name in all_teams:
-            t_obj, _ = create_team_from_league(t_name, 0, 1)
+            t_obj, _ = create_team_from_league(t_name, 0, 1, league=league_choice)
             r = t_obj.get_ratings()
             league_rows.append({
                 "Лого": t_obj.logo,
@@ -662,7 +678,7 @@ else:
         with st.spinner("Симулируем матч..."):
             idx_a = goalies_a.index(starter_a)
             idx_b = goalies_b.index(starter_b)
-            team_a, team_b = create_match_teams(team_a_name, team_b_name, idx_a, idx_b, form_a, form_b)
+            team_a, team_b = create_match_teams(team_a_name, team_b_name, idx_a, idx_b, form_a, form_b, league_choice)
             st.session_state["replay"] = simulate_match_2d(team_a, team_b)
             st.session_state["replacements"] = []
             st.session_state.pop("play_quick_btn", None)

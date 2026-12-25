@@ -9,8 +9,11 @@ ICE_X_MIN, ICE_X_MAX = 2.0, 118.0
 ICE_Y_MIN, ICE_Y_MAX = 7.0, 53.0
 GOAL_LEFT_X, GOAL_RIGHT_X = 8.0, 112.0
 GOAL_Y = 30.0
-TEAMS_FILE = Path(__file__).parent / "teams.json"
-FREE_AGENTS_FILE = Path(__file__).parent / "free_agents.json"
+
+BASE_DIR = Path(__file__).parent
+TEAMS_FILE = BASE_DIR / "teams.json"
+KHL_TEAMS_FILE = BASE_DIR / "khl_teams.json"
+FREE_AGENTS_FILE = BASE_DIR / "free_agents.json"
 
 
 def clamp(val: float, min_val: float, max_val: float) -> float:
@@ -964,9 +967,15 @@ def simulate_match_2d(team_a: Team, team_b: Team):
     }
 
 
-def load_league_data(filepath: Path = TEAMS_FILE) -> dict:
-    with open(filepath, "r", encoding="utf-8") as f:
-        return json.load(f)
+def load_league_data(league: str = "НХЛ + КХЛ") -> dict:
+    data: dict = {}
+    if league in ("НХЛ", "НХЛ + КХЛ") and TEAMS_FILE.exists():
+        with open(TEAMS_FILE, "r", encoding="utf-8") as f:
+            data.update(json.load(f))
+    if league in ("КХЛ", "НХЛ + КХЛ") and KHL_TEAMS_FILE.exists():
+        with open(KHL_TEAMS_FILE, "r", encoding="utf-8") as f:
+            data.update(json.load(f))
+    return data
 
 
 def load_free_agents(filepath: Path = FREE_AGENTS_FILE) -> dict:
@@ -976,17 +985,17 @@ def load_free_agents(filepath: Path = FREE_AGENTS_FILE) -> dict:
         return json.load(f)
 
 
-def get_league_team_names() -> list[str]:
-    return list(load_league_data().keys())
+def get_league_team_names(league: str = "НХЛ + КХЛ") -> list[str]:
+    return sorted(load_league_data(league).keys())
 
 
-def get_team_goalie_labels(team_name: str) -> list[str]:
-    league = load_league_data()
-    return [f"{g['name']} ({g['skill']})" for g in league[team_name]["goalies"]]
+def get_team_goalie_labels(team_name: str, league: str = "НХЛ + КХЛ") -> list[str]:
+    data = load_league_data(league)
+    return [f"{g['name']} ({g['skill']})" for g in data[team_name]["goalies"]]
 
 
-def get_team_logo(team_name: str) -> str:
-    return load_league_data()[team_name].get("logo", "")
+def get_team_logo(team_name: str, league: str = "НХЛ + КХЛ") -> str:
+    return load_league_data(league)[team_name].get("logo", "")
 
 
 def create_team_from_league(
@@ -995,8 +1004,9 @@ def create_team_from_league(
     start_pid: int,
     starter_idx: int = 0,
     form: int = 0,
+    league: str = "НХЛ + КХЛ",
 ) -> tuple[Team, int]:
-    spec = load_league_data()[team_name]
+    spec = load_league_data(league)[team_name]
     pid = [start_pid]
 
     def next_id() -> int:
@@ -1044,20 +1054,21 @@ def create_match_teams(
     starter_b_idx: int = 0,
     form_a: int = 0,
     form_b: int = 0,
+    league: str = "НХЛ + КХЛ",
 ) -> tuple[Team, Team]:
-    team_a, next_pid = create_team_from_league(name_a, 0, 1, starter_a_idx, form_a)
-    team_b, _ = create_team_from_league(name_b, 1, next_pid, starter_b_idx, form_b)
+    team_a, next_pid = create_team_from_league(name_a, 0, 1, starter_a_idx, form_a, league)
+    team_b, _ = create_team_from_league(name_b, 1, next_pid, starter_b_idx, form_b, league)
     return team_a, team_b
 
 
-def get_full_player_pool() -> dict[str, list[dict]]:
-    """Собирает единый пул игроков из 32 клубов и свободных агентов / АХЛ."""
-    league = load_league_data()
+def get_full_player_pool(league: str = "НХЛ + КХЛ") -> dict[str, list[dict]]:
+    """Собирает единый пул игроков из выбранной лиги и свободных агентов / АХЛ."""
+    data = load_league_data(league)
     fa = load_free_agents()
     pool: dict[str, list[dict]] = {"F": [], "D": [], "G": []}
     seen: set[tuple[str, str]] = set()
 
-    for team_name, spec in league.items():
+    for team_name, spec in data.items():
         for line in spec["forwards"]:
             for p in line:
                 key = (p["name"], "F")
@@ -1099,9 +1110,9 @@ def get_full_player_pool() -> dict[str, list[dict]]:
     return pool
 
 
-def generate_draft_board() -> dict:
+def generate_draft_board(league: str = "НХЛ + КХЛ") -> dict:
     """Генерирует непересекающиеся наборы по 5 игроков на каждую позицию и 10 вратарей."""
-    pool = get_full_player_pool()
+    pool = get_full_player_pool(league)
 
     creator_f = next((p for p in pool["F"] if p["name"] == "Илюшкин Александр"), None)
     f_others = [p for p in pool["F"] if p is not creator_f]
@@ -1141,11 +1152,12 @@ def create_custom_vs_ai_teams(
     form_a: int = 0,
     form_b: int = 0,
     opp_starter_idx: int = 0,
+    league: str = "НХЛ + КХЛ",
 ) -> tuple[Team, Team, list[str]]:
     """Создаёт команду пользователя и команду соперника, заменяя пересекающихся игроков."""
-    league = load_league_data()
-    pool = get_full_player_pool()
-    spec_a = league[franchise_name]
+    data = load_league_data(league)
+    pool = get_full_player_pool(league)
+    spec_a = data[franchise_name]
     pid = [1]
 
     def next_id() -> int:
@@ -1178,7 +1190,7 @@ def create_custom_vs_ai_teams(
     )
 
     user_names = {p.name for p in team_a.all_skaters + team_a.goalies}
-    team_b, next_pid = create_team_from_league(opp_name, 1, pid[0], opp_starter_idx, form_b)
+    team_b, next_pid = create_team_from_league(opp_name, 1, pid[0], opp_starter_idx, form_b, league)
     pid[0] = next_pid
     used_names = user_names | {p.name for p in team_b.all_skaters + team_b.goalies}
 

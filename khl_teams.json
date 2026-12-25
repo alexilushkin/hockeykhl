@@ -1,0 +1,442 @@
+{
+  "Авангард": {
+    "short": "АВГ",
+    "color": "#dc2626",
+    "logo": "https://img.khl.ru/clubs/ru/34/200.png?u=2026",
+    "forwards": [
+      [{"name": "Ливо", "shooting": 85, "passing": 82, "defense": 72, "discipline": 80, "lane": 0}, {"name": "Потуральски", "shooting": 81, "passing": 83, "defense": 75, "discipline": 84, "lane": 1}, {"name": "Окулов", "shooting": 80, "passing": 85, "defense": 74, "discipline": 84, "lane": 2}],
+      [{"name": "Афанасьев Е.", "shooting": 79, "passing": 77, "defense": 76, "discipline": 82, "lane": 0}, {"name": "Пакетт", "shooting": 78, "passing": 77, "defense": 80, "discipline": 72, "lane": 1}, {"name": "Спунер", "shooting": 77, "passing": 82, "defense": 74, "discipline": 84, "lane": 2}],
+      [{"name": "Игумнов", "shooting": 75, "passing": 76, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Прохоркин", "shooting": 77, "passing": 78, "defense": 78, "discipline": 78, "lane": 1}, {"name": "Ильенко", "shooting": 74, "passing": 75, "defense": 81, "discipline": 84, "lane": 2}],
+      [{"name": "Рейнгардт", "shooting": 74, "passing": 75, "defense": 76, "discipline": 82, "lane": 0}, {"name": "Каблуков", "shooting": 69, "passing": 73, "defense": 84, "discipline": 84, "lane": 1}, {"name": "Холодилин", "shooting": 73, "passing": 72, "defense": 78, "discipline": 78, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Шарипзянов", "shooting": 80, "passing": 83, "defense": 85, "discipline": 82, "lane": 0}, {"name": "Гуляев", "shooting": 76, "passing": 81, "defense": 80, "discipline": 84, "lane": 2}],
+      [{"name": "Чистяков", "shooting": 75, "passing": 78, "defense": 82, "discipline": 84, "lane": 0}, {"name": "Адамчук", "shooting": 71, "passing": 74, "defense": 82, "discipline": 80, "lane": 2}],
+      [{"name": "Соловьёв Е.", "shooting": 70, "passing": 73, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Коледов", "shooting": 70, "passing": 74, "defense": 80, "discipline": 84, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Серебряков", "skill": 84},
+      {"name": "Просветов", "skill": 81}
+    ]
+  },
+  "Автомобилист": {
+    "short": "АВТ",
+    "color": "#b91c1c",
+    "logo": "https://img.khl.ru/clubs/ru/190/200.png?u=2026",
+    "forwards": [
+      [{"name": "Шаров А.", "shooting": 82, "passing": 83, "defense": 77, "discipline": 86, "lane": 0}, {"name": "Да Коста", "shooting": 80, "passing": 86, "defense": 74, "discipline": 84, "lane": 1}, {"name": "Спронг", "shooting": 84, "passing": 80, "defense": 72, "discipline": 82, "lane": 2}],
+      [{"name": "Каштанов", "shooting": 80, "passing": 78, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Бывальцев", "shooting": 76, "passing": 79, "defense": 81, "discipline": 86, "lane": 1}, {"name": "Мэйсек", "shooting": 82, "passing": 78, "defense": 76, "discipline": 86, "lane": 2}],
+      [{"name": "Горбунов Р.", "shooting": 78, "passing": 77, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Денежкин", "shooting": 76, "passing": 77, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Кизимов", "shooting": 76, "passing": 76, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Хрипунов", "shooting": 74, "passing": 74, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Романцев", "shooting": 72, "passing": 74, "defense": 81, "discipline": 82, "lane": 1}, {"name": "Обидин", "shooting": 73, "passing": 73, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Гросс", "shooting": 76, "passing": 82, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Трямкин", "shooting": 72, "passing": 73, "defense": 84, "discipline": 74, "lane": 2}],
+      [{"name": "Блэкер", "shooting": 74, "passing": 78, "defense": 81, "discipline": 82, "lane": 0}, {"name": "Воробьёв К.", "shooting": 70, "passing": 73, "defense": 82, "discipline": 80, "lane": 2}],
+      [{"name": "Эберт", "shooting": 74, "passing": 77, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Осипов М.", "shooting": 69, "passing": 71, "defense": 80, "discipline": 78, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Аликин", "skill": 83},
+      {"name": "Галкин", "skill": 83}
+    ]
+  },
+  "Адмирал": {
+    "short": "АДМ",
+    "color": "#1e3a8a",
+    "logo": "https://img.khl.ru/clubs/ru/418/200.png?u=2026",
+    "forwards": [
+      [{"name": "Гутик", "shooting": 81, "passing": 80, "defense": 75, "discipline": 84, "lane": 0}, {"name": "Шэн", "shooting": 76, "passing": 78, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Старков", "shooting": 79, "passing": 77, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Завгородний", "shooting": 76, "passing": 77, "defense": 75, "discipline": 84, "lane": 0}, {"name": "Шестаков Ар.", "shooting": 75, "passing": 76, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Сошников", "shooting": 78, "passing": 75, "defense": 77, "discipline": 80, "lane": 2}],
+      [{"name": "Петухов", "shooting": 75, "passing": 73, "defense": 79, "discipline": 76, "lane": 0}, {"name": "Основин", "shooting": 73, "passing": 75, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Родевальд", "shooting": 76, "passing": 74, "defense": 78, "discipline": 78, "lane": 2}],
+      [{"name": "Муранов", "shooting": 72, "passing": 72, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Аноховский", "shooting": 72, "passing": 73, "defense": 78, "discipline": 82, "lane": 1}, {"name": "Принс", "shooting": 76, "passing": 74, "defense": 76, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Шулак", "shooting": 79, "passing": 82, "defense": 79, "discipline": 78, "lane": 0}, {"name": "Солянников", "shooting": 71, "passing": 74, "defense": 80, "discipline": 80, "lane": 2}],
+      [{"name": "Метальников", "shooting": 69, "passing": 73, "defense": 81, "discipline": 82, "lane": 0}, {"name": "Грман", "shooting": 70, "passing": 74, "defense": 80, "discipline": 80, "lane": 2}],
+      [{"name": "Ручкин", "shooting": 70, "passing": 73, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Чмыхов", "shooting": 68, "passing": 71, "defense": 79, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Кульбаков", "skill": 82},
+      {"name": "Амирбеков", "skill": 79}
+    ]
+  },
+  "Ак Барс": {
+    "short": "АКБ",
+    "color": "#15803d",
+    "logo": "https://img.khl.ru/clubs/ru/53/200.png?u=2026",
+    "forwards": [
+      [{"name": "Барабанов", "shooting": 81, "passing": 84, "defense": 78, "discipline": 86, "lane": 0}, {"name": "Семёнов К.", "shooting": 80, "passing": 82, "defense": 83, "discipline": 86, "lane": 1}, {"name": "Денисенко", "shooting": 82, "passing": 81, "defense": 75, "discipline": 82, "lane": 2}],
+      [{"name": "Галимов А.", "shooting": 82, "passing": 79, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Сафонов И.", "shooting": 78, "passing": 78, "defense": 82, "discipline": 82, "lane": 1}, {"name": "Коршков", "shooting": 78, "passing": 77, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Кошелев", "shooting": 76, "passing": 77, "defense": 79, "discipline": 86, "lane": 0}, {"name": "Стась", "shooting": 74, "passing": 76, "defense": 84, "discipline": 84, "lane": 1}, {"name": "Пустозёров", "shooting": 76, "passing": 75, "defense": 77, "discipline": 82, "lane": 2}],
+      [{"name": "Дыняк", "shooting": 76, "passing": 73, "defense": 80, "discipline": 74, "lane": 0}, {"name": "Кателевский", "shooting": 73, "passing": 74, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Терехов С.", "shooting": 74, "passing": 74, "defense": 78, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Лямкин", "shooting": 76, "passing": 81, "defense": 83, "discipline": 84, "lane": 0}, {"name": "Миллер М.", "shooting": 79, "passing": 83, "defense": 81, "discipline": 80, "lane": 2}],
+      [{"name": "Фальковский", "shooting": 74, "passing": 76, "defense": 83, "discipline": 78, "lane": 0}, {"name": "Марченко А.", "shooting": 70, "passing": 74, "defense": 84, "discipline": 86, "lane": 2}],
+      [{"name": "Лучевников", "shooting": 70, "passing": 74, "defense": 81, "discipline": 84, "lane": 0}, {"name": "Журавлёв", "shooting": 71, "passing": 75, "defense": 81, "discipline": 84, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Билялов", "skill": 83},
+      {"name": "Кузнецов И.", "skill": 80}
+    ]
+  },
+  "Амур": {
+    "short": "АМР",
+    "color": "#ea580c",
+    "logo": "https://img.khl.ru/clubs/ru/54/200.png?u=2026",
+    "forwards": [
+      [{"name": "Пилипенко", "shooting": 81, "passing": 82, "defense": 74, "discipline": 84, "lane": 0}, {"name": "Гальченюк", "shooting": 80, "passing": 80, "defense": 75, "discipline": 80, "lane": 1}, {"name": "Барулин", "shooting": 78, "passing": 77, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Дрозг", "shooting": 77, "passing": 77, "defense": 75, "discipline": 84, "lane": 0}, {"name": "Броадхёрст", "shooting": 76, "passing": 79, "defense": 77, "discipline": 82, "lane": 1}, {"name": "Талалуев", "shooting": 76, "passing": 75, "defense": 78, "discipline": 80, "lane": 2}],
+      [{"name": "Шевченко Д.", "shooting": 74, "passing": 73, "defense": 79, "discipline": 78, "lane": 0}, {"name": "Грачёв Е.", "shooting": 73, "passing": 75, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Гиздатуллин", "shooting": 74, "passing": 74, "defense": 78, "discipline": 82, "lane": 2}],
+      [{"name": "Слепец", "shooting": 73, "passing": 73, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Коротких", "shooting": 73, "passing": 74, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Анацкий", "shooting": 72, "passing": 72, "defense": 77, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Мищенко", "shooting": 72, "passing": 76, "defense": 82, "discipline": 80, "lane": 0}, {"name": "Войнов", "shooting": 76, "passing": 79, "defense": 81, "lane": 2, "discipline": 84}],
+      [{"name": "Евсеев", "shooting": 74, "passing": 77, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Балдаев", "shooting": 69, "passing": 72, "defense": 80, "discipline": 80, "lane": 2}],
+      [{"name": "Гуркин", "shooting": 70, "passing": 74, "defense": 79, "discipline": 84, "lane": 0}, {"name": "Брынцев", "shooting": 68, "passing": 71, "defense": 79, "discipline": 78, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Трушков", "skill": 85},
+      {"name": "Дорожко", "skill": 84}
+    ]
+  },
+  "Барыс": {
+    "short": "БРС",
+    "color": "#0284c7",
+    "logo": "https://img.khl.ru/clubs/ru/198/200.png?u=2026",
+    "forwards": [
+      [{"name": "Бэйли Дж.", "shooting": 86, "passing": 82, "defense": 74, "discipline": 76, "lane": 0}, {"name": "Пилон", "shooting": 79, "passing": 83, "defense": 77, "discipline": 82, "lane": 1}, {"name": "Морелли", "shooting": 79, "passing": 82, "defense": 76, "discipline": 80, "lane": 2}],
+      [{"name": "Симонов С.", "shooting": 79, "passing": 78, "defense": 75, "discipline": 84, "lane": 0}, {"name": "Омирбеков", "shooting": 76, "passing": 78, "defense": 77, "discipline": 86, "lane": 1}, {"name": "Старченко", "shooting": 77, "passing": 77, "defense": 76, "discipline": 88, "lane": 2}],
+      [{"name": "Савицкий", "shooting": 75, "passing": 75, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Логвин", "shooting": 76, "passing": 78, "defense": 77, "discipline": 84, "lane": 1}, {"name": "Панюков", "shooting": 76, "passing": 74, "defense": 77, "discipline": 80, "lane": 2}],
+      [{"name": "Асетов", "shooting": 72, "passing": 72, "defense": 80, "discipline": 78, "lane": 0}, {"name": "Муратов Б.", "shooting": 73, "passing": 74, "defense": 76, "discipline": 82, "lane": 1}, {"name": "Алибек", "shooting": 72, "passing": 73, "defense": 76, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Приски", "shooting": 78, "passing": 83, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Дэй Л.", "shooting": 75, "passing": 81, "defense": 80, "discipline": 82, "lane": 2}],
+      [{"name": "Бекетаев", "shooting": 71, "passing": 74, "defense": 80, "discipline": 78, "lane": 0}, {"name": "Данияр С.", "shooting": 71, "passing": 75, "defense": 79, "discipline": 84, "lane": 2}],
+      [{"name": "Королёв А.", "shooting": 69, "passing": 72, "defense": 78, "discipline": 80, "lane": 0}, {"name": "Гайтамиров", "shooting": 68, "passing": 70, "defense": 79, "discipline": 76, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Шил", "skill": 82},
+      {"name": "Шутов", "skill": 81}
+    ]
+  },
+  "Динамо М": {
+    "short": "ДМСК",
+    "color": "#1d4ed8",
+    "logo": "https://img.khl.ru/clubs/ru/719/200.png?u=2026",
+    "forwards": [
+      [{"name": "Комтуа", "shooting": 83, "passing": 80, "defense": 76, "discipline": 70, "lane": 0}, {"name": "Уил", "shooting": 83, "passing": 85, "defense": 78, "discipline": 80, "lane": 1}, {"name": "Сикьюра", "shooting": 81, "passing": 82, "defense": 76, "discipline": 86, "lane": 2}],
+      [{"name": "Рашевский", "shooting": 83, "passing": 77, "defense": 76, "discipline": 84, "lane": 0}, {"name": "О'Делл", "shooting": 78, "passing": 79, "defense": 82, "discipline": 76, "lane": 1}, {"name": "Мартынов И.", "shooting": 77, "passing": 76, "defense": 79, "discipline": 84, "lane": 2}],
+      [{"name": "Джиошвили", "shooting": 76, "passing": 75, "defense": 79, "discipline": 78, "lane": 0}, {"name": "Швец-Роговой", "shooting": 74, "passing": 75, "defense": 81, "discipline": 82, "lane": 1}, {"name": "Кудрявцев П.", "shooting": 76, "passing": 76, "defense": 80, "discipline": 86, "lane": 2}],
+      [{"name": "Римашевский", "shooting": 76, "passing": 75, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Чернов А.А.", "shooting": 74, "passing": 75, "defense": 79, "discipline": 82, "lane": 1}, {"name": "Буруянов", "shooting": 74, "passing": 74, "defense": 78, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Пыленков", "shooting": 78, "passing": 84, "defense": 82, "discipline": 84, "lane": 0}, {"name": "Ожиганов", "shooting": 75, "passing": 78, "defense": 84, "discipline": 80, "lane": 2}],
+      [{"name": "Блажиевский", "shooting": 71, "passing": 73, "defense": 82, "discipline": 76, "lane": 0}, {"name": "Сергеев Ар.", "shooting": 71, "passing": 75, "defense": 83, "discipline": 82, "lane": 2}],
+      [{"name": "Готовец", "shooting": 68, "passing": 72, "defense": 82, "discipline": 82, "lane": 0}, {"name": "Кудашов А.", "shooting": 70, "passing": 74, "defense": 79, "discipline": 84, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Моторыгин", "skill": 83},
+      {"name": "Подъяпольский", "skill": 83}
+    ]
+  },
+  "Динамо Мн": {
+    "short": "ДМН",
+    "color": "#0369a1",
+    "logo": "https://img.khl.ru/clubs/ru/207/200.png?u=2026",
+    "forwards": [
+      [{"name": "Мороз В.", "shooting": 81, "passing": 79, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Пинчук В.", "shooting": 82, "passing": 82, "defense": 79, "discipline": 86, "lane": 1}, {"name": "Энэс", "shooting": 82, "passing": 84, "defense": 75, "discipline": 88, "lane": 2}],
+      [{"name": "Волков Ал.", "shooting": 80, "passing": 78, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Тирни", "shooting": 76, "passing": 86, "defense": 80, "discipline": 88, "lane": 1}, {"name": "Галиев", "shooting": 79, "passing": 77, "defense": 76, "discipline": 86, "lane": 2}],
+      [{"name": "Алистров", "shooting": 77, "passing": 77, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Усов", "shooting": 75, "passing": 76, "defense": 80, "discipline": 82, "lane": 1}, {"name": "Сотишвили", "shooting": 75, "passing": 75, "defense": 79, "discipline": 82, "lane": 2}],
+      [{"name": "Кузнецов С.", "shooting": 74, "passing": 75, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Липский", "shooting": 73, "passing": 74, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Бориков Е.", "shooting": 75, "passing": 75, "defense": 78, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Смит Т.", "shooting": 75, "passing": 82, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Уэлле", "shooting": 74, "passing": 79, "defense": 81, "discipline": 84, "lane": 2}],
+      [{"name": "Брук", "shooting": 73, "passing": 77, "defense": 80, "discipline": 80, "lane": 0}, {"name": "Хенкель", "shooting": 69, "passing": 73, "defense": 82, "discipline": 80, "lane": 2}],
+      [{"name": "Бишофф", "shooting": 71, "passing": 74, "defense": 80, "discipline": 76, "lane": 0}, {"name": "Коробов", "shooting": 68, "passing": 71, "defense": 80, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Фукале", "skill": 84},
+      {"name": "Демченко", "skill": 82}
+    ]
+  },
+  "Драконы": {
+    "short": "ДРК",
+    "color": "#b91c1c",
+    "logo": "https://img.khl.ru/clubs/ru/568/200.png?u=2026",
+    "forwards": [
+      [{"name": "Лабанк", "shooting": 81, "passing": 82, "defense": 73, "discipline": 82, "lane": 0}, {"name": "Саттер Р.", "shooting": 79, "passing": 83, "defense": 76, "discipline": 80, "lane": 1}, {"name": "Яшкин", "shooting": 85, "passing": 77, "defense": 79, "discipline": 74, "lane": 2}],
+      [{"name": "Мюррэй Б.", "shooting": 82, "passing": 77, "defense": 75, "discipline": 80, "lane": 0}, {"name": "Граовац", "shooting": 76, "passing": 78, "defense": 79, "discipline": 82, "lane": 1}, {"name": "Александров Н.", "shooting": 77, "passing": 77, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Котляревский", "shooting": 76, "passing": 75, "defense": 78, "discipline": 80, "lane": 0}, {"name": "Локхарт", "shooting": 74, "passing": 75, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Меркли Р.", "shooting": 76, "passing": 77, "defense": 74, "discipline": 82, "lane": 2}],
+      [{"name": "Фу П.", "shooting": 73, "passing": 73, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Кэмпбелл К.", "shooting": 72, "passing": 73, "defense": 79, "discipline": 82, "lane": 1}, {"name": "Шартье", "shooting": 74, "passing": 74, "defense": 78, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Менелл", "shooting": 77, "passing": 84, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Кленденинг", "shooting": 75, "passing": 81, "defense": 77, "discipline": 80, "lane": 2}],
+      [{"name": "Науменков", "shooting": 71, "passing": 74, "defense": 81, "discipline": 78, "lane": 0}, {"name": "Коледов", "shooting": 70, "passing": 74, "defense": 80, "discipline": 84, "lane": 2}],
+      [{"name": "Бойков", "shooting": 68, "passing": 71, "defense": 80, "discipline": 74, "lane": 0}, {"name": "Уильямс К.", "shooting": 69, "passing": 73, "defense": 79, "discipline": 78, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Мифтахов", "skill": 82},
+      {"name": "Бутеец", "skill": 80}
+    ]
+  },
+  "Лада": {
+    "short": "ЛАД",
+    "color": "#1e40af",
+    "logo": "https://img.khl.ru/clubs/ru/66/200.png?u=2026",
+    "forwards": [
+      [{"name": "Алтыбармакян", "shooting": 77, "passing": 76, "defense": 76, "discipline": 76, "lane": 0}, {"name": "Савчук", "shooting": 79, "passing": 78, "defense": 76, "discipline": 82, "lane": 1}, {"name": "Кугрышев", "shooting": 77, "passing": 78, "defense": 74, "discipline": 84, "lane": 2}],
+      [{"name": "Михайлов Н.", "shooting": 75, "passing": 77, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Джозефс", "shooting": 76, "passing": 76, "defense": 77, "discipline": 80, "lane": 1}, {"name": "Неколенко", "shooting": 74, "passing": 75, "defense": 79, "discipline": 84, "lane": 2}],
+      [{"name": "Попугаев", "shooting": 77, "passing": 73, "defense": 74, "discipline": 80, "lane": 0}, {"name": "Моисеев", "shooting": 73, "passing": 73, "defense": 78, "discipline": 82, "lane": 1}, {"name": "Червоненко", "shooting": 73, "passing": 74, "defense": 76, "discipline": 82, "lane": 2}],
+      [{"name": "Романов И.", "shooting": 72, "passing": 73, "defense": 77, "discipline": 82, "lane": 0}, {"name": "Ожгихин", "shooting": 72, "passing": 72, "defense": 78, "discipline": 80, "lane": 1}, {"name": "Грошев", "shooting": 72, "passing": 73, "defense": 77, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Миллмэн", "shooting": 74, "passing": 78, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Березин", "shooting": 72, "passing": 75, "defense": 80, "discipline": 82, "lane": 2}],
+      [{"name": "Шараканов", "shooting": 72, "passing": 76, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Сёмин В.", "shooting": 69, "passing": 72, "defense": 79, "discipline": 78, "lane": 2}],
+      [{"name": "Баранцев", "shooting": 68, "passing": 72, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Калабушкин", "shooting": 68, "passing": 71, "defense": 78, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Мишуров", "skill": 82},
+      {"name": "Третьяк М.", "skill": 79}
+    ]
+  },
+  "Локомотив": {
+    "short": "ЛОК",
+    "color": "#991b1b",
+    "logo": "https://img.khl.ru/clubs/ru/1/200.png?u=2026",
+    "forwards": [
+      [{"name": "Каюмов", "shooting": 83, "passing": 84, "defense": 81, "discipline": 86, "lane": 0}, {"name": "Шалунов", "shooting": 84, "passing": 80, "defense": 83, "discipline": 82, "lane": 1}, {"name": "Радулов", "shooting": 84, "passing": 86, "defense": 78, "discipline": 66, "lane": 2}],
+      [{"name": "Сурин", "shooting": 82, "passing": 81, "defense": 78, "discipline": 78, "lane": 0}, {"name": "Иванов Г.", "shooting": 78, "passing": 80, "defense": 84, "discipline": 84, "lane": 1}, {"name": "Берёзкин", "shooting": 82, "passing": 81, "defense": 80, "discipline": 86, "lane": 2}],
+      [{"name": "Полунин", "shooting": 77, "passing": 76, "defense": 81, "discipline": 84, "lane": 0}, {"name": "Красковский", "shooting": 76, "passing": 76, "defense": 83, "discipline": 84, "lane": 1}, {"name": "Алексеев Д.", "shooting": 76, "passing": 79, "defense": 80, "discipline": 86, "lane": 2}],
+      [{"name": "Тесанов", "shooting": 74, "passing": 74, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Кирьянов", "shooting": 74, "passing": 74, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Пустовой", "shooting": 76, "passing": 75, "defense": 78, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Рафиков", "shooting": 77, "passing": 84, "defense": 85, "discipline": 86, "lane": 0}, {"name": "Сергеев Ан.", "shooting": 74, "passing": 78, "defense": 85, "discipline": 84, "lane": 2}],
+      [{"name": "Гернат", "shooting": 76, "passing": 80, "defense": 84, "discipline": 82, "lane": 0}, {"name": "Елесин", "shooting": 72, "passing": 74, "defense": 85, "discipline": 76, "lane": 2}],
+      [{"name": "Береглазов", "shooting": 71, "passing": 75, "defense": 84, "discipline": 84, "lane": 0}, {"name": "Черепанов", "shooting": 70, "passing": 74, "defense": 83, "discipline": 84, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Исаев", "skill": 86},
+      {"name": "Мельничук", "skill": 82}
+    ]
+  },
+  "Металлург Мг": {
+    "short": "ММГ",
+    "color": "#1d4ed8",
+    "logo": "https://img.khl.ru/clubs/ru/37/200.png?u=2026",
+    "forwards": [
+      [{"name": "Ткачёв В.Э.", "shooting": 83, "passing": 89, "defense": 75, "discipline": 84, "lane": 0}, {"name": "Тодд", "shooting": 84, "passing": 85, "defense": 78, "discipline": 80, "lane": 1}, {"name": "Толчинский", "shooting": 82, "passing": 85, "defense": 74, "discipline": 84, "lane": 2}],
+      [{"name": "Вовченко", "shooting": 82, "passing": 79, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Канцеров Р.", "shooting": 82, "passing": 81, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Силантьев", "shooting": 81, "passing": 81, "defense": 78, "discipline": 86, "lane": 2}],
+      [{"name": "Михайлис", "shooting": 80, "passing": 79, "defense": 77, "discipline": 86, "lane": 0}, {"name": "Джонсон Л.", "shooting": 77, "passing": 79, "defense": 81, "discipline": 82, "lane": 1}, {"name": "Петунин", "shooting": 78, "passing": 78, "defense": 77, "discipline": 86, "lane": 2}],
+      [{"name": "Коробкин", "shooting": 75, "passing": 74, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Козлов А.", "shooting": 74, "passing": 75, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Гераськин", "shooting": 76, "passing": 76, "defense": 78, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Орехов", "shooting": 78, "passing": 83, "defense": 82, "discipline": 84, "lane": 0}, {"name": "Пресс", "shooting": 77, "passing": 83, "defense": 80, "discipline": 86, "lane": 2}],
+      [{"name": "Яковлев Е.", "shooting": 72, "passing": 77, "defense": 84, "discipline": 86, "lane": 0}, {"name": "Маклюков", "shooting": 69, "passing": 74, "defense": 83, "discipline": 82, "lane": 2}],
+      [{"name": "Сиряцкий", "shooting": 73, "passing": 77, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Хабаров", "shooting": 69, "passing": 73, "defense": 81, "discipline": 82, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Набоков", "skill": 84},
+      {"name": "Заврагин", "skill": 83}
+    ]
+  },
+  "Нефтехимик": {
+    "short": "НХК",
+    "color": "#0284c7",
+    "logo": "https://img.khl.ru/clubs/ru/71/200.png?u=2026",
+    "forwards": [
+      [{"name": "Белозёров", "shooting": 82, "passing": 83, "defense": 77, "discipline": 80, "lane": 0}, {"name": "Митякин", "shooting": 77, "passing": 80, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Жафяров", "shooting": 81, "passing": 81, "defense": 74, "discipline": 86, "lane": 2}],
+      [{"name": "Точилкин", "shooting": 78, "passing": 77, "defense": 77, "discipline": 82, "lane": 0}, {"name": "Ди Ж.", "shooting": 77, "passing": 78, "defense": 79, "discipline": 82, "lane": 1}, {"name": "Лещенко", "shooting": 77, "passing": 76, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Шафигуллин", "shooting": 75, "passing": 76, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Хоружев", "shooting": 74, "passing": 75, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Селезнёв Г.", "shooting": 75, "passing": 74, "defense": 77, "discipline": 82, "lane": 2}],
+      [{"name": "Ураков", "shooting": 72, "passing": 72, "defense": 80, "discipline": 80, "lane": 0}, {"name": "Брюквин", "shooting": 73, "passing": 72, "defense": 79, "discipline": 78, "lane": 1}, {"name": "Андрейченко", "shooting": 72, "passing": 73, "defense": 77, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Ерёменко В.", "shooting": 73, "passing": 78, "defense": 81, "discipline": 84, "lane": 0}, {"name": "Клок", "shooting": 72, "passing": 75, "defense": 81, "discipline": 78, "lane": 2}],
+      [{"name": "Сериков", "shooting": 72, "passing": 76, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Леонтьев В.", "shooting": 70, "passing": 74, "defense": 80, "discipline": 82, "lane": 2}],
+      [{"name": "Пастухов М.", "shooting": 70, "passing": 73, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Хлыстов", "shooting": 68, "passing": 71, "defense": 79, "discipline": 76, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Долганов", "skill": 84},
+      {"name": "Озолин", "skill": 80}
+    ]
+  },
+  "Салават Юлаев": {
+    "short": "СЮЛ",
+    "color": "#15803d",
+    "logo": "https://img.khl.ru/clubs/ru/38/200.png?u=2026",
+    "forwards": [
+      [{"name": "Жаровский", "shooting": 81, "passing": 82, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Хмелевски", "shooting": 82, "passing": 81, "defense": 80, "discipline": 82, "lane": 1}, {"name": "Ремпал", "shooting": 84, "passing": 83, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Сучков", "shooting": 77, "passing": 77, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Шипачёв", "shooting": 76, "passing": 88, "defense": 75, "discipline": 88, "lane": 1}, {"name": "Алалыкин", "shooting": 77, "passing": 77, "defense": 78, "discipline": 84, "lane": 2}],
+      [{"name": "Ефремов", "shooting": 74, "passing": 75, "defense": 81, "discipline": 84, "lane": 0}, {"name": "Пименов", "shooting": 74, "passing": 76, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Набиев", "shooting": 75, "passing": 74, "defense": 77, "discipline": 82, "lane": 2}],
+      [{"name": "Горшков", "shooting": 73, "passing": 73, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Чёрный", "shooting": 72, "passing": 73, "defense": 78, "discipline": 82, "lane": 1}, {"name": "Кузьмин Г.", "shooting": 73, "passing": 73, "defense": 77, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Василевский А.", "shooting": 71, "passing": 75, "defense": 84, "discipline": 84, "lane": 0}, {"name": "Хафизуллин", "shooting": 73, "passing": 78, "defense": 82, "discipline": 86, "lane": 2}],
+      [{"name": "Цулыгин Я.", "shooting": 72, "passing": 76, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Панин", "shooting": 69, "passing": 71, "defense": 82, "discipline": 68, "lane": 2}],
+      [{"name": "Зоркин", "shooting": 71, "passing": 74, "defense": 80, "discipline": 80, "lane": 0}, {"name": "Комаров Н.", "shooting": 70, "passing": 73, "defense": 79, "discipline": 78, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Вязовой", "skill": 83},
+      {"name": "Мозговой", "skill": 80}
+    ]
+  },
+  "Северсталь": {
+    "short": "СЕВ",
+    "color": "#ca8a04",
+    "logo": "https://img.khl.ru/clubs/ru/56/200.png?u=2026",
+    "forwards": [
+      [{"name": "Ильин М.", "shooting": 80, "passing": 82, "defense": 77, "discipline": 86, "lane": 0}, {"name": "Аймурзин", "shooting": 83, "passing": 82, "defense": 78, "discipline": 86, "lane": 1}, {"name": "Скоренов", "shooting": 80, "passing": 79, "defense": 78, "discipline": 86, "lane": 2}],
+      [{"name": "Коростелёв", "shooting": 80, "passing": 76, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Абросимов", "shooting": 77, "passing": 79, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Лишка", "shooting": 78, "passing": 77, "defense": 81, "discipline": 86, "lane": 2}],
+      [{"name": "Иванцов", "shooting": 76, "passing": 78, "defense": 78, "discipline": 86, "lane": 0}, {"name": "Подшивалов", "shooting": 75, "passing": 76, "defense": 80, "discipline": 84, "lane": 1}, {"name": "Кручинин", "shooting": 76, "passing": 78, "defense": 75, "discipline": 84, "lane": 2}],
+      [{"name": "Думбадзе", "shooting": 73, "passing": 74, "defense": 79, "discipline": 84, "lane": 0}, {"name": "Чебыкин", "shooting": 73, "passing": 73, "defense": 78, "discipline": 80, "lane": 1}, {"name": "Муханов", "shooting": 73, "passing": 74, "defense": 77, "discipline": 84, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Калдис", "shooting": 75, "passing": 81, "defense": 79, "discipline": 84, "lane": 0}, {"name": "Грудинин", "shooting": 72, "passing": 77, "defense": 80, "discipline": 86, "lane": 2}],
+      [{"name": "Барберио", "shooting": 73, "passing": 77, "defense": 80, "discipline": 80, "lane": 0}, {"name": "Щучинов", "shooting": 71, "passing": 75, "defense": 79, "discipline": 82, "lane": 2}],
+      [{"name": "Давыдов Т.", "shooting": 70, "passing": 74, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Чуркин", "shooting": 69, "passing": 73, "defense": 80, "discipline": 82, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Самойлов", "skill": 83},
+      {"name": "Шостак", "skill": 82}
+    ]
+  },
+  "Сибирь": {
+    "short": "СИБ",
+    "color": "#0369a1",
+    "logo": "https://img.khl.ru/clubs/ru/29/200.png?u=2026",
+    "forwards": [
+      [{"name": "Кейн Э.", "shooting": 84, "passing": 78, "defense": 75, "discipline": 68, "lane": 0}, {"name": "Андреофф", "shooting": 78, "passing": 77, "defense": 79, "discipline": 76, "lane": 1}, {"name": "Бек Т.", "shooting": 80, "passing": 84, "defense": 74, "discipline": 82, "lane": 2}],
+      [{"name": "Бутузов", "shooting": 78, "passing": 76, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Пьянов", "shooting": 75, "passing": 79, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Широков", "shooting": 78, "passing": 78, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Кара", "shooting": 75, "passing": 75, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Коротков Н.", "shooting": 74, "passing": 75, "defense": 80, "discipline": 82, "lane": 1}, {"name": "Белоусов Г.", "shooting": 76, "passing": 75, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Овчинников Д.", "shooting": 74, "passing": 74, "defense": 76, "discipline": 84, "lane": 0}, {"name": "Яковлев Ал.", "shooting": 72, "passing": 73, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Сушко", "shooting": 72, "passing": 72, "defense": 79, "discipline": 80, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Диц", "shooting": 79, "passing": 82, "defense": 79, "discipline": 80, "lane": 0}, {"name": "Аланов", "shooting": 73, "passing": 77, "defense": 81, "discipline": 82, "lane": 2}],
+      [{"name": "Мёрфи Т.", "shooting": 78, "passing": 83, "defense": 77, "discipline": 80, "lane": 0}, {"name": "Морозов И.А.", "shooting": 70, "passing": 73, "defense": 81, "discipline": 82, "lane": 2}],
+      [{"name": "Жуков А.", "shooting": 69, "passing": 73, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Гордеев", "shooting": 69, "passing": 72, "defense": 80, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Красоткин", "skill": 84},
+      {"name": "Костин Д.", "skill": 81}
+    ]
+  },
+  "СКА": {
+    "short": "СКА",
+    "color": "#1e3a8a",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/HC_SKA_Logo_2023.svg/960px-HC_SKA_Logo_2023.svg.png",
+    "forwards": [
+      [{"name": "Голдобин", "shooting": 83, "passing": 88, "defense": 73, "discipline": 84, "lane": 0}, {"name": "Глотов", "shooting": 81, "passing": 83, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Плотников", "shooting": 82, "passing": 80, "defense": 80, "discipline": 72, "lane": 2}],
+      [{"name": "Хайруллин", "shooting": 83, "passing": 81, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Воробьёв М.", "shooting": 77, "passing": 82, "defense": 80, "discipline": 82, "lane": 1}, {"name": "Григоренко", "shooting": 82, "passing": 80, "defense": 78, "discipline": 86, "lane": 2}],
+      [{"name": "Зыков", "shooting": 78, "passing": 76, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Короткий", "shooting": 79, "passing": 80, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Толчинский М.", "shooting": 78, "passing": 79, "defense": 75, "discipline": 84, "lane": 2}],
+      [{"name": "Акользин", "shooting": 74, "passing": 72, "defense": 80, "discipline": 78, "lane": 0}, {"name": "Андронов", "shooting": 72, "passing": 73, "defense": 83, "discipline": 80, "lane": 1}, {"name": "Поляков Н.", "shooting": 74, "passing": 74, "defense": 78, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Савиков", "shooting": 78, "passing": 85, "defense": 81, "discipline": 84, "lane": 0}, {"name": "Сапего", "shooting": 73, "passing": 78, "defense": 82, "discipline": 82, "lane": 2}],
+      [{"name": "Зайцев Н.", "shooting": 71, "passing": 75, "defense": 82, "discipline": 82, "lane": 0}, {"name": "Педан", "shooting": 71, "passing": 73, "defense": 81, "discipline": 74, "lane": 2}],
+      [{"name": "Галенюк", "shooting": 70, "passing": 74, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Выдренков", "shooting": 70, "passing": 74, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Иванов С.", "skill": 83},
+      {"name": "Мойсевич", "skill": 81}
+    ]
+  },
+  "Сочи": {
+    "short": "СОЧ",
+    "color": "#0891b2",
+    "logo": "https://img.khl.ru/clubs/ru/451/200.png?u=2026",
+    "forwards": [
+      [{"name": "Гусев Н.", "shooting": 81, "passing": 89, "defense": 72, "discipline": 86, "lane": 0}, {"name": "Попов С.", "shooting": 76, "passing": 78, "defense": 77, "discipline": 84, "lane": 1}, {"name": "Тянулин", "shooting": 78, "passing": 79, "defense": 75, "discipline": 82, "lane": 2}],
+      [{"name": "Биттен", "shooting": 77, "passing": 76, "defense": 76, "discipline": 80, "lane": 0}, {"name": "Хафизов", "shooting": 76, "passing": 77, "defense": 76, "discipline": 82, "lane": 1}, {"name": "Гараев", "shooting": 76, "passing": 75, "defense": 76, "discipline": 82, "lane": 2}],
+      [{"name": "Авершин", "shooting": 74, "passing": 74, "defense": 77, "discipline": 82, "lane": 0}, {"name": "Рассказов", "shooting": 74, "passing": 75, "defense": 78, "discipline": 82, "lane": 1}, {"name": "Никонов", "shooting": 74, "passing": 73, "defense": 78, "discipline": 78, "lane": 2}],
+      [{"name": "Венгрыжановский", "shooting": 73, "passing": 72, "defense": 78, "discipline": 80, "lane": 0}, {"name": "Уткин Д.", "shooting": 72, "passing": 73, "defense": 78, "discipline": 82, "lane": 1}, {"name": "Швырёв", "shooting": 72, "passing": 73, "defense": 77, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Грэм", "shooting": 74, "passing": 79, "defense": 77, "discipline": 82, "lane": 0}, {"name": "Волков Ар.", "shooting": 70, "passing": 74, "defense": 79, "discipline": 80, "lane": 2}],
+      [{"name": "Манухов", "shooting": 70, "passing": 74, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Мачулин", "shooting": 70, "passing": 74, "defense": 78, "discipline": 82, "lane": 2}],
+      [{"name": "Корягин", "shooting": 69, "passing": 72, "defense": 78, "discipline": 80, "lane": 0}, {"name": "Мокрушев", "shooting": 68, "passing": 71, "defense": 78, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Бердин", "skill": 82},
+      {"name": "Андреянов", "skill": 80}
+    ]
+  },
+  "Спартак": {
+    "short": "СПА",
+    "color": "#dc2626",
+    "logo": "https://img.khl.ru/clubs/ru/7/200.png?u=2026",
+    "forwards": [
+      [{"name": "Порядин", "shooting": 83, "passing": 81, "defense": 78, "discipline": 84, "lane": 0}, {"name": "Морозов И.", "shooting": 81, "passing": 84, "defense": 79, "discipline": 84, "lane": 1}, {"name": "Ружичка", "shooting": 83, "passing": 79, "defense": 76, "discipline": 80, "lane": 2}],
+      [{"name": "Беляев А.", "shooting": 80, "passing": 78, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Мальцев", "shooting": 78, "passing": 79, "defense": 80, "discipline": 84, "lane": 1}, {"name": "Пашин", "shooting": 79, "passing": 79, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Галимов Ан.", "shooting": 77, "passing": 77, "defense": 79, "discipline": 84, "lane": 0}, {"name": "Локтионов", "shooting": 75, "passing": 79, "defense": 80, "discipline": 86, "lane": 1}, {"name": "Филин", "shooting": 75, "passing": 75, "defense": 79, "discipline": 82, "lane": 2}],
+      [{"name": "Пивчулин", "shooting": 74, "passing": 74, "defense": 77, "discipline": 82, "lane": 0}, {"name": "Рубцов Г.", "shooting": 73, "passing": 74, "defense": 80, "discipline": 84, "lane": 1}, {"name": "Усманов", "shooting": 74, "passing": 74, "defense": 78, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Орлов Д.", "shooting": 75, "passing": 80, "defense": 80, "discipline": 82, "lane": 0}, {"name": "Кин Дж.", "shooting": 76, "passing": 82, "defense": 79, "discipline": 84, "lane": 2}],
+      [{"name": "Миронов А.", "shooting": 72, "passing": 76, "defense": 83, "discipline": 78, "lane": 0}, {"name": "Вишневский Д.", "shooting": 72, "passing": 77, "defense": 81, "discipline": 86, "lane": 2}],
+      [{"name": "Зайцев Е.", "shooting": 70, "passing": 73, "defense": 80, "discipline": 80, "lane": 0}, {"name": "Иванов Г.З.", "shooting": 70, "passing": 74, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Николаев Д.", "skill": 83},
+      {"name": "Кузьменко Я.", "skill": 81}
+    ]
+  },
+  "Торпедо": {
+    "short": "ТОР",
+    "color": "#1d4ed8",
+    "logo": "https://img.khl.ru/clubs/ru/26/200.png?u=2026",
+    "forwards": [
+      [{"name": "Сероух", "shooting": 83, "passing": 81, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Ткачёв В.А.", "shooting": 80, "passing": 85, "defense": 80, "discipline": 84, "lane": 1}, {"name": "Виноградов Е.", "shooting": 81, "passing": 83, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Гончарук", "shooting": 80, "passing": 77, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Летунов", "shooting": 78, "passing": 79, "defense": 80, "discipline": 84, "lane": 1}, {"name": "Атанасов", "shooting": 81, "passing": 81, "defense": 75, "discipline": 84, "lane": 2}],
+      [{"name": "Фирстов", "shooting": 78, "passing": 77, "defense": 78, "discipline": 82, "lane": 0}, {"name": "Абрамов В.", "shooting": 77, "passing": 78, "defense": 77, "discipline": 84, "lane": 1}, {"name": "Поляков М.", "shooting": 77, "passing": 78, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Воронин К.", "shooting": 74, "passing": 75, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Белевич", "shooting": 73, "passing": 74, "defense": 81, "discipline": 84, "lane": 1}, {"name": "Шавин", "shooting": 74, "passing": 74, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Силаев", "shooting": 74, "passing": 78, "defense": 85, "discipline": 78, "lane": 0}, {"name": "Конюшков", "shooting": 75, "passing": 82, "defense": 81, "discipline": 86, "lane": 2}],
+      [{"name": "Бокун", "shooting": 70, "passing": 74, "defense": 81, "discipline": 80, "lane": 0}, {"name": "Орлов М.", "shooting": 71, "passing": 75, "defense": 80, "discipline": 82, "lane": 2}],
+      [{"name": "Бреус", "shooting": 71, "passing": 75, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Варлаков", "shooting": 69, "passing": 73, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Бочаров И.", "skill": 83},
+      {"name": "Дагестанский", "skill": 80}
+    ]
+  },
+  "Трактор": {
+    "short": "ТРК",
+    "color": "#334155",
+    "logo": "https://img.khl.ru/clubs/ru/25/200.png?u=2026",
+    "forwards": [
+      [{"name": "Кравцов", "shooting": 83, "passing": 81, "defense": 77, "discipline": 84, "lane": 0}, {"name": "Светлаков", "shooting": 78, "passing": 80, "defense": 83, "discipline": 82, "lane": 1}, {"name": "Легаре", "shooting": 85, "passing": 78, "defense": 76, "discipline": 76, "lane": 2}],
+      [{"name": "Дер-Аргучинцев", "shooting": 77, "passing": 82, "defense": 75, "discipline": 86, "lane": 0}, {"name": "Кадейкин", "shooting": 79, "passing": 79, "defense": 83, "discipline": 84, "lane": 1}, {"name": "Рыков", "shooting": 79, "passing": 79, "defense": 77, "discipline": 84, "lane": 2}],
+      [{"name": "Тертышный", "shooting": 77, "passing": 77, "defense": 76, "discipline": 86, "lane": 0}, {"name": "Ткачёв В.", "shooting": 76, "passing": 79, "defense": 78, "discipline": 84, "lane": 1}, {"name": "Рольгизер", "shooting": 76, "passing": 75, "defense": 77, "discipline": 82, "lane": 2}],
+      [{"name": "Жарков", "shooting": 71, "passing": 73, "defense": 83, "discipline": 84, "lane": 0}, {"name": "Шаров М.", "shooting": 73, "passing": 74, "defense": 79, "discipline": 82, "lane": 1}, {"name": "Попов Е.", "shooting": 73, "passing": 73, "defense": 78, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Дронов", "shooting": 80, "passing": 85, "defense": 82, "discipline": 82, "lane": 0}, {"name": "Телегин С.", "shooting": 73, "passing": 77, "defense": 84, "discipline": 82, "lane": 2}],
+      [{"name": "Карпухин", "shooting": 71, "passing": 75, "defense": 83, "discipline": 82, "lane": 0}, {"name": "Прибыльский", "shooting": 70, "passing": 74, "defense": 80, "discipline": 84, "lane": 2}],
+      [{"name": "Ибрагимов М.", "shooting": 70, "passing": 74, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Коромыслов", "shooting": 69, "passing": 73, "defense": 80, "discipline": 80, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Хёукеланн", "skill": 84},
+      {"name": "Мыльников", "skill": 82}
+    ]
+  },
+  "ЦСКА": {
+    "short": "ЦСК",
+    "color": "#b91c1c",
+    "logo": "https://img.khl.ru/clubs/ru/2/200.png?u=2026",
+    "forwards": [
+      [{"name": "Полтапов", "shooting": 84, "passing": 84, "defense": 80, "discipline": 84, "lane": 0}, {"name": "Соркин", "shooting": 84, "passing": 82, "defense": 82, "discipline": 86, "lane": 1}, {"name": "Абрамов В.В.", "shooting": 82, "passing": 81, "defense": 78, "discipline": 82, "lane": 2}],
+      [{"name": "Дроздов", "shooting": 81, "passing": 79, "defense": 79, "discipline": 82, "lane": 0}, {"name": "Каменев", "shooting": 79, "passing": 81, "defense": 83, "discipline": 84, "lane": 1}, {"name": "Гурьянов", "shooting": 83, "passing": 77, "defense": 76, "discipline": 84, "lane": 2}],
+      [{"name": "Мамин", "shooting": 78, "passing": 78, "defense": 82, "discipline": 82, "lane": 0}, {"name": "Карнаухов", "shooting": 76, "passing": 77, "defense": 85, "discipline": 80, "lane": 1}, {"name": "Исхаков", "shooting": 79, "passing": 83, "defense": 74, "discipline": 86, "lane": 2}],
+      [{"name": "Долженков", "shooting": 76, "passing": 74, "defense": 78, "discipline": 78, "lane": 0}, {"name": "Мингачёв", "shooting": 74, "passing": 75, "defense": 81, "discipline": 82, "lane": 1}, {"name": "Фатеев", "shooting": 74, "passing": 74, "defense": 79, "discipline": 82, "lane": 2}]
+    ],
+    "defense": [
+      [{"name": "Нестеров", "shooting": 78, "passing": 84, "defense": 85, "discipline": 84, "lane": 0}, {"name": "Замула Е.", "shooting": 75, "passing": 82, "defense": 82, "discipline": 84, "lane": 2}],
+      [{"name": "Провольнев", "shooting": 71, "passing": 74, "defense": 84, "discipline": 80, "lane": 0}, {"name": "Классон", "shooting": 71, "passing": 75, "defense": 84, "discipline": 82, "lane": 2}],
+      [{"name": "Охотюк", "shooting": 70, "passing": 73, "defense": 82, "discipline": 76, "lane": 0}, {"name": "Ярош", "shooting": 72, "passing": 74, "defense": 81, "discipline": 76, "lane": 2}]
+    ],
+    "goalies": [
+      {"name": "Самонов", "skill": 85},
+      {"name": "Гамзин", "skill": 83}
+    ]
+  }
+}
