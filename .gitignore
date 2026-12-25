@@ -1,0 +1,18 @@
+# Кеш и тяжелые выгрузки
+f1_cache/
+data/
+*.csv
+!samples/*.csv
+
+# Логи (папку храним, сами логи игнорируем)
+logs/*.log
+
+# Виртуальное окружение и IDE
+.venv/
+venv/
+.idea/
+__pycache__/
+hadoop/
+
+# Публикуемая сводка задачи 2
+!/data_processor/2/reports/task2_pairs_summary.csv
