@@ -1,0 +1,354 @@
+{
+  "Красные Звёзды": {
+    "short": "КЗ",
+    "color": "#dc2626",
+    "forwards": [
+      [
+        {"name": "Овечкин", "shooting": 94, "passing": 80, "defense": 74, "discipline": 80, "lane": 0},
+        {"name": "Малкин", "shooting": 85, "passing": 89, "defense": 77, "discipline": 70, "lane": 1},
+        {"name": "Кучеров", "shooting": 88, "passing": 95, "defense": 75, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Капризов", "shooting": 87, "passing": 86, "defense": 76, "discipline": 85, "lane": 0},
+        {"name": "Дацюк", "shooting": 81, "passing": 92, "defense": 90, "discipline": 95, "lane": 1},
+        {"name": "Панарин", "shooting": 86, "passing": 90, "defense": 74, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Тарасенко", "shooting": 83, "passing": 78, "defense": 75, "discipline": 84, "lane": 0},
+        {"name": "Барбашев", "shooting": 76, "passing": 77, "defense": 82, "discipline": 78, "lane": 1},
+        {"name": "Ничушкин", "shooting": 79, "passing": 76, "defense": 83, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Марченко", "shooting": 78, "passing": 74, "defense": 77, "discipline": 84, "lane": 0},
+        {"name": "Воронков", "shooting": 74, "passing": 72, "defense": 81, "discipline": 70, "lane": 1},
+        {"name": "Подколзин", "shooting": 72, "passing": 73, "defense": 80, "discipline": 80, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Сергачёв", "shooting": 78, "passing": 82, "defense": 84, "discipline": 75, "lane": 0},
+        {"name": "Орлов", "shooting": 76, "passing": 80, "defense": 85, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Гавриков", "shooting": 70, "passing": 74, "defense": 86, "discipline": 85, "lane": 0},
+        {"name": "Проворов", "shooting": 74, "passing": 77, "defense": 82, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Романов", "shooting": 71, "passing": 73, "defense": 81, "discipline": 72, "lane": 0},
+        {"name": "Зайцев", "shooting": 69, "passing": 72, "defense": 79, "discipline": 80, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Василевский", "skill": 87},
+      {"name": "Бобровский", "skill": 84}
+    ]
+  },
+  "Северные Медведи": {
+    "short": "СМ",
+    "color": "#2563eb",
+    "forwards": [
+      [
+        {"name": "Макдэвид", "shooting": 91, "passing": 96, "defense": 80, "discipline": 85, "lane": 1},
+        {"name": "Кросби", "shooting": 87, "passing": 92, "defense": 86, "discipline": 84, "lane": 0},
+        {"name": "Мэттьюс", "shooting": 95, "passing": 82, "defense": 82, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Маккиннон", "shooting": 90, "passing": 88, "defense": 79, "discipline": 78, "lane": 1},
+        {"name": "Пойнт", "shooting": 85, "passing": 84, "defense": 80, "discipline": 86, "lane": 0},
+        {"name": "Марнер", "shooting": 81, "passing": 91, "defense": 83, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Хайман", "shooting": 80, "passing": 76, "defense": 81, "discipline": 82, "lane": 0},
+        {"name": "О'Райлли", "shooting": 77, "passing": 80, "defense": 88, "discipline": 92, "lane": 1},
+        {"name": "Уилсон", "shooting": 76, "passing": 74, "defense": 80, "discipline": 62, "lane": 2}
+      ],
+      [
+        {"name": "Беннетт", "shooting": 76, "passing": 73, "defense": 80, "discipline": 66, "lane": 1},
+        {"name": "Сирелли", "shooting": 73, "passing": 76, "defense": 85, "discipline": 86, "lane": 0},
+        {"name": "Перри", "shooting": 75, "passing": 74, "defense": 77, "discipline": 68, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Макар", "shooting": 86, "passing": 90, "defense": 85, "discipline": 88, "lane": 0},
+        {"name": "Хедман", "shooting": 80, "passing": 85, "defense": 89, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Фокс", "shooting": 78, "passing": 87, "defense": 84, "discipline": 86, "lane": 0},
+        {"name": "Славин", "shooting": 70, "passing": 76, "defense": 91, "discipline": 94, "lane": 2}
+      ],
+      [
+        {"name": "Макэвой", "shooting": 76, "passing": 80, "defense": 85, "discipline": 76, "lane": 0},
+        {"name": "Труба", "shooting": 74, "passing": 74, "defense": 81, "discipline": 68, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Шестёркин", "skill": 87},
+      {"name": "Оттинджер", "skill": 83}
+    ]
+  },
+  "Изумрудные Ястребы": {
+    "short": "ИЯ",
+    "color": "#059669",
+    "forwards": [
+      [
+        {"name": "Драйзайтль", "shooting": 93, "passing": 89, "defense": 77, "discipline": 78, "lane": 0},
+        {"name": "Ахо", "shooting": 84, "passing": 88, "defense": 84, "discipline": 86, "lane": 1},
+        {"name": "Пастрняк", "shooting": 92, "passing": 85, "defense": 75, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Дж. Хьюз", "shooting": 85, "passing": 92, "defense": 76, "discipline": 88, "lane": 1},
+        {"name": "Хинтц", "shooting": 84, "passing": 83, "defense": 82, "discipline": 86, "lane": 0},
+        {"name": "Рантанен", "shooting": 89, "passing": 87, "defense": 78, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Робертсон", "shooting": 86, "passing": 84, "defense": 78, "discipline": 88, "lane": 0},
+        {"name": "Заха", "shooting": 78, "passing": 80, "defense": 82, "discipline": 85, "lane": 1},
+        {"name": "Нейкас", "shooting": 82, "passing": 83, "defense": 76, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Лехконен", "shooting": 76, "passing": 76, "defense": 84, "discipline": 86, "lane": 0},
+        {"name": "Котканиеми", "shooting": 74, "passing": 77, "defense": 80, "discipline": 78, "lane": 1},
+        {"name": "Терявяйнен", "shooting": 76, "passing": 82, "defense": 81, "discipline": 88, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "К. Хьюз", "shooting": 81, "passing": 94, "defense": 82, "discipline": 88, "lane": 0},
+        {"name": "Хейсканен", "shooting": 78, "passing": 85, "defense": 89, "discipline": 90, "lane": 2}
+      ],
+      [
+        {"name": "Веренски", "shooting": 80, "passing": 84, "defense": 83, "discipline": 84, "lane": 0},
+        {"name": "Моррисси", "shooting": 77, "passing": 84, "defense": 84, "discipline": 85, "lane": 2}
+      ],
+      [
+        {"name": "Тоевс", "shooting": 75, "passing": 80, "defense": 86, "discipline": 88, "lane": 0},
+        {"name": "Песке", "shooting": 70, "passing": 74, "defense": 87, "discipline": 88, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Хеллебайк", "skill": 89},
+      {"name": "Сарос", "skill": 84}
+    ]
+  },
+  "Золотые Львы": {
+    "short": "ЗЛ",
+    "color": "#d97706",
+    "forwards": [
+      [
+        {"name": "М. Ткачук", "shooting": 88, "passing": 86, "defense": 79, "discipline": 68, "lane": 0},
+        {"name": "Барков", "shooting": 84, "passing": 90, "defense": 93, "discipline": 94, "lane": 1},
+        {"name": "Райнхарт", "shooting": 90, "passing": 82, "defense": 83, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Верхеге", "shooting": 85, "passing": 80, "defense": 77, "discipline": 84, "lane": 0},
+        {"name": "Айкел", "shooting": 86, "passing": 88, "defense": 81, "discipline": 84, "lane": 1},
+        {"name": "Стоун", "shooting": 82, "passing": 86, "defense": 89, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Б. Ткачук", "shooting": 84, "passing": 78, "defense": 76, "discipline": 62, "lane": 0},
+        {"name": "Ларкин", "shooting": 83, "passing": 84, "defense": 81, "discipline": 82, "lane": 1},
+        {"name": "Брэтт", "shooting": 81, "passing": 87, "defense": 77, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Дебринкэт", "shooting": 83, "passing": 77, "defense": 73, "discipline": 84, "lane": 0},
+        {"name": "Копитар", "shooting": 78, "passing": 84, "defense": 89, "discipline": 92, "lane": 1},
+        {"name": "Кемпе", "shooting": 82, "passing": 76, "defense": 80, "discipline": 82, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Далин", "shooting": 82, "passing": 88, "defense": 84, "discipline": 78, "lane": 0},
+        {"name": "Форслинг", "shooting": 76, "passing": 80, "defense": 90, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Карлсон", "shooting": 80, "passing": 85, "defense": 81, "discipline": 84, "lane": 0},
+        {"name": "Экблад", "shooting": 76, "passing": 78, "defense": 84, "discipline": 76, "lane": 2}
+      ],
+      [
+        {"name": "Монтур", "shooting": 78, "passing": 80, "defense": 80, "discipline": 75, "lane": 0},
+        {"name": "Задоров", "shooting": 72, "passing": 71, "defense": 83, "discipline": 64, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Сорокин", "skill": 87},
+      {"name": "Ульмарк", "skill": 84}
+    ]
+  },
+  "Стальные Тигры": {
+    "short": "СТ",
+    "color": "#ea580c",
+    "forwards": [
+      [
+        {"name": "Коннор", "shooting": 90, "passing": 82, "defense": 74, "discipline": 88, "lane": 0},
+        {"name": "Бедард", "shooting": 89, "passing": 88, "defense": 72, "discipline": 84, "lane": 1},
+        {"name": "П. Кейн", "shooting": 82, "passing": 91, "defense": 71, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Гюнцель", "shooting": 86, "passing": 82, "defense": 78, "discipline": 84, "lane": 0},
+        {"name": "Шайфли", "shooting": 84, "passing": 85, "defense": 78, "discipline": 80, "lane": 1},
+        {"name": "Томпсон", "shooting": 91, "passing": 79, "defense": 76, "discipline": 80, "lane": 2}
+      ],
+      [
+        {"name": "Келлер", "shooting": 82, "passing": 86, "defense": 75, "discipline": 86, "lane": 0},
+        {"name": "Селебрини", "shooting": 82, "passing": 83, "defense": 79, "discipline": 84, "lane": 1},
+        {"name": "Стамкос", "shooting": 88, "passing": 80, "defense": 75, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Элерс", "shooting": 81, "passing": 80, "defense": 75, "discipline": 86, "lane": 0},
+        {"name": "Козенс", "shooting": 78, "passing": 78, "defense": 78, "discipline": 80, "lane": 1},
+        {"name": "Раст", "shooting": 79, "passing": 77, "defense": 81, "discipline": 84, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Карлссон", "shooting": 81, "passing": 91, "defense": 77, "discipline": 84, "lane": 0},
+        {"name": "Пиетранджело", "shooting": 76, "passing": 81, "defense": 86, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Фабер", "shooting": 74, "passing": 80, "defense": 86, "discipline": 88, "lane": 0},
+        {"name": "Ханифин", "shooting": 76, "passing": 80, "defense": 83, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Андерссон", "shooting": 76, "passing": 79, "defense": 82, "discipline": 78, "lane": 0},
+        {"name": "Уигар", "shooting": 75, "passing": 78, "defense": 84, "discipline": 76, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Демко", "skill": 86},
+      {"name": "Сваймен", "skill": 84}
+    ]
+  },
+  "Полярные Волки": {
+    "short": "ПВ",
+    "color": "#0891b2",
+    "forwards": [
+      [
+        {"name": "Фиала", "shooting": 84, "passing": 83, "defense": 75, "discipline": 78, "lane": 0},
+        {"name": "Петтерссон", "shooting": 85, "passing": 88, "defense": 82, "discipline": 86, "lane": 1},
+        {"name": "Нюландер", "shooting": 87, "passing": 85, "defense": 76, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Дж. Миллер", "shooting": 84, "passing": 86, "defense": 81, "discipline": 72, "lane": 0},
+        {"name": "Таварес", "shooting": 83, "passing": 82, "defense": 81, "discipline": 86, "lane": 1},
+        {"name": "Бозер", "shooting": 86, "passing": 79, "defense": 76, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Майер", "shooting": 84, "passing": 78, "defense": 77, "discipline": 74, "lane": 0},
+        {"name": "Хишир", "shooting": 80, "passing": 84, "defense": 88, "discipline": 90, "lane": 1},
+        {"name": "Барзал", "shooting": 79, "passing": 88, "defense": 77, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Гарланд", "shooting": 77, "passing": 80, "defense": 78, "discipline": 82, "lane": 0},
+        {"name": "Хертл", "shooting": 80, "passing": 79, "defense": 81, "discipline": 84, "lane": 1},
+        {"name": "Хорват", "shooting": 82, "passing": 78, "defense": 83, "discipline": 86, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Йоси", "shooting": 83, "passing": 89, "defense": 84, "discipline": 86, "lane": 0},
+        {"name": "Теодор", "shooting": 79, "passing": 85, "defense": 82, "discipline": 88, "lane": 2}
+      ],
+      [
+        {"name": "Сидер", "shooting": 76, "passing": 80, "defense": 87, "discipline": 78, "lane": 0},
+        {"name": "Добсон", "shooting": 78, "passing": 84, "defense": 82, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Экхольм", "shooting": 74, "passing": 78, "defense": 86, "discipline": 82, "lane": 0},
+        {"name": "Бродин", "shooting": 69, "passing": 75, "defense": 89, "discipline": 92, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Маркстрём", "skill": 85},
+      {"name": "Биннингтон", "skill": 83}
+    ]
+  },
+  "Пурпурные Драконы": {
+    "short": "ПД",
+    "color": "#7c3aed",
+    "forwards": [
+      [
+        {"name": "Свечников", "shooting": 86, "passing": 83, "defense": 77, "discipline": 72, "lane": 0},
+        {"name": "Кузнецов", "shooting": 79, "passing": 89, "defense": 73, "discipline": 78, "lane": 1},
+        {"name": "Мичков", "shooting": 86, "passing": 87, "defense": 72, "discipline": 80, "lane": 2}
+      ],
+      [
+        {"name": "Гусев", "shooting": 80, "passing": 88, "defense": 72, "discipline": 86, "lane": 0},
+        {"name": "Шипачёв", "shooting": 76, "passing": 90, "defense": 76, "discipline": 88, "lane": 1},
+        {"name": "Демидов", "shooting": 82, "passing": 86, "defense": 74, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Бучневич", "shooting": 82, "passing": 83, "defense": 81, "discipline": 82, "lane": 0},
+        {"name": "Морозов", "shooting": 78, "passing": 82, "defense": 79, "discipline": 84, "lane": 1},
+        {"name": "Дорофеев", "shooting": 83, "passing": 76, "defense": 75, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Григоренко", "shooting": 79, "passing": 78, "defense": 78, "discipline": 84, "lane": 0},
+        {"name": "Наместников", "shooting": 75, "passing": 78, "defense": 82, "discipline": 82, "lane": 1},
+        {"name": "Радулов", "shooting": 80, "passing": 81, "defense": 77, "discipline": 66, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Никишин", "shooting": 82, "passing": 83, "defense": 86, "discipline": 78, "lane": 0},
+        {"name": "Зуб", "shooting": 71, "passing": 75, "defense": 86, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Минтюков", "shooting": 76, "passing": 81, "defense": 80, "discipline": 82, "lane": 0},
+        {"name": "Замула", "shooting": 72, "passing": 77, "defense": 81, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "Куликов", "shooting": 69, "passing": 73, "defense": 82, "discipline": 76, "lane": 0},
+        {"name": "Любушкин", "shooting": 67, "passing": 70, "defense": 82, "discipline": 74, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Кочетков", "skill": 85},
+      {"name": "Аскаров", "skill": 83}
+    ]
+  },
+  "Чёрные Рыцари": {
+    "short": "ЧР",
+    "color": "#334155",
+    "forwards": [
+      [
+        {"name": "Кофилд", "shooting": 88, "passing": 78, "defense": 74, "discipline": 88, "lane": 0},
+        {"name": "Сузуки", "shooting": 82, "passing": 86, "defense": 84, "discipline": 88, "lane": 1},
+        {"name": "Штюцле", "shooting": 83, "passing": 88, "defense": 77, "discipline": 82, "lane": 2}
+      ],
+      [
+        {"name": "Крайдер", "shooting": 85, "passing": 76, "defense": 80, "discipline": 84, "lane": 0},
+        {"name": "Зибанежад", "shooting": 84, "passing": 84, "defense": 82, "discipline": 88, "lane": 1},
+        {"name": "Кайру", "shooting": 84, "passing": 81, "defense": 74, "discipline": 86, "lane": 2}
+      ],
+      [
+        {"name": "Хэгел", "shooting": 82, "passing": 80, "defense": 84, "discipline": 84, "lane": 0},
+        {"name": "Томас", "shooting": 78, "passing": 89, "defense": 82, "discipline": 88, "lane": 1},
+        {"name": "Славковски", "shooting": 80, "passing": 79, "defense": 79, "discipline": 78, "lane": 2}
+      ],
+      [
+        {"name": "Лафреньер", "shooting": 81, "passing": 80, "defense": 77, "discipline": 82, "lane": 0},
+        {"name": "Трочек", "shooting": 79, "passing": 81, "defense": 85, "discipline": 76, "lane": 1},
+        {"name": "Какко", "shooting": 76, "passing": 77, "defense": 82, "discipline": 86, "lane": 2}
+      ]
+    ],
+    "defense": [
+      [
+        {"name": "Бушар", "shooting": 85, "passing": 87, "defense": 79, "discipline": 86, "lane": 0},
+        {"name": "Сэнхейм", "shooting": 75, "passing": 80, "defense": 85, "discipline": 84, "lane": 2}
+      ],
+      [
+        {"name": "М. Райлли", "shooting": 77, "passing": 84, "defense": 81, "discipline": 86, "lane": 0},
+        {"name": "Чернак", "shooting": 70, "passing": 73, "defense": 87, "discipline": 74, "lane": 2}
+      ],
+      [
+        {"name": "Дотти", "shooting": 76, "passing": 81, "defense": 85, "discipline": 80, "lane": 0},
+        {"name": "Макдона", "shooting": 70, "passing": 75, "defense": 88, "discipline": 88, "lane": 2}
+      ]
+    ],
+    "goalies": [
+      {"name": "Гибсон", "skill": 85},
+      {"name": "Скиннер", "skill": 82}
+    ]
+  }
+}

@@ -1,12 +1,15 @@
+import json
 import math
 import random
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 ICE_X_MIN, ICE_X_MAX = 2.0, 118.0
 ICE_Y_MIN, ICE_Y_MAX = 7.0, 53.0
 GOAL_LEFT_X, GOAL_RIGHT_X = 8.0, 112.0
 GOAL_Y = 30.0
+TEAMS_FILE = Path(__file__).parent / "teams.json"
 
 
 def clamp(val: float, min_val: float, max_val: float) -> float:
@@ -56,6 +59,8 @@ class Player:
 class Team:
     tid: int
     name: str
+    short_name: str
+    color: str
     forward_lines: list[list[Player]]
     defense_pairs: list[list[Player]]
     goalies: list[Player]
@@ -86,6 +91,13 @@ class Team:
     @property
     def active_penalty_secs(self) -> int:
         return max((p.penalty_timer for p in self.all_skaters), default=0)
+
+    def get_ratings(self) -> dict[str, int]:
+        skaters = self.all_skaters
+        att = round(sum((p.shooting + p.passing) / 2 for p in skaters) / len(skaters))
+        df = round(sum(p.defense for p in skaters) / len(skaters))
+        gk = round(max(g.goalie_skill for g in self.goalies))
+        return {"att": att, "def": df, "gk": gk}
 
     def rest_all(self, full: bool = False):
         for p in self.all_skaters:
@@ -159,27 +171,22 @@ class PuckState:
 
 
 def pick_carrier_route(owner: Player, tid: int) -> tuple[float, float]:
-    """Выбирает разнообразную точку атаки: круг вбрасывания, пятак, угол или синяя линия."""
     opp_goal_x = GOAL_RIGHT_X if tid == 0 else GOAL_LEFT_X
     dir_x = 1.0 if tid == 0 else -1.0
 
     if owner.pos == "D":
-        # Защитник выходит на убойную позицию у синей линии / вершины круга
         tx = opp_goal_x - random.uniform(24.0, 32.0) * dir_x
         ty = 18.0 if owner.lane == 0 else 42.0
         return tx, ty + random.uniform(-4.0, 4.0)
 
     style = random.random()
     if style < 0.35:
-        # Проход через круг вбрасывания по своему флангу
         tx = opp_goal_x - random.uniform(14.0, 22.0) * dir_x
         ty = {0: random.uniform(11.0, 19.0), 1: random.uniform(22.0, 38.0), 2: random.uniform(41.0, 49.0)}[owner.lane]
     elif style < 0.70:
-        # Прорыв в слот / на пятак
         tx = opp_goal_x - random.uniform(9.0, 17.0) * dir_x
         ty = random.uniform(23.0, 37.0)
     else:
-        # Заезд глубже к борту/углу (чтобы отдать пас под бросок или на синюю)
         tx = opp_goal_x - random.uniform(4.0, 9.0) * dir_x
         ty = random.uniform(12.0, 20.0) if owner.y < 30 else random.uniform(40.0, 48.0)
 
@@ -223,8 +230,8 @@ def setup_faceoff(
     place_team(unit_a, 1)
     place_team(unit_b, -1)
 
-    team_a.current_goalie.x, team_a.current_goalie.y = (42.0, 57.0) if team_a.empty_net else (GOAL_LEFT_X + 1.8, GOAL_Y)
-    team_b.current_goalie.x, team_b.current_goalie.y = (78.0, 57.0) if team_b.empty_net else (GOAL_RIGHT_X - 1.8, GOAL_Y)
+    team_a.current_goalie.x, team_a.current_goalie.y = (team_a.bench_x, 57.0) if team_a.empty_net else (GOAL_LEFT_X + 1.8, GOAL_Y)
+    team_b.current_goalie.x, team_b.current_goalie.y = (team_b.bench_x, 57.0) if team_b.empty_net else (GOAL_RIGHT_X - 1.8, GOAL_Y)
 
     win_prob_a = 0.50
     if unit_a and unit_b:
@@ -258,7 +265,6 @@ def get_tactical_target(
         if puck.carrier_target is None or dist(p.x, p.y, puck.carrier_target[0], puck.carrier_target[1]) < 4.5:
             puck.carrier_target = pick_carrier_route(p, team_idx)
         tx, ty = puck.carrier_target
-        # Лёгкое уклонение от защитника при сближении
         if closest_opp and closest_opp_dist < 8.0:
             dy_away = p.y - closest_opp.y
             ty = clamp(ty + (5.0 if dy_away >= 0 else -5.0), ICE_Y_MIN + 2, ICE_Y_MAX - 2)
@@ -267,32 +273,25 @@ def get_tactical_target(
     if is_chaser:
         return puck.x, puck.y
 
-    # Специальное построение в БОЛЬШИНСТВЕ в чужой зоне (формат «зонтик» 1-3-1)
     in_opp_zone = (team_idx == 0 and puck.x > 76) or (team_idx == 1 and puck.x < 44)
     if on_pp and has_puck and in_opp_zone:
         if p.pos == "F":
             if p.lane == 0:
-                return opp_goal_x - 18.0 * direction, 13.5  # Левый круг
+                return opp_goal_x - 18.0 * direction, 13.5
             elif p.lane == 2:
-                return opp_goal_x - 18.0 * direction, 46.5  # Правый круг
+                return opp_goal_x - 18.0 * direction, 46.5
             else:
-                return opp_goal_x - 6.0 * direction, 30.0   # Пятак перед вратарём!
+                return opp_goal_x - 6.0 * direction, 30.0
         else:
-            # Защитники широко на синей линии
             bx = 80.0 if team_idx == 0 else 40.0
             return bx, (22.0 if p.lane == 0 else 38.0)
 
-    # Специальное построение в МЕНЬШИНСТВЕ (плотный «квадрат» перед своими воротами)
     in_own_zone = (team_idx == 0 and puck.x < 44) or (team_idx == 1 and puck.x > 76)
     if on_pk and not has_puck and in_own_zone:
         if p.pos == "F":
-            tx = own_goal_x + 18.0 * direction
-            ty = 20.0 if p.lane == 0 else 40.0
-            return tx, ty
+            return own_goal_x + 18.0 * direction, (20.0 if p.lane == 0 else 40.0)
         else:
-            tx = own_goal_x + 9.0 * direction
-            ty = 22.0 if p.lane == 0 else 38.0
-            return tx, ty
+            return own_goal_x + 9.0 * direction, (22.0 if p.lane == 0 else 38.0)
 
     lane_ys = {0: 14.0, 1: 30.0, 2: 46.0}
     base_y = lane_ys.get(p.lane, 30.0)
@@ -364,7 +363,6 @@ def move_skaters(
                 p.x = clamp(p.x + (vx / mag) * step, ICE_X_MIN, ICE_X_MAX)
                 p.y = clamp(p.y + (vy / mag) * step, ICE_Y_MIN, ICE_Y_MAX)
 
-    # Уезжающие на смену игроки плавно катятся к скамейке
     for team in (team_a, team_b):
         still_leaving = []
         for p in team.leaving_skaters:
@@ -377,7 +375,6 @@ def move_skaters(
                 still_leaving.append(p)
         team.leaving_skaters = still_leaving
 
-    # Вратари
     for team, gx in ((team_a, GOAL_LEFT_X + 1.8), (team_b, GOAL_RIGHT_X - 1.8)):
         g = team.current_goalie
         if team.empty_net:
@@ -394,8 +391,6 @@ def move_skaters(
 
 
 def apply_line_change(team: Team, old_unit: list[Player], new_unit: list[Player], puck: PuckState) -> list[Player]:
-    """Плавная смена на лету: не выгоняем игрока с шайбой, ушедшие едут на скамейку, новые выходят с неё."""
-    # Если владелец шайбы попал под смену — оставляем его в игре, чтобы не было «брошенной» шайбы
     if puck.owner is not None and puck.owner in old_unit and puck.owner not in new_unit:
         same_pos = next((p for p in new_unit if p.pos == puck.owner.pos), new_unit[0])
         new_unit = [puck.owner if p is same_pos else p for p in new_unit]
@@ -411,7 +406,6 @@ def apply_line_change(team: Team, old_unit: list[Player], new_unit: list[Player]
         if p in team.leaving_skaters:
             team.leaving_skaters.remove(p)
         elif p.pid not in old_ids:
-            # Если игрок вышел из штрафного бокса (y < 6), шагнёт прямо оттуда; иначе — со скамейки
             if p.y < 6.0:
                 p.y = 7.5
             else:
@@ -482,9 +476,9 @@ def simulate_match_2d(team_a: Team, team_b: Team):
         for p in unit_a + unit_b:
             visible_players.append([p.pid, round(p.x, 1), round(p.y, 1), 0])
         for p in team_a.leaving_skaters + team_b.leaving_skaters:
-            visible_players.append([p.pid, round(p.x, 1), round(p.y, 1), 2])  # 2 = едет на смену
+            visible_players.append([p.pid, round(p.x, 1), round(p.y, 1), 2])
         for p in team_a.penalized_skaters + team_b.penalized_skaters:
-            visible_players.append([p.pid, round(p.x, 1), round(p.y, 1), 1])  # 1 = в штрафном боксе
+            visible_players.append([p.pid, round(p.x, 1), round(p.y, 1), 1])
 
         if not team_a.empty_net:
             ga = team_a.current_goalie
@@ -526,7 +520,7 @@ def simulate_match_2d(team_a: Team, team_b: Team):
         for t_sec in range(start_t, end_t):
             minute = (t_sec // 60) + 1
             ev_buf: list[dict] = []
-            fx_list: list = []  # [[x, y, kind]]  1=отбор/стык, 2=блок, 3=гол
+            fx_list: list = []
 
             if not is_overtime:
                 manage_empty_net(team_a, team_b, minute, False, ev_buf)
@@ -557,7 +551,6 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                 setup_faceoff(faceoff_pos[0], faceoff_pos[1], team_a, team_b, unit_a, unit_b, puck)
                 need_faceoff = False
             else:
-                # Раздельные смены на лету для каждой команды, только когда это логично по игре
                 safe_change_a = (puck.owner_team != 0) or (puck.x < 74) or (shift_a < -15)
                 must_adjust_a = (len(unit_a) != (fa + da)) or any(p.penalty_timer > 0 for p in unit_a)
                 if must_adjust_a or (shift_a <= 0 and safe_change_a):
@@ -581,7 +574,6 @@ def simulate_match_2d(team_a: Team, team_b: Team):
             if puck.shot_cooldown > 0:
                 puck.shot_cooldown -= 1
 
-            # --- Логика шайбы ---
             if puck.owner is not None:
                 owner = puck.owner
                 tid = puck.owner_team
@@ -607,7 +599,6 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                         if random.random() < steal_prob:
                             fx_list.append([round(puck.x, 1), round(puck.y, 1), 1])
                             if random.random() < 0.45:
-                                # Выбил шайбу клюшкой в свободную борьбу!
                                 puck.owner = None
                                 puck.owner_team = None
                                 puck.carrier_target = None
@@ -616,7 +607,6 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                                 puck.touch_history.clear()
                                 puck.steal_cooldown = 2
                             else:
-                                # Чистый перехват
                                 puck.owner = closest_def
                                 puck.owner_team = 1 - tid
                                 puck.touch_history = [closest_def]
@@ -638,7 +628,7 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                             if owner.pos == "F":
                                 shoot_prob = 0.065 if d_goal < 20 else 0.045
                             else:
-                                shoot_prob = 0.055  # Защитник заряжает от синей линии!
+                                shoot_prob = 0.055
                             if att_team.empty_net or on_pp:
                                 shoot_prob += 0.035
                         elif in_opp_zone:
@@ -661,7 +651,6 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                     elif puck.pass_cooldown == 0:
                         mates = [m for m in att_unit if m is not owner]
                         if in_opp_zone:
-                            # В зоне атаки можно пасовать и поперёк, и назад защитнику на синюю!
                             pass_candidates = mates
                             pass_prob = 0.28 if on_pp else 0.20
                         else:
@@ -700,7 +689,7 @@ def simulate_match_2d(team_a: Team, team_b: Team):
                     blocker_near = any(dist(d.x, d.y, puck.x, puck.y) < 11.0 for d in def_unit)
                     block_or_miss = 0.36 if blocker_near else 0.22
                     if puck.shot_origin_dist > 28.0:
-                        block_or_miss += 0.08  # Дальние чаще блокируют
+                        block_or_miss += 0.08
                     if def_team.empty_net:
                         block_or_miss = 0.15
 
@@ -973,68 +962,75 @@ def simulate_match_2d(team_a: Team, team_b: Team):
     }
 
 
-def create_default_teams(
+def load_league_data(filepath: Path = TEAMS_FILE) -> dict:
+    with open(filepath, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def get_league_team_names() -> list[str]:
+    return list(load_league_data().keys())
+
+
+def get_team_goalie_labels(team_name: str) -> list[str]:
+    league = load_league_data()
+    return [f"{g['name']} ({g['skill']})" for g in league[team_name]["goalies"]]
+
+
+def create_team_from_league(
+    team_name: str,
+    tid: int,
+    start_pid: int,
+    starter_idx: int = 0,
+    form: int = 0,
+) -> tuple[Team, int]:
+    spec = load_league_data()[team_name]
+    pid = [start_pid]
+
+    def next_id() -> int:
+        val = pid[0]
+        pid[0] += 1
+        return val
+
+    def make_skater(p: dict, pos: str) -> Player:
+        return Player(
+            next_id(), p["name"], pos,
+            int(clamp(p["shooting"] + form, 50, 99)),
+            int(clamp(p["passing"] + form, 50, 99)),
+            int(clamp(p["defense"] + form, 50, 99)),
+            p["discipline"],
+            lane=p.get("lane", 1),
+        )
+
+    forward_lines = [[make_skater(p, "F") for p in line] for line in spec["forwards"]]
+    defense_pairs = [[make_skater(p, "D") for p in pair] for pair in spec["defense"]]
+
+    goalies = [
+        Player(next_id(), g["name"], "G", 0, 0, 0, 95, goalie_skill=g["skill"])
+        for g in spec["goalies"]
+    ]
+    if starter_idx == 1 and len(goalies) > 1:
+        goalies = [goalies[1], goalies[0]]
+
+    team = Team(
+        tid=tid,
+        name=team_name,
+        short_name=spec["short"],
+        color=spec["color"],
+        forward_lines=forward_lines,
+        defense_pairs=defense_pairs,
+        goalies=goalies,
+    )
+    return team, pid[0]
+
+
+def create_match_teams(
+    name_a: str,
+    name_b: str,
     starter_a_idx: int = 0,
     starter_b_idx: int = 0,
     form_a: int = 0,
     form_b: int = 0,
 ) -> tuple[Team, Team]:
-    pid_counter = [1]
-
-    def next_id() -> int:
-        val = pid_counter[0]
-        pid_counter[0] += 1
-        return val
-
-    def F(name, sh, pa, df, dis, lane, mod=0):
-        return Player(next_id(), name, "F", int(clamp(sh + mod, 50, 99)), int(clamp(pa + mod, 50, 99)), int(clamp(df + mod, 50, 99)), dis, lane=lane)
-
-    def D(name, sh, pa, df, dis, lane, mod=0):
-        return Player(next_id(), name, "D", int(clamp(sh + mod, 50, 99)), int(clamp(pa + mod, 50, 99)), int(clamp(df + mod, 50, 99)), dis, lane=lane)
-
-    def G(name, skill):
-        return Player(next_id(), name, "G", 0, 0, 0, 95, goalie_skill=skill)
-
-    goalies_a = [G("Василевский", 87), G("Бобровский", 84)]
-    if starter_a_idx == 1:
-        goalies_a = [goalies_a[1], goalies_a[0]]
-
-    goalies_b = [G("Шестёркин", 87), G("Оттинджер", 83)]
-    if starter_b_idx == 1:
-        goalies_b = [goalies_b[1], goalies_b[0]]
-
-    red_stars = Team(
-        tid=0,
-        name="Красные Звёзды",
-        forward_lines=[
-            [F("Овечкин", 94, 80, 74, 80, 0, form_a), F("Малкин", 85, 89, 77, 70, 1, form_a), F("Кучеров", 88, 95, 75, 82, 2, form_a)],
-            [F("Капризов", 87, 86, 76, 85, 0, form_a), F("Дацюк", 81, 92, 90, 95, 1, form_a), F("Панарин", 86, 90, 74, 86, 2, form_a)],
-            [F("Тарасенко", 83, 78, 75, 84, 0, form_a), F("Барбашев", 76, 77, 82, 78, 1, form_a), F("Ничушкин", 79, 76, 83, 82, 2, form_a)],
-            [F("Марченко", 78, 74, 77, 84, 0, form_a), F("Воронков", 74, 72, 81, 70, 1, form_a), F("Подколзин", 72, 73, 80, 80, 2, form_a)],
-        ],
-        defense_pairs=[
-            [D("Сергачёв", 78, 82, 84, 75, 0, form_a), D("Орлов", 76, 80, 85, 82, 2, form_a)],
-            [D("Гавриков", 70, 74, 86, 85, 0, form_a), D("Проворов", 74, 77, 82, 84, 2, form_a)],
-            [D("Романов", 71, 73, 81, 72, 0, form_a), D("Зайцев", 69, 72, 79, 80, 2, form_a)],
-        ],
-        goalies=goalies_a,
-    )
-
-    northern_bears = Team(
-        tid=1,
-        name="Северные Медведи",
-        forward_lines=[
-            [F("Макдэвид", 91, 96, 80, 85, 1, form_b), F("Кросби", 87, 92, 86, 84, 0, form_b), F("Мэттьюс", 95, 82, 82, 88, 2, form_b)],
-            [F("Маккиннон", 90, 88, 79, 78, 1, form_b), F("Пойнт", 85, 84, 80, 86, 0, form_b), F("Марнер", 81, 91, 83, 88, 2, form_b)],
-            [F("Хайман", 80, 76, 81, 82, 0, form_b), F("О'Райлли", 77, 80, 88, 92, 1, form_b), F("Уилсон", 76, 74, 80, 62, 2, form_b)],
-            [F("Беннетт", 76, 73, 80, 66, 1, form_b), F("Сирелли", 73, 76, 85, 86, 0, form_b), F("Перри", 75, 74, 77, 68, 2, form_b)],
-        ],
-        defense_pairs=[
-            [D("Макар", 86, 90, 85, 88, 0, form_b), D("Хедман", 80, 85, 89, 84, 2, form_b)],
-            [D("Фокс", 78, 87, 84, 86, 0, form_b), D("Славин", 70, 76, 91, 94, 2, form_b)],
-            [D("Макэвой", 76, 80, 85, 76, 0, form_b), D("Труба", 74, 74, 81, 68, 2, form_b)],
-        ],
-        goalies=goalies_b,
-    )
-
-    return red_stars, northern_bears
+    team_a, next_pid = create_team_from_league(name_a, 0, 1, starter_a_idx, form_a)
+    team_b, _ = create_team_from_league(name_b, 1, next_pid, starter_b_idx, form_b)
+    return team_a, team_b
